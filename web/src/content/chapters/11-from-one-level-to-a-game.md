@@ -26,7 +26,7 @@ sources:
     url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/16
   - label: "Progression design record"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/blob/1a1ee67a317c5cc1902ba30f8e0af189ccdc5f05/.knowledge/reference/progression-design-learning.md
-updated: 2026-11-08
+updated: 2026-11-29
 ---
 
 At the end of [Part 10](/story/a-phone-in-landscape/) the game had a website, a phone beta and a problem that had nothing to do with either. A new player could finish a handful of small tutorial boards and then meet a 115-arrow knot with nothing in between. This part covers the six changes that followed, between October 11th and October 31st.
@@ -92,3 +92,5 @@ What limits the damage is how little the generator is allowed to claim. It is de
 4. **A principle you depart from should be named.** The generator came early. Saying so costs a paragraph, and pretending otherwise would cost the rest of the series.
 
 The game is bigger than the level I said in Part 8 I'd happily hand to a friend. Whether it's better is the same question it was then, and the next part is where I ask it.
+
+The four sample levels were not the end of it. [Part 13](/story/a-reason-to-come-back/) tells how the generator went on to build 100 more, and what a player keeps when they come back.
