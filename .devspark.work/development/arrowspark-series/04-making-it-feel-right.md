@@ -13,10 +13,10 @@ purpose: "Address the biggest doubt about spec-driven development for games: wha
 audience: "Developers who distrust process for creative or UX work; anyone who has wondered how you 'test' an animation."
 specs_covered: ["003-spec-continuous-arrow-visuals", "004-spec-path-following-departure", "branding pass (316d09c)"]
 evidence_sources:
-  - .devspark.work/specs/003-spec-continuous-arrow-visuals/spec.md
-  - .devspark.work/specs/003-spec-continuous-arrow-visuals/tasks.md (User Acceptance section)
-  - .devspark.work/specs/003-spec-continuous-arrow-visuals/gates/ (1280x720 and 960x540 captures)
-  - .devspark.work/specs/004-spec-path-following-departure/source-brief.md
+  - .archive/2026-11-29/specs/003-spec-continuous-arrow-visuals/spec.md
+  - .archive/2026-11-29/specs/003-spec-continuous-arrow-visuals/tasks.md (User Acceptance section)
+  - .archive/2026-11-29/specs/003-spec-continuous-arrow-visuals/gates/ (1280x720 and 960x540 captures)
+  - .archive/2026-11-29/specs/004-spec-path-following-departure/source-brief.md
   - .devspark.work/development/01-project-history.md
   - .knowledge/architecture/game-visual-system.md
   - .knowledge/product/branding.md

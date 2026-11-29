@@ -13,8 +13,8 @@ wall_clock: "2026-09-26 10:41 to 13:55: 3h14m from empty repository to first pla
 audience: "Application developers curious how a spec-driven, AI-assisted workflow handles an unfamiliar framework; readers of Article 1 who want to see the method in motion."
 specs_covered: ["001-spec-first-playable-arrow-puzzle"]
 evidence_sources:
-  - .devspark.work/specs/001-spec-first-playable-arrow-puzzle/spec.md
-  - .devspark.work/specs/001-spec-first-playable-arrow-puzzle/tasks.md
+  - .archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/spec.md
+  - .archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/tasks.md
   - .devspark.work/development/01-project-history.md
   - .devspark.work/development/03-architecture.md
   - "git log: b020e47, ad57a4b, 50d6ff7, f05e27b, eb55fb6, 0ec2dda"

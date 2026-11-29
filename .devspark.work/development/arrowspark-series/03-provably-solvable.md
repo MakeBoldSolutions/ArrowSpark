@@ -13,8 +13,8 @@ purpose: "Show the most transferable skill a business developer brings to game d
 audience: "Developers who like correctness arguments; game-curious readers who assume puzzle games need fuzzy design intuition rather than provable properties."
 specs_covered: ["002-spec-multi-arrow-solvability"]
 evidence_sources:
-  - .devspark.work/specs/002-spec-multi-arrow-solvability/spec.md
-  - .devspark.work/specs/002-spec-multi-arrow-solvability/research.md
+  - .archive/2026-11-29/specs/002-spec-multi-arrow-solvability/spec.md
+  - .archive/2026-11-29/specs/002-spec-multi-arrow-solvability/research.md
   - .devspark.work/development/01-project-history.md
   - .devspark.work/research/spec-006-report.md
   - "git log: e991f8e, 5ccb25e, 8e7bd5f, 4cf6f44, b98c5af, 990ace6, 7b403ab"

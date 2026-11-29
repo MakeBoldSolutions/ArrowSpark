@@ -14,9 +14,9 @@ audience: "The full series audience; especially readers deciding whether to try 
 specs_covered: ["009-spec-gordian-knot-experiments", "010-spec-reference-puzzle (specified, not implemented)", "site audit 2026-09-29 and PR #3"]
 evidence_sources:
   - .knowledge/reference/gordian-knot-experiments.md
-  - .devspark.work/specs/010-spec-reference-puzzle/spec.md
-  - .devspark.work/audit/2026-09-29_results.md
-  - .devspark.work/pr-review/pr-2.md
+  - .archive/2026-11-29/specs/010-spec-reference-puzzle/spec.md
+  - .archive/2026-11-29/audit/2026-09-29_results.md
+  - .archive/2026-11-29/pr-review/pr-2.md
   - .devspark.work/development/12-devspark-lessons.md
   - .devspark.work/development/13-roadmap-008-010.md
   - .knowledge/guides/repo-story/repo-story-2026-09-30.md

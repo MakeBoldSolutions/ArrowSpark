@@ -76,7 +76,7 @@ Build one lightweight public showcase with a shared landing page and two equal p
 
 - [showcase-research.md](showcase-research.md): answers to the 15 required research questions, the content-source map, the cleanup classification and the contradictions found.
 - `.devspark.work/development/*`, especially `14-showcase-story-plan.md`, `08-current-state.md`, `02-product-philosophy.md`, `12-devspark-lessons.md` and the `arrowspark-series/` chapters 00-08.
-- `.devspark.work/specs/010-spec-reference-puzzle/deferred-to-next-spec.md` (inherited fresh-player protocol).
+- `.archive/2026-11-29/specs/010-spec-reference-puzzle/deferred-to-next-spec.md` (inherited fresh-player protocol).
 - `ArrowSpark mockup with DevSpark theme.zip` (in this bundle): the Make Bold Solutions design system (tokens, fonts, peak mark, component contracts) and an ArrowSpark showcase mockup. Analysed in showcase-research.md §16.
 - MakeBoldSpark.com API conventions (feature-scoped `/api/public/<feature>` groups, per-feature single-origin CORS policies, in-memory fixed-window rate limiting, error filters that never log submitted text).
 - `.knowledge/product/gameplay-contract.md`, `.knowledge/product/branding.md`, `.knowledge/reference/reference-puzzle-design-report.md`, `.knowledge/reference/gordian-knot-experiments.md`, `.knowledge/governance/constitution.md` (2.0.1).
