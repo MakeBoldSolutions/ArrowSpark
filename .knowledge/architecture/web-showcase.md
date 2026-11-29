@@ -375,9 +375,15 @@ the Godot export and Astro build must run first; secret
 `AZURE_STATIC_WEB_APPS_API_TOKEN_GREEN_BAY_09BDC1010`, the deploy token Azure
 created for this Static Web App; `PUBLIC_REACTIONS_URL` comes from a
 repository variable). It is the only workflow that deploys the site. Fork
-pull requests and manual runs build and check without deploying. Each same-repository pull request to `main` gets a
-preview environment, closed when the pull request closes, and `main` deploys
-production at `https://arrow.makeboldspark.com`. The synthetic check runs
+pull requests and manual runs build and check without deploying. `main` deploys production at
+`https://arrow.makeboldspark.com`. The Static Web App is on the free plan,
+which has a single staging slot, so every same-repository pull request to
+`main` deploys to one named preview environment, `preview`
+(`deployment_environment`): each push replaces the previous preview, the
+newest push wins, and pull-request runs take turns through a shared
+concurrency group. Nothing is created per pull request, so there is nothing
+to close when one closes. If the slot is ever held by another environment,
+the upload fails until that environment is deleted in the Azure portal. The synthetic check runs
 against every deployment; a failure on a preview blocks the pull request. A
 scheduled daily run checks production, but only while the repository
 variable `SYNTHETIC_DAILY` is `true` (set for the learning window, then
