@@ -1,5 +1,7 @@
 # Roadmap: ArrowSpark
 
+Destination: [Vision](vision.md).
+
 ## Direction
 
 ArrowSpark has a playable game and settled mechanics. The next stretch turns it into a fuller game
@@ -20,7 +22,9 @@ being wrong is score. Every level remains proven solvable by `PuzzleSolver`.
 
 ## Current Baseline
 
-As of `main` at `89c8655` (2026-11-10).
+As of `main` at `5fc7b15` (2026-11-29), release 0.1.0 (tag `v0.1.0`, `CHANGELOG.md`). Levels, generator,
+profile and gameplay are unchanged since `89c8655` (2026-11-10); the commits since are DevSpark 9.7.0, the
+0.1.0 release, the ps-011 work record and a site footer showing release, build id and build time.
 
 - **Game:** Godot 4.4 and GDScript. Multi-cell bent arrows, Open Move assist, zoom and pan on mouse,
   keyboard, gamepad and touch. The rule core is RefCounted and independent of scenes
@@ -34,10 +38,11 @@ As of `main` at `89c8655` (2026-11-10).
   persists on the device in `user://` (browser storage on web) and is never sent anywhere. Session
   scoring is unchanged (`scripts/player_profile.gd`, `scripts/puzzle_scoreboard.gd`).
 - **Web:** Astro static site with a Godot Web export at https://arrow.makeboldspark.com. The export is
-  about 45 MB, of which the engine `.wasm` (43.7 MB) is served uncompressed. Mobile web
+  about 45 MB, of which the engine `.wasm` (43.7 MB) is served uncompressed (`web/staticwebapp.config.json`
+  sets no compression; ps-011 is started but nothing is changed yet). Mobile web
   is a beta, played by the owner on one Pixel in portrait and landscape. A rough test on one iPhone
   in portrait (owner report, 2026-11-08) found the game playable; fuller iPhone testing is still to
-  come.
+  come, and the site and docs still say iPhone is unverified (`web/src/content/evidence.yaml`).
 - **API:** the only player-facing endpoint is anonymous, write-only reactions, in
   `MakeBoldSolutions/MakeBoldSpark.com` (.NET, `src/MakeBoldSpark.Api/Features/ArrowSparkReactions/`).
   The reaction contract forbids accounts and identifiers. That API already has authentication for
@@ -88,6 +93,9 @@ In priority order.
 - **2026-11-08: More iPhone testing comes later.** A rough test found the game playable, and the owner
   will schedule fuller testing later.
 
+- **2026-11-29: Tracker reviewed against code.** Release 0.1.0 shipped; ps-011 moved to active (work record
+  `023-work-ps-011-faster-first`, no implementation yet). Other statuses unchanged: ps-005 stays active
+  until Level Select at 134 levels is examined and the owner has played a sample.
 - **2026-11-10: First-load speed gets its own item.** Basis: the deployed engine file is 43.7 MB and
   served uncompressed; compressing it is the largest single saving for new players (ps-011).
 
@@ -95,3 +103,5 @@ In priority order.
 
 - ps-001 Local player profile with saved progress: PR #20 and `2eb58a2`, confirmed on the owner's
   Pixel on 2026-11-10 (status: complete).
+- Release 0.1.0 (2026-11-29, tag `v0.1.0`): first tracked release of the game and showcase site. This
+  is a release, not a roadmap item.

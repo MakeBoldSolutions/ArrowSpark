@@ -1,10 +1,11 @@
 ---
 id: ps-011
 title: Faster first load of the game
-status: proposed
+status: active
 order: 25
 depends_on: []
-delivery: []
+delivery:
+  - "Work record .devspark.work/specs/023-work-ps-011-faster-first/work.md (in progress; no code changed yet)"
 ---
 
 # ps-011: Faster first load of the game
