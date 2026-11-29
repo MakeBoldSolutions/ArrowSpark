@@ -1,4 +1,9 @@
 ---
+import { formatBuiltAt } from '../../lib/format-built-at';
+
+const release = import.meta.env.PUBLIC_RELEASE;
+const build = import.meta.env.PUBLIC_BUILD_ID;
+const builtAt = import.meta.env.PUBLIC_BUILT_AT;
 ---
 <footer class="site-footer">
   <div class="site-footer__inner">
@@ -9,6 +14,10 @@
     <span>Your profile and best scores stay in this browser.</span>
     <a href="/licenses/">Licences</a>
   </div>
+  <p class="site-footer__build">
+    Release {release} · Build {build} ·
+    Built <time datetime={builtAt}>{formatBuiltAt(builtAt)}</time>
+  </p>
 </footer>
 
 <style>
@@ -24,6 +33,14 @@
     justify-content: space-between;
     font-size: var(--fs-sm);
     color: var(--ink-600);
+  }
+  .site-footer__build {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-6);
+    font-size: var(--fs-sm);
+    color: var(--ink-600);
+    font-variant-numeric: tabular-nums;
   }
   .site-footer__brand { display: flex; gap: var(--space-3); align-items: center; }
   .site-footer__brand img { height: var(--space-5); width: auto; }

@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readBuildInfo } from './scripts/build-info.mjs';
+
+const buildInfo = readBuildInfo();
 
 // Static output only: no adapter, no server functions, no UI-framework integration.
 // Styles and scripts ship as files (never inlined) so the production CSP needs no
@@ -17,6 +20,11 @@ export default defineConfig({
     syntaxHighlight: false,
   },
   vite: {
+    define: {
+      'import.meta.env.PUBLIC_RELEASE': JSON.stringify(buildInfo.release),
+      'import.meta.env.PUBLIC_BUILD_ID': JSON.stringify(buildInfo.build),
+      'import.meta.env.PUBLIC_BUILT_AT': JSON.stringify(buildInfo.builtAt),
+    },
     build: {
       assetsInlineLimit: 0,
     },
