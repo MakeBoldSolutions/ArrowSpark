@@ -15,11 +15,11 @@ spoiler_note: "Discusses the Reference Knot's design. On the website this chapte
 specs_covered: ["010-spec-reference-puzzle"]
 evidence_sources:
   - .knowledge/reference/reference-puzzle-design-report.md
-  - .devspark.work/specs/010-spec-reference-puzzle/spec.md
-  - .devspark.work/specs/010-spec-reference-puzzle/gates/critic.md
-  - .devspark.work/specs/010-spec-reference-puzzle/gates/verify.md
-  - .devspark.work/specs/010-spec-reference-puzzle/deferred-to-next-spec.md
-  - .devspark.work/pr-review/pr-4.md
+  - .archive/2026-11-29/specs/010-spec-reference-puzzle/spec.md
+  - .archive/2026-11-29/specs/010-spec-reference-puzzle/gates/critic.md
+  - .archive/2026-11-29/specs/010-spec-reference-puzzle/gates/verify.md
+  - .archive/2026-11-29/specs/010-spec-reference-puzzle/deferred-to-next-spec.md
+  - .archive/2026-11-29/pr-review/pr-4.md
   - "git log: e5cc3cb, c15564c, f9b0e61, 47bc1ab, 26cd921, 4aba5e7, 6941414, 6851baf, 6e60e11 (PR #4)"
 key_takeaways:
   - "A definition of done can be a human answer, and the spec can refuse to close on green checks alone."
@@ -217,4 +217,4 @@ git log --reverse --format='%h %ad %s' --date=format:'%Y-%m-%d %H:%M' e5cc3cb~1.
 
 Omitted from the range as unrelated to Spec 010: `8101b00` (articles 5–7 of this series), `95a96ab` (an addon return-type fix, noted in the PR review as L-01), `8b11dec` (knowledge note for the F3 readout), `6462da0` and `6a57eb6` (PR review bookkeeping).
 
-Evidence files: the spec and its closeout table (`.devspark.work/specs/010-spec-reference-puzzle/spec.md`), the critic and verify gates (`gates/critic.md`, `gates/verify.md`), the deferral protocol (`deferred-to-next-spec.md`), the PR review (`.devspark.work/pr-review/pr-4.md`), and the durable design report with the verbatim playtest answers (`.knowledge/reference/reference-puzzle-design-report.md`).
+Evidence files: the spec and its closeout table (`.archive/2026-11-29/specs/010-spec-reference-puzzle/spec.md`), the critic and verify gates (`gates/critic.md`, `gates/verify.md`), the deferral protocol (`deferred-to-next-spec.md`), the PR review (`.archive/2026-11-29/pr-review/pr-4.md`), and the durable design report with the verbatim playtest answers (`.knowledge/reference/reference-puzzle-design-report.md`).

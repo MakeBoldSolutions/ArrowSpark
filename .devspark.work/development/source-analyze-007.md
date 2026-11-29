@@ -5,11 +5,11 @@ blocking: false
 severity: error
 summary: "Full spec+plan+tasks analysis: 100% FR->task coverage (21/21), no duplication/ambiguity/constitution conflicts found. One CRITICAL Context Resolution labeling defect (a via relation type this repo's flat .knowledge/ schema doesn't have) and one MEDIUM knowledge-appliesTo coverage gap, both trivially fixable in plan.md/tasks.md without re-running /devspark.plan or /devspark.tasks from scratch."
 reviewed_artifacts:
-  - path: .devspark.work/specs/007-spec-open-move-scoring/spec.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/spec.md
     hash: "ac74867c9dad4842bd3bd5d23fc9135d8438c157"
-  - path: .devspark.work/specs/007-spec-open-move-scoring/plan.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/plan.md
     hash: "9d0edca0b88bebdbb88dc09102cca38cc7b7db0a"
-  - path: .devspark.work/specs/007-spec-open-move-scoring/tasks.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/tasks.md
     hash: "2a6201471b8c3fb5698e440a5c7e02b87161f12a"
 ```
 

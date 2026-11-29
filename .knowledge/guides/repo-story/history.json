@@ -303,11 +303,11 @@
         "changes": 7
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/tasks.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/tasks.md",
         "changes": 7
       },
       {
-        "path": ".devspark.work/specs/002-spec-multi-arrow-solvability/spec.md",
+        "path": ".archive/2026-11-29/specs/002-spec-multi-arrow-solvability/spec.md",
         "changes": 6
       },
       {
@@ -323,7 +323,7 @@
         "changes": 6
       },
       {
-        "path": ".devspark.work/specs/002-spec-multi-arrow-solvability/tasks.md",
+        "path": ".archive/2026-11-29/specs/002-spec-multi-arrow-solvability/tasks.md",
         "changes": 6
       },
       {
@@ -335,7 +335,7 @@
         "changes": 5
       },
       {
-        "path": ".devspark.work/specs/004-spec-path-following-departure/tasks.md",
+        "path": ".archive/2026-11-29/specs/004-spec-path-following-departure/tasks.md",
         "changes": 5
       },
       {
@@ -343,7 +343,7 @@
         "changes": 5
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/spec.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/spec.md",
         "changes": 5
       },
       {
@@ -359,7 +359,7 @@
         "changes": 5
       },
       {
-        "path": ".devspark.work/specs/008-spec-large-zoomable-canvas/spec.md",
+        "path": ".archive/2026-11-29/specs/008-spec-large-zoomable-canvas/spec.md",
         "changes": 4
       },
       {
@@ -367,7 +367,7 @@
         "changes": 4
       },
       {
-        "path": ".devspark.work/specs/008-spec-large-zoomable-canvas/plan.md",
+        "path": ".archive/2026-11-29/specs/008-spec-large-zoomable-canvas/plan.md",
         "changes": 4
       },
       {
@@ -379,7 +379,7 @@
         "changes": 4
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/plan.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/plan.md",
         "changes": 4
       },
       {
@@ -395,15 +395,15 @@
         "changes": 4
       },
       {
-        "path": ".devspark.work/specs/004-spec-path-following-departure/spec.md",
+        "path": ".archive/2026-11-29/specs/004-spec-path-following-departure/spec.md",
         "changes": 4
       },
       {
-        "path": ".devspark.work/specs/008-spec-large-zoomable-canvas/tasks.md",
+        "path": ".archive/2026-11-29/specs/008-spec-large-zoomable-canvas/tasks.md",
         "changes": 4
       },
       {
-        "path": ".devspark.work/specs/003-spec-continuous-arrow-visuals/spec.md",
+        "path": ".archive/2026-11-29/specs/003-spec-continuous-arrow-visuals/spec.md",
         "changes": 4
       },
       {
@@ -419,7 +419,7 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/gates/critic.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/gates/critic.md",
         "changes": 3
       },
       {
@@ -431,15 +431,15 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/quickstart.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/quickstart.md",
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/004-spec-path-following-departure/gates/critic.md",
+        "path": ".archive/2026-11-29/specs/004-spec-path-following-departure/gates/critic.md",
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/003-spec-continuous-arrow-visuals/tasks.md",
+        "path": ".archive/2026-11-29/specs/003-spec-continuous-arrow-visuals/tasks.md",
         "changes": 3
       },
       {
@@ -447,7 +447,7 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/002-spec-multi-arrow-solvability/contracts/puzzle.md",
+        "path": ".archive/2026-11-29/specs/002-spec-multi-arrow-solvability/contracts/puzzle.md",
         "changes": 3
       },
       {
@@ -455,7 +455,7 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/004-spec-path-following-departure/gates/verification.md",
+        "path": ".archive/2026-11-29/specs/004-spec-path-following-departure/gates/verification.md",
         "changes": 3
       },
       {
@@ -463,7 +463,7 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/001-spec-first-playable-arrow-puzzle/gates/analyze.md",
+        "path": ".archive/2026-11-29/specs/001-spec-first-playable-arrow-puzzle/gates/analyze.md",
         "changes": 3
       },
       {
@@ -471,7 +471,7 @@
         "changes": 3
       },
       {
-        "path": ".devspark.work/specs/002-spec-multi-arrow-solvability/plan.md",
+        "path": ".archive/2026-11-29/specs/002-spec-multi-arrow-solvability/plan.md",
         "changes": 3
       }
     ]

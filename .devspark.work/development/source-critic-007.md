@@ -5,11 +5,11 @@ blocking: false
 severity: warning
 summary: "FULL scope. No showstoppers or constitution violations. Two genuine, non-obvious testing-strategy traps found (static-var test isolation in the new PuzzleScoreboard check file; no completed-guard test for the Open Move assist), one defensive-programming gap (PuzzleScoreboard trusts caller-supplied results with no validation), and the three mandatory backward-compatibility findings for missing archetype/risk_profile/change_type frontmatter. VERDICT: CONDITIONAL."
 reviewed_artifacts:
-  - path: .devspark.work/specs/007-spec-open-move-scoring/spec.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/spec.md
     hash: "ac74867c9dad4842bd3bd5d23fc9135d8438c157"
-  - path: .devspark.work/specs/007-spec-open-move-scoring/plan.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/plan.md
     hash: "9d0edca0b88bebdbb88dc09102cca38cc7b7db0a"
-  - path: .devspark.work/specs/007-spec-open-move-scoring/tasks.md
+  - path: .archive/2026-11-29/specs/007-spec-open-move-scoring/tasks.md
     hash: "2a6201471b8c3fb5698e440a5c7e02b87161f12a"
 ```
 

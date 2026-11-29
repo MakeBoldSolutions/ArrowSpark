@@ -19,8 +19,8 @@ evidence_sources:
   - .devspark.work/development/09-spec-008-direction.md
   - .devspark.work/development/11-design-principles-and-decisions.md
   - .devspark.work/development/13-roadmap-008-010.md
-  - .devspark.work/specs/007-spec-open-move-scoring/ (spec, gates/analyze, gates/critic)
-  - .devspark.work/specs/008-spec-large-zoomable-canvas/summary.md
+  - .archive/2026-11-29/specs/007-spec-open-move-scoring/ (spec, gates/analyze, gates/critic)
+  - .archive/2026-11-29/specs/008-spec-large-zoomable-canvas/summary.md
   - "git log: 83062c5, f534691, faa4575 (PR #1), a60c171"
 key_takeaways:
   - "State the player's guarantees before you make the game harder."
