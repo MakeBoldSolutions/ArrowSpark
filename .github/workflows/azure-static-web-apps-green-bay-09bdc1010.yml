@@ -4,10 +4,9 @@ name: Azure Static Web Apps CI/CD
 # Azure generated this file when the Static Web App was linked to the repository; it is kept
 # under its generated name and job names, but builds the site itself: the Godot Web export and
 # the Astro build must run before upload, so the deploy action uploads the prebuilt web/dist
-# and skips its own build. main deploys production. Same-repository pull requests to main all
-# deploy to one named preview environment, "preview": the free plan has a single staging slot,
-# so each push replaces whatever preview is there instead of creating one per pull request
-# (which filled the slot and failed every later preview). The newest push wins.
+# and skips its own build. Only main deploys, to production. The Static Web App is on the free
+# plan, whose one slot is production, so there is nowhere to put a preview: pull requests build
+# and run every check (gates, site checks, the local synthetic load check) without deploying.
 
 on:
   push:
@@ -24,18 +23,13 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write # the deploy action comments the preview URL on the pull request
+  pull-requests: read
 
 jobs:
   build_and_deploy_job:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     name: Build and Deploy Job
-    # Pull requests share the one preview environment, so their runs take turns rather than
-    # uploading over each other mid-deploy. Production runs queue separately.
-    concurrency:
-      group: swa-deploy-${{ github.event_name == 'pull_request' && 'preview' || github.ref }}
-      cancel-in-progress: false
     env:
       GODOT_VERSION: "4.4-stable"
       GODOT_DIR: ${{ github.workspace }}/../godot
@@ -159,11 +153,12 @@ jobs:
             exit "$code"
           fi
 
-      # Fork pull requests have no access to the deploy token, so they build and check only.
-      # A manual run only builds: the deploy action would treat it as a production deploy.
+      # Only a push to main deploys. Pull requests build and check only: the free plan's one
+      # slot is production, so a preview upload is always rejected. A manual run only builds:
+      # the deploy action would treat it as a production deploy.
       - name: Build And Deploy
         id: builddeploy
-        if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        if: github.event_name == 'push'
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_GREEN_BAY_09BDC1010 }}
@@ -174,13 +169,11 @@ jobs:
           app_location: "web/dist" # Prebuilt site
           api_location: "" # No API in this repository
           output_location: ""
-          # Empty for main (production); every pull request goes to the shared preview slot.
-          deployment_environment: ${{ github.event_name == 'pull_request' && 'preview' || '' }}
           skip_app_build: true
           skip_api_build: true
           ###### End of Repository/Build Configurations ######
 
-  # One synthetic load check against the deployment that was just made. A failure blocks the PR;
+  # One synthetic load check against the production deployment that was just made. A failure fails the run;
   # "inconclusive" (no WebGL2 in the runner) is a warning naming the cause, never an outage.
   synthetic_preview_job:
     needs: build_and_deploy_job
