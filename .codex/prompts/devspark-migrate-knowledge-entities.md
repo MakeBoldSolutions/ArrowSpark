@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark migrate-knowledge-entities command shim.
+description: DevSpark migrate-knowledge-entities command shim.
 ---
 
 ## Prompt Resolution

@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Detect where you are in the delivery lifecycle and run the single next DevSpark command after one confirmation.
 handoffs:
   - label: Start New Work

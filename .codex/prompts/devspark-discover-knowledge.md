@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark discover-knowledge command shim.
+description: DevSpark discover-knowledge command shim.
 ---
 
 ## Prompt Resolution

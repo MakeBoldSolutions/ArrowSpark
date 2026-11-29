@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
-"""Generate the current BSW.DevSpark knowledge index.
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
+"""Generate the current DevSpark knowledge index.
 
 Superset of the legacy flat type-folder model (architecture/, governance/, reference/, ...,
 classified by `type:` frontmatter) and the entity-ontology model
@@ -1795,7 +1795,7 @@ def currency_report(root: Path, *, currency_days: int) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate the current BSW.DevSpark knowledge index")
+    parser = argparse.ArgumentParser(description="Generate the current DevSpark knowledge index")
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--output")
     parser.add_argument("--coverage-output")

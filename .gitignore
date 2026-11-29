@@ -27,7 +27,7 @@ __pycache__/
 .idea/
 .DS_Store
 
-# BSW.DevSpark — personal overrides (never commit)
+# DevSpark — personal overrides (never commit)
 .documentation/*/commands/
 
 # Showcase site (web/)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 # Unified branch-creation entry point .
 # Work branches establish a safe delivery branch without scaffolding a specification.
 set -euo pipefail

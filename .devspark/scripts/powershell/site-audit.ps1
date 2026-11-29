@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 #requires -Version 7.0
 <#
 .SYNOPSIS
@@ -479,7 +479,7 @@ function Get-PatternDetection {
 function Get-DevSparkVersion {
     param([string]$RepoRoot)
 
-    $stampPath = Join-Path $RepoRoot '.devspark/BSW.DevSpark.version'
+    $stampPath = Join-Path $RepoRoot '.devspark/VERSION'
     $legacyStampPath = Join-Path $RepoRoot '.devspark/VERSION'
     $info = @{
         stamp_exists = $false
@@ -725,7 +725,7 @@ if ($OutputFormat -eq 'json') {
     Write-Output "Repository: $repoRoot"
     Write-Output "Scope: $Scope"
     Write-Output "Constitution: $(if ($constitutionInfo.exists) { 'Found' } else { 'MISSING' })"
-    Write-Output "BSW.DevSpark Version: $(if ($devsparkVersion.stamp_exists) { $devsparkVersion.installed_version } else { 'absent' })"
+    Write-Output "DevSpark Version: $(if ($devsparkVersion.stamp_exists) { $devsparkVersion.installed_version } else { 'absent' })"
     Write-Output ""
     Write-Output "File Counts:"
     Write-Output "  Source files: $($fileCategories.source.Count)"

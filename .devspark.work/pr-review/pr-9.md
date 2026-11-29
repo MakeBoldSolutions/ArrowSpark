@@ -125,7 +125,7 @@ Removed tests: none; two assertions were replaced because their premise (the old
 
 | File | Tier | Changes | Type |
 |------|------|---------|------|
-| .devspark/BSW.DevSpark.version | P1 | +2 -2 | Modified |
+| .devspark/VERSION | P1 | +2 -2 | Modified |
 | .claude/commands/devspark-add-application.md | P3 | +15 -0 | Added |
 | .claude/commands/devspark-address-pr-review.md | P3 | +15 -0 | Added |
 | .claude/commands/devspark-analyze.md | P3 | +15 -0 | Added |

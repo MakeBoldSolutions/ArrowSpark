@@ -1,4 +1,4 @@
-<!-- BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com -->
+<!-- DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com -->
 
 ````markdown
 ---
@@ -117,14 +117,14 @@ Skip these by default:
 - `dist/`, `build/`, `bin/`, `obj/`
 - `*.min.js`, `*.map`
 
-### 4. BSW.DevSpark Version Check
+### 4. DevSpark Version Check
 
-Before auditing code, check whether the project's BSW.DevSpark installation is
+Before auditing code, check whether the project's DevSpark installation is
 current. Stale installations may have outdated command files or missing framework scripts.
 
 #### A. Read Version Stamp
 
-Check for `.devspark/BSW.DevSpark.version` first (fallback: legacy `.documentation/DEVSPARK_VERSION`):
+Check for `.devspark/VERSION` first (fallback: legacy `.documentation/DEVSPARK_VERSION`):
 
 - **If both are missing**: Flag `VER1` — stamp absent, version unknown (HIGH)
 - **If present**: Parse `version`, `installed`, and `method` fields (legacy stamp may use `agent`)
@@ -138,16 +138,16 @@ Read the most recent `## [X.Y.Z]` entry in `CHANGELOG.md` (repo root) to get
 
 | Condition | Finding ID | Severity |
 |-----------|-----------|---------|
-| `.devspark/BSW.DevSpark.version` absent and legacy stamp absent | VER1 | HIGH |
+| `.devspark/VERSION` absent and legacy stamp absent | VER1 | HIGH |
 | Installed version < latest version | VER2 | MEDIUM |
 | Agent command files reference `.specify/` or root `memory/`, `scripts/`, `templates/`, or `specs/` paths | VER3 | HIGH |
 | Root-level `memory/`, `scripts/`, `templates/`, or `specs/` directories exist | VER4 | HIGH |
 | Old `devspark.*-old.md` files in agent folder | VER5 | LOW |
 
-Include in the audit report under a **BSW.DevSpark Version** section:
+Include in the audit report under a **DevSpark Version** section:
 
 ```markdown
-## BSW.DevSpark Version
+## DevSpark Version
 
 | Field | Value |
 |-------|-------|
@@ -159,7 +159,7 @@ Include in the audit report under a **BSW.DevSpark Version** section:
 ```
 
 If VER1 or VER2 is present, add to the Recommendations section:
-> Re-run your agent's quickstart guide (or `/devspark-upgrade`) to update BSW.DevSpark.
+> Re-run your agent's quickstart guide (or `/devspark-upgrade`) to update DevSpark.
 
 ### 5. Durable Delta Consistency Audit
 
@@ -477,7 +477,7 @@ Use this format:
 
 | Category | Score | Status |
 |----------|-------|--------|
-| BSW.DevSpark Version | [UP TO DATE / UPGRADE AVAILABLE / UNKNOWN] | [Status] |
+| DevSpark Version | [UP TO DATE / UPGRADE AVAILABLE / UNKNOWN] | [Status] |
 | Durable Delta Consistency | [CONSISTENT / FINDINGS] | [Status] |
 | Knowledge Completeness & Mapping Accuracy | [COMPLETE / GAPS] | [Status] |
 | Constitution Compliance | [X]% | [✅ PASS / ⚠️ PARTIAL / ❌ FAIL] |
@@ -514,11 +514,11 @@ Use this format:
 |----|-----------|-----------|-------|----------|----------------|
 | SEC1 | Security | src/config.py:45 | Hardcoded API key | CRITICAL | Use environment variable |
 
-## BSW.DevSpark Version
+## DevSpark Version
 
 | Field | Value |
 |-------|-------|
-| Installed Version | [version from `.devspark/BSW.DevSpark.version`, or "absent"] |
+| Installed Version | [version from `.devspark/VERSION`, or "absent"] |
 | Latest Version | [LATEST_VERSION] |
 | Install Date | [installed field] |
 | Agent | [agent field] |
@@ -771,7 +771,7 @@ The project constitution defines audit criteria. Create one first:
 2. Define your project's core principles
 3. Then retry: /devspark-site-audit
 
-Learn more: https://dev.azure.com/bswdev/HealthSource/_git/bsw.devspark
+Learn more: https://github.com/MarkHazleton/DevSpark
 ```
 
 **If no issues found**:

@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark repo-story command shim.
+description: DevSpark repo-story command shim.
 ---
 
 ## Prompt Resolution

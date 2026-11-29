@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: For an existing specification, generate a requirements-quality checklist (unit tests for the written requirements). Not used on a work branch.
 handoffs:
   - label: Continue Implementation

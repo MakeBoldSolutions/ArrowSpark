@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark workitem-review command shim.
+description: DevSpark workitem-review command shim.
 ---
 
 ## Prompt Resolution

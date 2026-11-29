@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark site-audit command shim.
+description: DevSpark site-audit command shim.
 ---
 
 ## Prompt Resolution

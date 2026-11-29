@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark merge-from-main command shim.
+description: DevSpark merge-from-main command shim.
 ---
 
 ## Prompt Resolution

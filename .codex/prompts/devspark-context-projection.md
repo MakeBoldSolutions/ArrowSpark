@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark context-projection command shim.
+description: DevSpark context-projection command shim.
 ---
 
 ## Prompt Resolution

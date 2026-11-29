@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: On demand for one specific material concern — challenge whether the work is wrong about the real system it will run in, such as unimplementable conditions, absent operational controls, and unexamined assumptions about code, dependencies, and failure. Never a default gate.
 handoffs:
   - label: Return to Implementation
@@ -315,7 +315,7 @@ same name. Installed repos keep framework templates under `.devspark/templates/`
 
 If none exist at any of those paths, derive risks from first principles using the universal
 failure-mode lens above. Note in the report output: *"No stack/archetype checklists found — consider
-seeding from prior critic runs."* Stock seeds ship with BSW.DevSpark; teams override by placing
+seeding from prior critic runs."* Stock seeds ship with DevSpark; teams override by placing
 files of the same name in `.devspark.work/risk-checklists/`.
 
 Every named tool in a checklist must be paired with the underlying capability so the model can translate across ecosystems. Pattern:

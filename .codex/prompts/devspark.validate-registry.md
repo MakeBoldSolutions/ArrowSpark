@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark validate-registry command shim.
+description: DevSpark validate-registry command shim.
 ---
 
 ## Prompt Resolution

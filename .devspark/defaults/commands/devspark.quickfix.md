@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Optional lightweight WHAT/WHY/HOW record for a defect you have already diagnosed, with targeted constitution checks. /devspark-specify handles fixes too, without a record.
 handoffs:
   - label: View Quickfix History
@@ -525,7 +525,7 @@ The project constitution defines validation criteria. Create one first:
 2. Define your project's core principles
 3. Then retry: /devspark-quickfix {description}
 
-Learn more: https://dev.azure.com/bswdev/HealthSource/_git/bsw.devspark
+Learn more: https://github.com/MarkHazleton/DevSpark
 ```
 
 **High Risk Classification:**

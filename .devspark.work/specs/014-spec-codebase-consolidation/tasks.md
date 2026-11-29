@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: "Task list for Codebase Organization and Consolidation"
 devspark_version: "undetermined"
 plan_semantic_hash: "sem1:97f7c17ef1d3ac883f475a34e5351844ac588df5c74eb7cddd20d8246cab040f"

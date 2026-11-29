@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark update-pr command shim.
+description: DevSpark update-pr command shim.
 ---
 
 ## Prompt Resolution

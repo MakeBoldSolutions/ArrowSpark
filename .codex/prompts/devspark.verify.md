@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark verify command shim.
+description: DevSpark verify command shim.
 ---
 
 ## Prompt Resolution

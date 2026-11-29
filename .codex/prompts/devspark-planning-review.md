@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark planning-review command shim.
+description: DevSpark planning-review command shim.
 ---
 
 ## Prompt Resolution

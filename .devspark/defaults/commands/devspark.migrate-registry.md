@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Move the multi-app registry out of the legacy combined devspark.json into a new, dedicated devspark.registry.json (optional, human-confirmed).
 ---
 

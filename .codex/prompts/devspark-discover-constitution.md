@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark discover-constitution command shim.
+description: DevSpark discover-constitution command shim.
 ---
 
 ## Prompt Resolution

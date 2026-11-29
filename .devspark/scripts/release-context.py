@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 """Collect release context: the durable Git delta, plus .devspark.work retention/archive candidates."""
 
 from __future__ import annotations
@@ -224,7 +224,7 @@ def main() -> int:
         "WORK_ROOT": str(work_root),
         "KNOWLEDGE_ROOT": str(knowledge_root),
         "CHANGELOG_PATH": str(repo / "CHANGELOG.md"),
-        "VERSION_FILE": str(repo / ".devspark" / "BSW.DevSpark.version"),
+        "VERSION_FILE": str(repo / ".devspark" / "VERSION"),
         "CURRENT_VERSION": source_version(repo),
         "LAST_TAG": last_tag,
         "RELEASE_FROM": base_ref,

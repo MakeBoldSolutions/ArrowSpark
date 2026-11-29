@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Review an Azure DevOps work item against the five-dimension standard and offer individually approvable improvements.
 handoffs:
   - label: Start Work From This Item

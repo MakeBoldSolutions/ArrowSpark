@@ -1,6 +1,6 @@
 # Command Preamble Contract
 
-<!-- BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com -->
+<!-- DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com -->
 
 This contract centralizes shared command preamble behavior to reduce prompt bloat and improve consistency.
 

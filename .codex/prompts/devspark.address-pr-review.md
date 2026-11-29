@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark address-pr-review command shim.
+description: DevSpark address-pr-review command shim.
 ---
 
 ## Prompt Resolution

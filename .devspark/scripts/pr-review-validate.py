@@ -1,4 +1,4 @@
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 """Deterministic consistency checks for a written PR review.
 
 Usage: python pr-review-validate.py REVIEW.md [--repo-root DIR] [--range BASE...HEAD]
@@ -109,7 +109,7 @@ def recompute_digest(repo_root: Path, diff_range: str) -> dict | None:
         sum(s.get("added", 0) for s in stats.values()),
         sum(s.get("deleted", 0) for s in stats.values()),
         stats,
-        engine.load_knowledge(repo_root),
+        engine.resolve_knowledge(repo_root),
     )
 
 

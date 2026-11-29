@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark workitem-create command shim.
+description: DevSpark workitem-create command shim.
 ---
 
 ## Prompt Resolution
