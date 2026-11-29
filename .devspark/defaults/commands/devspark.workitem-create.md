@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Draft one Azure DevOps work item from a DevSpark spec or the current conversation and create it after confirmation.
 handoffs:
   - label: Review the Created Item

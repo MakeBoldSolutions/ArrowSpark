@@ -67,7 +67,7 @@ about independently of presentation.
 
   Both must exit `0` with every printed `*_FAILURES=0` marker. See
   [`tests/README.md`](tests/README.md) for what each suite covers.
-- **Workflow**: this project uses [BSW.DevSpark](https://dev.azure.com/bswdev/HealthSource/_git/bsw.devspark)
+- **Workflow**: this project uses [DevSpark](https://dev.makeboldspark.com)
   for specification, planning, and review; see [`AGENTS.md`](AGENTS.md) and
   [`CLAUDE.md`](CLAUDE.md) for the resolution rules those commands follow, and
   `.knowledge/` for durable architecture and product documentation.

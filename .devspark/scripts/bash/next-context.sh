@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 # Next-step router context script.
 # Detects the current lifecycle state locally (git + filesystem, best-effort gh)
 # and recommends the single next DevSpark command to run.

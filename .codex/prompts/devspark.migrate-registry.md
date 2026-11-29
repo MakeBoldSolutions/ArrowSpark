@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark migrate-registry command shim.
+description: DevSpark migrate-registry command shim.
 ---
 
 ## Prompt Resolution

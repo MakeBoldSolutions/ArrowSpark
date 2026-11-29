@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark implement command shim.
+description: DevSpark implement command shim.
 ---
 
 ## Prompt Resolution

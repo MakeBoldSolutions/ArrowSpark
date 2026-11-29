@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark checklist command shim.
+description: DevSpark checklist command shim.
 ---
 
 ## Prompt Resolution

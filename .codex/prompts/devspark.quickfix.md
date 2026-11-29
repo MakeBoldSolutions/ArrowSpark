@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark quickfix command shim.
+description: DevSpark quickfix command shim.
 ---
 
 ## Prompt Resolution

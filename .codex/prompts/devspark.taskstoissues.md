@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark taskstoissues command shim.
+description: DevSpark taskstoissues command shim.
 ---
 
 ## Prompt Resolution

@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: For an existing specification bundle, run Analyze, Critic when applicable, and Judge as one bounded planning decision before implementation. On a work branch, Judge only adjudicates a genuine conflict on demand.
 handoffs:
   - label: Implement

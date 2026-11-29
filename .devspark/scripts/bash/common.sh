@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 # Common functions and variables for all scripts
 
 # Get repository root, with fallback for non-git repositories
@@ -18,7 +18,7 @@ get_repo_root() {
 # Single canonical resolver for build_knowledge_index.py. The framework-managed copy under
 # .devspark/scripts/ always wins when present, so every caller (CI, site-audit, create-pr,
 # get-pr-context, release-context, /devspark-explain) agrees on one implementation. The repo-root
-# copy is used only when .devspark/scripts/ has none -- BSW.DevSpark's own self-hosted repo, where
+# copy is used only when .devspark/scripts/ has none -- DevSpark's own self-hosted repo, where
 # scripts/ IS the canonical source packaged into .devspark/scripts/ for every installed repository.
 resolve_knowledge_engine() {
     local repo_root="$1"
@@ -38,7 +38,7 @@ get_devspark_version() {
     local version="unknown"
     local candidate
 
-    for candidate in "$repo_root/.devspark/BSW.DevSpark.version" "$repo_root/.documentation/DEVSPARK_VERSION"; do
+    for candidate in "$repo_root/.devspark/VERSION" "$repo_root/.documentation/DEVSPARK_VERSION"; do
         [[ -f "$candidate" ]] || continue
         version="$(sed -n 's/^[[:space:]]*version:[[:space:]]*\([^[:space:]]\{1,\}\).*/\1/p' "$candidate" | head -n 1)"
         if [[ -z "$version" ]]; then
@@ -974,7 +974,7 @@ generate_scope_report() {
     local repo_root
     repo_root=$(get_repo_root)
 
-    echo "## BSW.DevSpark Scope Report"
+    echo "## DevSpark Scope Report"
     echo ""
     echo "**Scope type**: ${DEVSPARK_SCOPE:-unknown}"
     echo "**Documentation root**: ${DEVSPARK_DOC_ROOT:-unknown}"
@@ -998,7 +998,7 @@ generate_scope_report() {
 
 # Print scope summary
 print_scope_summary() {
-    echo "--- BSW.DevSpark Scope ---"
+    echo "--- DevSpark Scope ---"
     echo "scope: ${DEVSPARK_SCOPE:-unknown}"
     echo "doc-root: ${DEVSPARK_DOC_ROOT:-unknown}"
     if [[ -n "$DEVSPARK_APP_ID" ]]; then

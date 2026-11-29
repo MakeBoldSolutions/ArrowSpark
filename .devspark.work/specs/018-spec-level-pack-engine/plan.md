@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 devspark_version: "9.3.0"
 spec_semantic_hash: "sem1:d97d78d6e5bc5fd2cd45daef92050b94a6890ab751b730f2b0cda43ffbe95528"
 participants:

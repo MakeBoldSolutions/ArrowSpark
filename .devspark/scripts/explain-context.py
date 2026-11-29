@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 """Resolve a free-text topic against `.knowledge/` and code for `/devspark.explain`.
 
 Reuses `build_knowledge_index.py` (frontmatter parsing, git-log dates, the built index) rather

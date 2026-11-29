@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 """Evidence-based `.knowledge` maintenance discovery for `/devspark.discover-knowledge`.
 
 Discovery proposes, evidence supports, humans approve: this script never promotes inferred

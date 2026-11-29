@@ -1,5 +1,6 @@
 #!/usr/bin/env pwsh
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
+#requires -Version 7.0
 # Common PowerShell functions analogous to common.sh
 
 function Get-RepoRoot {
@@ -19,7 +20,7 @@ function Get-RepoRoot {
 # Single canonical resolver for build_knowledge_index.py. The framework-managed copy under
 # .devspark/scripts/ always wins when present, so every caller (CI, site-audit, create-pr,
 # get-pr-context, release-context, /devspark-explain) agrees on one implementation. The repo-root
-# copy is used only when .devspark/scripts/ has none -- BSW.DevSpark's own self-hosted repo, where
+# copy is used only when .devspark/scripts/ has none -- DevSpark's own self-hosted repo, where
 # scripts/ IS the canonical source packaged into .devspark/scripts/ for every installed repository.
 function Resolve-KnowledgeEngine {
     param([string]$RepoRoot)
@@ -41,7 +42,7 @@ function Get-DevSparkVersion {
     if (-not $RepoRoot) { $RepoRoot = Get-RepoRoot }
 
     $version = 'unknown'
-    $stamp = Join-Path $RepoRoot '.devspark/BSW.DevSpark.version'
+    $stamp = Join-Path $RepoRoot '.devspark/VERSION'
     $legacy = Join-Path $RepoRoot '.documentation/DEVSPARK_VERSION'
 
     foreach ($candidate in @($stamp, $legacy)) {
@@ -1023,7 +1024,7 @@ function Write-ScopeReport {
 
     $repoRoot = Get-RepoRoot
 
-    Write-Output "## BSW.DevSpark Scope Report"
+    Write-Output "## DevSpark Scope Report"
     Write-Output ""
     Write-Output "**Scope type**: $($Scope.Scope)"
     Write-Output "**Documentation root**: $($Scope.DocRoot)"
@@ -1046,7 +1047,7 @@ function Write-ScopeReport {
 function Write-ScopeSummary {
     param([PSCustomObject]$Scope)
 
-    Write-Output "--- BSW.DevSpark Scope ---"
+    Write-Output "--- DevSpark Scope ---"
     Write-Output "scope: $($Scope.Scope)"
     Write-Output "doc-root: $($Scope.DocRoot)"
     if ($Scope.AppId) {

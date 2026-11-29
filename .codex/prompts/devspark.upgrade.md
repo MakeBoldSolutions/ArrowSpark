@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark upgrade command shim.
+description: DevSpark upgrade command shim.
 ---
 
 ## Prompt Resolution

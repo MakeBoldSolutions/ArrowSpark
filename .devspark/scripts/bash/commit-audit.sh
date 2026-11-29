@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 # Build commit-history audit context for /devspark.commit-audit
 # Usage:
 #   commit-audit.sh [--json] [--scope=<full|velocity|hygiene|dora|contributors|ai|architecture>]

@@ -1,6 +1,6 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
-description: Check the installed BSW.DevSpark version, identify stale framework files, and guide a safe upgrade to the latest release
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
+description: Check the installed DevSpark version, identify stale framework files, and guide a safe upgrade to the latest release
 ---
 
 <!-- markdownlint-disable MD040 -->
@@ -22,10 +22,10 @@ You **MUST** consider the user input before proceeding (if not empty). Supported
 
 ## Overview
 
-This command checks whether the consumer project's installed BSW.DevSpark matches the
+This command checks whether the consumer project's installed DevSpark matches the
 latest available version and guides you through a safe upgrade. It:
 
-1. Reads `.devspark/BSW.DevSpark.version` to find the installed version (fallback: legacy `.documentation/DEVSPARK_VERSION`)
+1. Reads `.devspark/VERSION` to find the installed version (fallback: legacy `.documentation/DEVSPARK_VERSION`)
 2. Detects the latest version from `CHANGELOG.md` or `pyproject.toml`
 3. Classifies files across the four roots by ownership
 4. Identifies stale or missing framework files
@@ -35,7 +35,7 @@ latest available version and guides you through a safe upgrade. It:
 
 ### Execution
 
-Run the canonical BSW.DevSpark install/upgrade/migration guide directly from your AI agent —
+Run the canonical DevSpark install/upgrade/migration guide directly from your AI agent —
 the agent-specific guide under `quickstart/`. This guide is the manifest-driven source of
 truth for install and upgrade. It refreshes `.devspark/`, preserves `.devspark.work/`,
 `.knowledge/`, and `.archive/`, and explicitly migrates legacy layouts to the four-root
@@ -47,10 +47,10 @@ model when required. This is the only supported install/upgrade path.
 
 ### 1. Read Installed Version
 
-Check for `.devspark/BSW.DevSpark.version` first:
+Check for `.devspark/VERSION` first:
 
 ```text
-.devspark/BSW.DevSpark.version
+.devspark/VERSION
 ```
 
 Expected format (preferred key-value):
@@ -116,13 +116,13 @@ touched). Use this classification:
 
 #### Command Resolution Order
 
-BSW.DevSpark uses a **3-tier override system** for command prompts. When an AI agent
+DevSpark uses a **3-tier override system** for command prompts. When an AI agent
 runs a `/devspark-*` command, it resolves the prompt in this order (first match wins):
 
 ```text
 1. .devspark.work/{git-user}/commands/   ← Per-user overrides (via /devspark-personalize)
 2. .devspark.work/commands/              ← Team customizations (yours to edit freely)
-3. .devspark/defaults/commands/     ← Stock BSW.DevSpark prompts (upgrade overwrites ONLY this)
+3. .devspark/defaults/commands/     ← Stock DevSpark prompts (upgrade overwrites ONLY this)
 ```
 
 **Key principle: upgrades NEVER touch `.devspark.work/commands/`.** They only write
@@ -140,7 +140,7 @@ These are written to `.devspark/` and should match the latest version:
 - `.devspark/templates/` — stock helper templates
 - `.devspark/templates/skills/` — portable Agent Skill packages (SKILL.md + scripts + references) consumed by commands such as `/devspark-specify`
 - `.devspark/scripts/bash/*.sh` and `.devspark/scripts/powershell/*.ps1` — both sets always present
-- `.devspark/BSW.DevSpark.version`
+- `.devspark/VERSION`
 - Command entry points, one per stock command:
   - `.github/skills/devspark-<cmd>/SKILL.md` (GitHub Copilot: the manifest category `skill`)
   - `.claude/commands/devspark-*.md`
@@ -190,7 +190,7 @@ Check for signs that the install needs updating:
 
 | Check | Issue | Severity |
 |-------|-------|----------|
-| `.devspark/BSW.DevSpark.version` absent (and legacy stamp absent) | No version stamp | HIGH |
+| `.devspark/VERSION` absent (and legacy stamp absent) | No version stamp | HIGH |
 | VERSION stamp present but older than `LATEST_VERSION` | Out of date | MEDIUM |
 | Old `devspark.*-old.md` command files in agent folder | Leftover duplicates | LOW |
 
@@ -287,7 +287,7 @@ For every command prompt that delegates to a skill (currently `/devspark-specify
 
 #### 7a. Update stock defaults
 
-Write the latest BSW.DevSpark prompt templates to `.devspark/defaults/commands/`
+Write the latest DevSpark prompt templates to `.devspark/defaults/commands/`
 and **both** script sets to `.devspark/scripts/bash/` and `.devspark/scripts/powershell/`.
 Always sync both sets regardless of the current OS — a repo is shared across macOS,
 Linux, and Windows, so both sets must be present at all times.
@@ -380,7 +380,7 @@ The quarantine only adds new files. This procedure never touches, modifies, dele
 
 After the upgrade completes:
 
-1. **Read `.devspark/BSW.DevSpark.version` again** — confirm version updated
+1. **Read `.devspark/VERSION` again** — confirm version updated
 2. **Verify `.devspark/defaults/commands/` has latest prompts**
 3. **Confirm `.devspark.work/commands/` is untouched** — team customizations preserved
 4. **Confirm `constitution.md` is intact** (never touched by upgrades)
@@ -404,7 +404,7 @@ Post-Upgrade Verification
 #### Upgrade performed
 
 ```
-BSW.DevSpark Upgrade Summary
+DevSpark Upgrade Summary
   Previous Version : <INSTALLED_VERSION>
   New Version      : <LATEST_VERSION>
   Install Method   : <INSTALL_METHOD>
@@ -428,7 +428,7 @@ Next steps:
 #### Already up to date
 
 ```
-BSW.DevSpark is up to date.
+DevSpark is up to date.
   Version : <INSTALLED_VERSION>
   Method  : <INSTALL_METHOD>
   Date    : <INSTALL_DATE>
@@ -472,10 +472,10 @@ produce only the plan — never modify files.
 
 ### Version Stamp is Authoritative
 
-`.devspark/BSW.DevSpark.version` is the primary source of truth for the installed version in a
+`.devspark/VERSION` is the primary source of truth for the installed version in a
 consumer project. Legacy `.documentation/DEVSPARK_VERSION` may appear in older
 installs and should be read only as a fallback. After any successful upgrade,
-verify `.devspark/BSW.DevSpark.version` was updated. If the stamp is absent after an upgrade,
+verify `.devspark/VERSION` was updated. If the stamp is absent after an upgrade,
 warn the user and suggest re-running this command.
 
 ### Constitution is Never Touched

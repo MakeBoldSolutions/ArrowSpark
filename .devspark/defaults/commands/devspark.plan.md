@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Optional — record design decisions when a material uncertainty justifies it. Advisory on a work branch and never a gate; for an existing specification bundle, produces its full planning package.
 handoffs:
   - label: Recommend Next Step

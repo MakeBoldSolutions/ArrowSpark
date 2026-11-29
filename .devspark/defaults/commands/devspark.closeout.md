@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Re-decide whether the active route is finished by classifying every open finding against the convergence rule, without re-running verification.
 handoffs:
   - label: Create Pull Request

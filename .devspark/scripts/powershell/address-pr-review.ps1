@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 #requires -Version 7.0
 # Helper script for /devspark.address-pr-review
 # -PrId: parse review file and emit open findings JSON
@@ -44,7 +44,7 @@ function Write-GateFailure {
         [string[]]$OffendingPaths
     )
 
-    Write-Error "BSW.DevSpark: $Message"
+    Write-Error "DevSpark: $Message"
     if ($OffendingPaths.Count -gt 0) {
         Write-Error "Offending staged paths:"
         foreach ($item in $OffendingPaths) {
@@ -78,13 +78,13 @@ if ($Gate) {
 }
 
 if (-not $PrId) {
-    Write-Error 'BSW.DevSpark: Provide -PrId <N> or -Gate <code-only|review-only>.'
+    Write-Error 'DevSpark: Provide -PrId <N> or -Gate <code-only|review-only>.'
     exit 1
 }
 
 $normalizedPrId = ($PrId -replace '^#', '').Trim()
 if ($normalizedPrId -notmatch '^\d+$') {
-    Write-Error "BSW.DevSpark: Invalid PR id '$PrId'. Expected a positive integer."
+    Write-Error "DevSpark: Invalid PR id '$PrId'. Expected a positive integer."
     exit 1
 }
 
@@ -92,7 +92,7 @@ $repoRoot = Get-RepoRoot
 $reviewFile = Join-Path $repoRoot ".devspark.work/pr-review/pr-$normalizedPrId.md"
 
 if (-not (Test-Path -LiteralPath $reviewFile)) {
-    Write-Error "BSW.DevSpark: Review file not found: $reviewFile"
+    Write-Error "DevSpark: Review file not found: $reviewFile"
     exit 1
 }
 
@@ -112,7 +112,7 @@ if ($pythonCommand) {
             exit 1
         }
     } else {
-        Write-Error "BSW.DevSpark: Python inspection prerequisite check failed: $($probeOutput -join ' ')"
+        Write-Error "DevSpark: Python inspection prerequisite check failed: $($probeOutput -join ' ')"
         exit 1
     }
 }

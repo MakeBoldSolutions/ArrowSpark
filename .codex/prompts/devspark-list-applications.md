@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark list-applications command shim.
+description: DevSpark list-applications command shim.
 ---
 
 ## Prompt Resolution

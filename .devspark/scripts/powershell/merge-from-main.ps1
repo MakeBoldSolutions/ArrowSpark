@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 #requires -Version 7.0
 # Helper script for /devspark.merge-from-main
 # Default: fetch <Remote>/<Base> and merge it into the current branch.

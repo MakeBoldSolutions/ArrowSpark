@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark release command shim.
+description: DevSpark release command shim.
 ---
 
 ## Prompt Resolution

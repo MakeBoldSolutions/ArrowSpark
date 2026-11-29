@@ -31,7 +31,7 @@ There is no folder or spec numbered 015 under `specs/`; it is the quickfix recor
 - Stack: Godot 4.4 target, GDScript, Maaack's Game Template. Python 3.11+
   launchers. Astro and strict TypeScript for the showcase in `web/`.
 - Constitution 2.3.0 (2026-10-14: defines the supported desktop browsers).
-  BSW.DevSpark 9.5.1.
+  DevSpark 9.5.1.
 
 ## Catalog: 34 puzzles in four groups
 

@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark closeout command shim.
+description: DevSpark closeout command shim.
 ---
 
 ## Prompt Resolution

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 # Helper script for /devspark.address-pr-review
 # --pr-id: parse review file and emit open findings
 # --gate:  enforce staged-path isolation for code-only or review-only commits
@@ -51,7 +51,7 @@ is_review_path() {
 write_gate_failure() {
     local message="$1"
     shift
-    printf 'BSW.DevSpark: %s\n' "$message" >&2
+    printf 'DevSpark: %s\n' "$message" >&2
     if [[ $# -gt 0 ]]; then
         printf 'Offending staged paths:\n' >&2
         for path in "$@"; do
@@ -94,7 +94,7 @@ if [[ -n "$GATE" ]]; then
         fi
 
     else
-        printf 'BSW.DevSpark: Invalid --gate value "%s". Expected code-only or review-only.\n' "$GATE" >&2
+        printf 'DevSpark: Invalid --gate value "%s". Expected code-only or review-only.\n' "$GATE" >&2
         exit 1
     fi
 
@@ -106,14 +106,14 @@ fi
 # PR findings mode
 # ---------------------------------------------------------------------------
 if [[ -z "$PR_ID" ]]; then
-    printf 'BSW.DevSpark: Provide --pr-id <N> or --gate <code-only|review-only>.\n' >&2
+    printf 'DevSpark: Provide --pr-id <N> or --gate <code-only|review-only>.\n' >&2
     exit 1
 fi
 
 # Strip leading #
 NORMALIZED="${PR_ID#\#}"
 if ! [[ "$NORMALIZED" =~ ^[0-9]+$ ]]; then
-    printf 'BSW.DevSpark: Invalid PR id "%s". Expected a positive integer.\n' "$PR_ID" >&2
+    printf 'DevSpark: Invalid PR id "%s". Expected a positive integer.\n' "$PR_ID" >&2
     exit 1
 fi
 
@@ -121,7 +121,7 @@ REPO_ROOT="$(get_repo_root)"
 REVIEW_FILE="$REPO_ROOT/.devspark.work/pr-review/pr-${NORMALIZED}.md"
 
 if [[ ! -f "$REVIEW_FILE" ]]; then
-    printf 'BSW.DevSpark: Review file not found: %s\n' "$REVIEW_FILE" >&2
+    printf 'DevSpark: Review file not found: %s\n' "$REVIEW_FILE" >&2
     exit 1
 fi
 
@@ -144,7 +144,7 @@ if [[ -n "$PYTHON" ]]; then
             exit 1
         fi
     else
-        printf 'BSW.DevSpark: Python inspection prerequisite check failed: %s\n' "$probe_output" >&2
+        printf 'DevSpark: Python inspection prerequisite check failed: %s\n' "$probe_output" >&2
         exit 1
     fi
 elif [[ "$HAS_MODERN_STATE" == "true" ]]; then

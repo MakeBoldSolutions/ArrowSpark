@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark clarify command shim.
+description: DevSpark clarify command shim.
 ---
 
 ## Prompt Resolution

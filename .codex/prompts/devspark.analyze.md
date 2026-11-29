@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark analyze command shim.
+description: DevSpark analyze command shim.
 ---
 
 ## Prompt Resolution

@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark commit-audit command shim.
+description: DevSpark commit-audit command shim.
 ---
 
 ## Prompt Resolution

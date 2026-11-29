@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: "Task list for Game UI Improvements"
 devspark_version: "9.2.0"
 plan_semantic_hash: "sem1:3ec711d836231bf71894a1996b0d33f6b5ee92eeb076ecfe53ac954f807c8354"

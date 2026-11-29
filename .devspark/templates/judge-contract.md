@@ -1,6 +1,6 @@
 # Judge Contract
 
-<!-- BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com -->
+<!-- DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com -->
 
 Use this contract whenever Planning Review adjudicates the findings of Analyze and Critic into one planning decision.
 

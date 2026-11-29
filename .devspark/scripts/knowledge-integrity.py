@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
 """Knowledge integrity validation (DevSpark 7.6): one repository, one coherent `.knowledge`.
 
 Answers "does every DevSpark knowledge consumer in this repository operate against one coherent

@@ -124,14 +124,14 @@ progress and play count.
 
 - Godot 4.4 and GDScript; `.tscn` scenes and `.tres` resources.
 - Maaack's Game Template under `addons/maaacks_game_template/`.
-- Git for source control; BSW.DevSpark for specification and development workflows.
+- Git for source control; DevSpark for specification and development workflows.
 - Framework scripts are available for both PowerShell and Bash.
 - Knowledge-index tooling uses Python 3.11+ and PyYAML.
 - Match planning and verification effort to the scope of the change.
 - Preserve existing behavior unless a requested change intentionally alters it.
 - Keep current guidance in `.knowledge/`; keep temporary planning and command
   overrides in `.devspark.work/`.
-- Refresh stock framework files from BSW infrastructure while preserving project
+- Refresh stock framework files from DevSpark infrastructure while preserving project
   knowledge and team/personal overrides.
 
 ## Governance

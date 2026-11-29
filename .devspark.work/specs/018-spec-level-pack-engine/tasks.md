@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: "Task list for the level pack engine"
 devspark_version: "9.3.0"
 plan_semantic_hash: "sem1:c0e26606a36f65ba2bf8af4e44d2843e26f89c17a843534044e7f2d16ca47db8"

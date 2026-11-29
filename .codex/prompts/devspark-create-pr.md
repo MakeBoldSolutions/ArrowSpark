@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark create-pr command shim.
+description: DevSpark create-pr command shim.
 ---
 
 ## Prompt Resolution

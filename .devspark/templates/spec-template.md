@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 devspark_version: "<version that authored this spec; omit if undeterminable>"
 classification: full-spec
 risk_level: medium
@@ -7,7 +7,7 @@ target_workflow: specify-full
 required_artifacts: spec, plan, tasks
 recommended_next_step: plan
 required_gates: checklist, analyze, critic # optionally add verify:<mode> entries when empirical proof is required
-depends_on: [] # optional cross-repo references, e.g. ["bsw.category:054-shadow-events"]
+depends_on: [] # optional cross-repo references, e.g. ["devspark.category:054-shadow-events"]
 supersedes: [] # optional cross-repo supersession refs, e.g. ["triage:003-classify-intent-v1"]
 participants:
   owner: human

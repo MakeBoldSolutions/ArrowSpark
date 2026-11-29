@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark next command shim.
+description: DevSpark next command shim.
 ---
 
 ## Prompt Resolution

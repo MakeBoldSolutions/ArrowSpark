@@ -1,5 +1,5 @@
 ---
-source: "BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com"
+source: "DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com"
 description: Produce empirical proof-of-change evidence (not document review) for the declared verification proof mode(s), classify what it surfaced, and decide whether the work is finished.
 handoffs:
   - label: Create Pull Request

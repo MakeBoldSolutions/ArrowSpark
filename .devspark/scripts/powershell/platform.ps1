@@ -1,6 +1,7 @@
 #!/usr/bin/env pwsh
-# BSW.DevSpark - (c) 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com
-# Platform detection and adapter for BSW.DevSpark scripts
+# DevSpark - (c) 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com
+#requires -Version 7.0
+# Platform detection and adapter for DevSpark scripts
 # Detects GitHub, Azure DevOps, or GitLab and exports platform-specific values.
 #
 # Usage: . "$PSScriptRoot/platform.ps1"

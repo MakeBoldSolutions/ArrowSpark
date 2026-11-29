@@ -1,6 +1,6 @@
 # Verification Contract
 
-<!-- BSW.DevSpark — © 2026 Baylor Scott & White Health. Source: https://bsw-devspark.bswhive.com -->
+<!-- DevSpark — © 2026 Make Bold Solutions. Source: https://dev.makeboldspark.com -->
 
 Use this contract whenever a workflow declares, produces, or consumes a `verify` gate (`gates/verify.md`).
 
@@ -152,7 +152,8 @@ exists; the required execution authority and runtime/environment match; and inte
 do not invalidate that evidence. Compare the recorded commit with HEAD plus staged and unstaged
 changes and relevant untracked inputs. Apply the same rule to direct edits, merges and rebases:
 
-- Only planning/review bookkeeping changed: reuse, unless it changes the required proof itself.
+- Only planning/review bookkeeping, or documentation that no test, build or required proof reads,
+  changed: reuse, unless it changes the required proof itself.
 - A tested behavior, dependency, test, shared fixture, configuration, or environment changed:
   this invalidates it for affected checks. Run those checks again. When impact cannot be bounded,
   rerun the recorded scope rather than assuming independence.

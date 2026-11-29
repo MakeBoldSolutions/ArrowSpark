@@ -1,5 +1,5 @@
 ---
-description: BSW.DevSpark critic command shim.
+description: DevSpark critic command shim.
 ---
 
 ## Prompt Resolution
