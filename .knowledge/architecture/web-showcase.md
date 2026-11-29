@@ -79,9 +79,19 @@ narrow screens.
   the export, both regression gates and CI. `web/.gdignore` keeps Godot from
   importing the site tree. `node web/scripts/export-game.mjs --godot <4.4>`
   exports into `web/public/game/<build>/` (git-ignored; `<build>` defaults to
-  the commit's short SHA), copies the shell's stylesheet beside it, and prints
+  the commit's short SHA), copies the shell's stylesheet and `packed-fetch.js`
+  beside it, writes gzip copies `index.wasm.gz` and `index.pck.gz`, and prints
   the build id for `PUBLIC_GAME_BUILD`. Every build therefore gets a new
   path, so engine files can be cached as immutable.
+- **Compressed loading.** The static host compresses HTML and JavaScript but
+  serves `.wasm` and `.pck` as they are (about 45 MB). The shell loads
+  `web/game-shell/packed-fetch.js` first; it wraps `fetch` so a request for
+  `index.wasm` or `index.pck` downloads the `.gz` copy (about 10.4 MB) and
+  unpacks it with `DecompressionStream` as it arrives. The engine's own
+  progress callback therefore counts real unpacked bytes. If the browser has no
+  `DecompressionStream`, or the `.gz` is missing or fails, the plain file is
+  fetched instead; a host that already removed the gzip is detected from
+  `Content-Encoding`. Covered by `web/tests/packed-fetch.test.ts`.
 - **Shell.** The custom shell is Godot's default loader with three changes:
   its styles live in `web/game-shell/shell.css` (copied next to the export)
   so the shell keeps a single inline script; that script suppresses browser
