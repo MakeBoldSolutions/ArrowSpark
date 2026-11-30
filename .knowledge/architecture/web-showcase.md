@@ -79,9 +79,19 @@ narrow screens.
   the export, both regression gates and CI. `web/.gdignore` keeps Godot from
   importing the site tree. `node web/scripts/export-game.mjs --godot <4.4>`
   exports into `web/public/game/<build>/` (git-ignored; `<build>` defaults to
-  the commit's short SHA), copies the shell's stylesheet beside it, and prints
+  the commit's short SHA), copies the shell's stylesheet and `packed-fetch.js`
+  beside it, writes gzip copies `index.wasm.gz` and `index.pck.gz`, and prints
   the build id for `PUBLIC_GAME_BUILD`. Every build therefore gets a new
   path, so engine files can be cached as immutable.
+- **Compressed loading.** The static host compresses HTML and JavaScript but
+  serves `.wasm` and `.pck` as they are (about 45 MB). The shell loads
+  `web/game-shell/packed-fetch.js` first; it wraps `fetch` so a request for
+  `index.wasm` or `index.pck` downloads the `.gz` copy (about 10.4 MB) and
+  unpacks it with `DecompressionStream` as it arrives. The engine's own
+  progress callback therefore counts real unpacked bytes. If the browser has no
+  `DecompressionStream`, or the `.gz` is missing or fails, the plain file is
+  fetched instead; a host that already removed the gzip is detected from
+  `Content-Encoding`. Covered by `web/tests/packed-fetch.test.ts`.
 - **Shell.** The custom shell is Godot's default loader with three changes:
   its styles live in `web/game-shell/shell.css` (copied next to the export)
   so the shell keeps a single inline script; that script suppresses browser
@@ -364,11 +374,12 @@ Static Web Apps with the official deploy action (`skip_app_build`, because
 the Godot export and Astro build must run first; secret
 `AZURE_STATIC_WEB_APPS_API_TOKEN_GREEN_BAY_09BDC1010`, the deploy token Azure
 created for this Static Web App; `PUBLIC_REACTIONS_URL` comes from a
-repository variable). It is the only workflow that deploys the site. Fork
-pull requests and manual runs build and check without deploying. Each same-repository pull request to `main` gets a
-preview environment, closed when the pull request closes, and `main` deploys
-production at `https://arrow.makeboldspark.com`. The synthetic check runs
-against every deployment; a failure on a preview blocks the pull request. A
-scheduled daily run checks production, but only while the repository
+repository variable). It is the only workflow that deploys the site, and only
+a push to `main` deploys, to production at `https://arrow.makeboldspark.com`.
+The Static Web App is on the free plan, whose one slot is production, so
+there are no preview environments: pull requests and manual runs build and
+run every check (both gates, the site checks and the local synthetic load
+check) without deploying. The synthetic check also runs against each
+production deployment. A scheduled daily run checks production, but only while the repository
 variable `SYNTHETIC_DAILY` is `true` (set for the learning window, then
 switched off).
