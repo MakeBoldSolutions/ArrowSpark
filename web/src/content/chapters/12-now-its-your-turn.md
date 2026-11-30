@@ -18,14 +18,14 @@ sources:
     url: https://github.com/MakeBoldSolutions/ArrowSpark/commit/72e52ead6ecea34f3bec402d16466d9189f084e7
   - label: "Spec 010 pull request"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/4
-updated: 2026-11-08
+updated: 2026-11-29
 ---
 
 In [the first chapter](/story/finding-the-gap/) I said ArrowSpark had two jobs: be a good puzzle, and be an honest test of a method. This last chapter grades both, and the honest grade is *partial, and here's precisely how.*
 
 ## The whole clock
 
-Here's the entire project on one page, from the first commit to the merge of the Reference Knot. Times are local, from the commit log. The clock stops there, at Spec 010. The work after it is told in [Part 9](/story/the-game-goes-online/), [Part 10](/story/a-phone-in-landscape/) and [Part 11](/story/from-one-level-to-a-game/) and is not counted in these figures.
+Here's the entire project on one page, from the first commit to the merge of the Reference Knot. Times are local, from the commit log. The clock stops there, at Spec 010. The work after it is told in [Part 9](/story/the-game-goes-online/), [Part 10](/story/a-phone-in-landscape/), [Part 11](/story/from-one-level-to-a-game/) and [Part 13](/story/a-reason-to-come-back/) and is not counted in these figures.
 
 | Milestone | When | Elapsed since first commit |
 |---|---|---|
@@ -91,10 +91,10 @@ From the notes I kept along the way, here's what the method took from a game:
 
 ## What's still open
 
-- **One person has played the Reference Knot to the end, and it's the person who designed it.** No independent player has validated it, and as of November 2026 I am still the only person who has tested the game. That's the most important open fact in this whole series.
-- **Nobody new has tried to find it.** Whether a first-time player opens Level Select and finds the ArrowSpark Levels group without help was deferred to this showcase.
-- **Mobile web is a beta.** The game plays on phones and tablets in both orientations, with tap, one-finger drag and pinch. Those gestures work on the one real phone I have tested, a Pixel 7 Pro in Chrome. I have played it on that phone both upright and sideways. No iPhone has been tried at all.
-- **The generator came before the evidence it was supposed to wait for.** I said the order was rules, contract, viewport, hand-authored knots, human evidence, and *then* maybe a generator that encodes what people actually enjoyed. A generator now exists, as developer tooling, and the human evidence is still thin. It can prove a board is solvable and hit a range of measurements. It can't tell whether anyone would enjoy the result, so what it should optimize is still an open question.
+- **One person has played the Reference Knot to the end, and it's the person who designed it.** No independent player has validated it, and as of late November 2026 I have still done nearly all of the testing. That's the most important open fact in this whole series.
+- **Nobody new has tried to find their way.** Whether a first-time player climbs from Getting Started toward the Reference Knot without help was deferred to this showcase.
+- **Mobile web is a beta.** The game plays on phones and tablets in both orientations, with tap, one-finger drag and pinch. Those gestures work on the one real phone I have tested, a Pixel 7 Pro in Chrome. I have played it on that phone both upright and sideways. One iPhone has had an informal test, held upright, and the game was playable; that is not a structured test.
+- **The generator came before the evidence it was supposed to wait for.** I said the order was rules, contract, viewport, hand-authored knots, human evidence, and *then* maybe a generator that encodes what people actually enjoyed. A generator now exists, as developer tooling, and has built 100 of the game's 134 levels, while the human evidence is still thin. It can prove a board is solvable and hit a range of measurements. It can't tell whether anyone would enjoy the result, so what it should optimize is still an open question.
 - **"Hard but never unsolvable" is a claim I can prove. "Satisfying" is one I can only test on people.**
 
 ## Back to the gap
@@ -107,6 +107,6 @@ The most valuable thing I did wasn't write code. It was ask, after every step, *
 
 ## Now it's your turn
 
-So here is the request. [Play it](/play/). New Game starts at First Knot, the first of nine levels that climb to the Reference Knot, and Level Select will take you straight there if you'd rather. You don't need to read anything first, and if you have already read this far, that's fine too; the reaction form asks which.
+So here is the request. [Play it](/play/). New Game starts at the first level of Getting Started, the easiest of five tiers that climb to the Reference Knot, and Level Select will take you to any level if you'd rather. You don't need to read anything first, and if you have already read this far, that's fine too; the reaction form asks which.
 
-Then tell us two things, honestly: what you thought of the game, and what you thought of the way it was built. A "no" is as useful as a "yes". The reactions are optional and anonymous: no account, no tracking, nothing that identifies you.
+Then tell us two things, honestly: what you thought of the game, and what you thought of the way it was built. A "no" is as useful as a "yes". The reactions are optional and anonymous: no account, no tracking, nothing that identifies you. Your progress stays on your own device.

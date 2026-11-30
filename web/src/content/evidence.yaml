@@ -1,28 +1,34 @@
-# What we can show, and what we can't. Counts are taken at the Spec 010 merge (6e60e11).
+# What we can show, and what we can't. Gate counts are taken at release 0.1.0 plus the roadmap commit (6beb7dc).
 
 automated:
-  - title: Over 4,000 passing checks
-    detail: "4,109 PASS lines across the two required regression gates at the Spec 010 merge: 4,031 in the puzzle gate and 78 in the save and input gate, with every failure counter at zero."
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/README.md
-    command: "At 6e60e11: python tests/run_puzzle_regressions.py --godot <godot-4.4> | grep -c '^PASS:' and python tests/run_regressions.py --godot <godot-4.4> | grep -c '^PASS:'"
+  - title: Nearly 30,000 passing checks
+    detail: "29,760 passing checks across the two required regression gates at 6beb7dc: 29,674 in the puzzle gate (1,901 PASS lines, 27,069 catalog checks and 704 real-scene layout checks, which print totals instead of lines) and 86 in the save and input gate, with every failure counter at zero."
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/README.md
+    command: "At 6beb7dc: python tests/run_puzzle_regressions.py --godot <godot-4.4> and python tests/run_regressions.py --godot <godot-4.4>, then count the PASS lines and add PUZZLE_CATALOG_CHECKS_PASSED and PUZZLE_LAYOUT_CHECKS_PASSED"
   - title: Solver validation
-    detail: Every shipped puzzle is proven solvable and its mistake-free solution is replayed. Order independence is checked at every branching state, and at every sixth one for the densest board.
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/puzzle_catalog_check.gd
+    detail: Every shipped level is proven solvable and its mistake-free solution is replayed. Order independence is checked at every branching state of the hand-built levels, and sampled for the densest board and the generated Advanced and Expert levels.
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/puzzle_catalog_check.gd
   - title: Real-scene completion
-    detail: Every catalog puzzle is played to the end inside the real game scene in a headless run.
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/puzzle_layout_check.gd
+    detail: Every hand-built level, and the first, middle and last level of each generated set, is played to the end inside the real game scene in a headless run.
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/puzzle_layout_check.gd
+  - title: Level packs
+    detail: Every level pack is audited when the catalog loads, and malformed packs must fail with an error that names the pack and level. The generated packs were rebuilt byte for byte from their recipes when each was merged; that rebuild check is developer tooling, not part of every CI run.
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/puzzle_pack_format_check.gd
+  - title: Player profile
+    detail: The profile survives a restart, keeps the right best result, resumes at the right level, recovers from an unreadable file without losing it, never touches the settings or the older save, and still reads a profile written before the levels were regrouped.
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/player_profile_check.gd
   - title: Viewport and presentation
     detail: Coordinate conversion, zoom, pan and Fit, departure geometry, layout and focus order.
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/puzzle_canvas_check.gd
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/puzzle_canvas_check.gd
   - title: Scoring
-    detail: Score, mistakes, Open Move cost, session best and the overall session score.
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/puzzle_scoreboard_check.gd
+    detail: Score, mistakes, Open Move cost, best results and the overall score.
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/puzzle_scoreboard_check.gd
   - title: Saves and input
     detail: Settings recovery, input remapping and the guarantee that starting a puzzle never resets saved progress.
-    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/tests/save_input_regression.gd
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6beb7dccbaf4cd62be0890b91469ba496524ad8b/tests/save_input_regression.gd
 
 human:
-  baseline: One human tester. The tester designed the level. No independent player has validated it yet.
+  baseline: Nearly all play so far is by one person, the designer. No independent player has validated the game yet.
   sources:
     - label: Reference Puzzle design report
       url: https://github.com/MakeBoldSolutions/ArrowSpark/blob/6e60e117acc175a47feb55f52a3a8da1c6cedaab/.knowledge/reference/reference-puzzle-design-report.md
@@ -33,8 +39,10 @@ notClaimed:
   - No claim that the analyzer's measurements say whether a puzzle is fun.
   - No claim that the Reference Knot is hard for everyone, or good for everyone.
   - No claim of support on phones or tablets beyond the mobile web beta, whose evidence is one Pixel phone, played by the designer in both orientations.
-  - No claim of support for iPhone Safari. It can open the game, but it has never been run.
-  - No claim that the generated sample levels are good. They are shown to be valid and solvable, and nothing more.
+  - No claim of support for iPhone Safari. One informal test on one iPhone, held upright, found the game playable. It was not a structured test.
+  - No claim that the generated levels are good. All 104 are shown to be valid and solvable. The designer played a sample of the 45 Advanced ones and approved the difficulty; the Expert and the newer Intermediate ones were not separately play-checked.
+  - No claim that your progress follows you. The profile lives in one browser on one device, and clearing that browser's storage removes it.
+  - No claim that the game loads quickly. The engine is about 44 MB and is sent uncompressed today.
   - No claim of tested gamepad play in the browser.
   - No speed-up multiple. Elapsed time is not effort, and there is no stated baseline to compare against.
   - No claim that DevSpark is finished or right in every case.
@@ -46,7 +54,7 @@ limitations:
   - item: Mid-level, around ten moves can be obvious at once. Recorded at the boundary of excess, not redesigned.
     class: accepted-limitation
     source: https://github.com/MakeBoldSolutions/ArrowSpark/commit/69414148c6a1e0c89adc3548c496e92281910677
-  - item: Whether a first-time player finds the ArrowSpark Levels group in Level Select unaided.
+  - item: Whether a first-time player climbs the five tiers toward the Reference Knot unaided.
     class: deferred
     source: https://github.com/MakeBoldSolutions/ArrowSpark/commit/4aba5e71bd7b72284a0c7841f945b9890a8253cf
   - item: A recorded desktop smoke run and physical keyboard and gamepad traversal for the Reference Knot release.
@@ -58,3 +66,9 @@ limitations:
   - item: The eight progression levels were judged by the designer in one aggregate note, not level by level.
     class: accepted-limitation
     source: https://github.com/MakeBoldSolutions/ArrowSpark/blob/1a1ee67a317c5cc1902ba30f8e0af189ccdc5f05/.knowledge/reference/progression-design-learning.md
+  - item: The designer's sample play of the Expert and the newer Intermediate generated levels was not separately recorded before they were merged.
+    class: not-performed
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/pull/22
+  - item: Level Select has not been looked at with all 134 levels on a desktop and a phone, and how long it takes to open has not been measured.
+    class: deferred
+    source: https://github.com/MakeBoldSolutions/ArrowSpark/pull/22

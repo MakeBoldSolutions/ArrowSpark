@@ -81,3 +81,28 @@
   changed: Every level moved into data files, and a seeded generator built a four-level sample.
   learned: A generated board can be proven solvable. Whether it is any good is still a question for people.
   chapter: from-one-level-to-a-game
+- n: 17
+  title: A profile that stays on your device
+  changed: A name, finished levels, best results and play counts are kept in the game's own storage, with Continue, a Profile menu and your best shown in Level Select. No sign-in, and nothing is sent anywhere.
+  learned: The smallest version of saved progress avoided the hardest decision, which sign-in to use.
+  chapter: a-reason-to-come-back
+- n: 18
+  title: A keyboard that hid the game
+  changed: Typing a name on a portrait phone no longer makes the Play page hide the game.
+  learned: The phone finds what the desktop can't. The on-screen keyboard shrank the page below the size the page lets in.
+  chapter: a-reason-to-come-back
+- n: 19
+  title: Five difficulty tiers
+  changed: Every level moved into Getting Started, Intermediate, Advanced, Expert or Master, placed by measurement, and Play starts at the first level of Getting Started.
+  learned: Group names that tell the build history mean nothing to a player. Most of the levels turned out to sit in the two easiest tiers.
+  chapter: a-reason-to-come-back
+- n: 20
+  title: A hundred more levels, at the hard end
+  changed: The generator learned to build longer chains of moves and made 100 new levels, bringing the game to 134. The designer played a sample of the Advanced set and approved it.
+  learned: A hundred levels cost nothing to play and minutes to check. Solvable is proven; good is still a question for people.
+  chapter: a-reason-to-come-back
+- n: 21
+  title: A first numbered release
+  changed: Version 0.1.0, with a changelog of what is in the game and what is not yet known, and a site footer naming the release and build.
+  learned: A version number lets a bug report say exactly which game it came from.
+  chapter: a-reason-to-come-back
