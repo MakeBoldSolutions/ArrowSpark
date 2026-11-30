@@ -104,7 +104,7 @@ The playtest corrected a too-absolute assumption about what makes a level good. 
 
 ## Tier classification rationale
 
-Levels were originally grouped by why they existed (rule baselines, structural experiments, designed levels). They are now grouped by difficulty tier, assigned from `PuzzleAnalyzer` measurements. The Reference Knot is the only Master level: more than 100 arrows (115) at near-full density (0.92), dependency depth 33. It was designed against the current player-experience standard, and a tier names where a level sits in the climb, not why it was made.
+Levels were originally grouped by why they existed (rule baselines, structural experiments, designed levels). They are now grouped by difficulty tier, assigned from `PuzzleAnalyzer` measurements. The Reference Knot is the last and hardest Master level: more than 100 arrows (115) at near-full density (0.92), dependency depth 33. The 49 generated Master levels before it carry more arrows (122 to 189) at density 0.85 to 0.91, but none reaches its depth or its six opening moves. It was designed against the current player-experience standard, and a tier names where a level sits in the climb, not why it was made.
 
 ## Candidate design principles (supported by this level only, not universal)
 

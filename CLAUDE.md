@@ -39,6 +39,10 @@ prefer explicit types where they aid clarity; keep changes small and justify new
 
 ## Recent Changes
 
+- Advanced, Expert and Master hold 50 levels each (catalog 188). Generated boards are filled until no arrow fits
+  (density 0.84 to 0.92), board size 11x10 up to 28x22; `master_generated.json` adds 49 Master levels (122 to
+  189 arrows) before the Reference Knot. `tests/level_names.py [--write|--check]` gives the three tiers unique
+  ski-run pun names (Dense Weave, Almost a Knot, Reference Knot keep theirs); rebuild packs after `--write`.
 - Generated Intermediate (10) and Expert (45) levels join the Advanced ones: `intermediate_generated.json`
   and `expert_generated.json` (Expert: 72 to 111 arrows, density 0.80 to 0.88, depth 12 to 22), each rebuilt
   with `run_level_pack_build.py --recipe levels/recipes/<pack>.json [--check]`; build packs one at a time

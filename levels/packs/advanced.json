@@ -4,7 +4,7 @@
   "levels": [
     {
       "id": "knot_boundary",
-      "title": "Boundary Knot",
+      "title": "Feather Gully",
       "group": "advanced",
       "width": 48,
       "height": 36,
@@ -44,7 +44,7 @@
     },
     {
       "id": "major_release",
-      "title": "Major Release",
+      "title": "Tree Well Aimed",
       "group": "advanced",
       "width": 22,
       "height": 14,
