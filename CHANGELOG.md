@@ -16,6 +16,13 @@ All notable changes to ArrowSpark are recorded here. The format follows
   move across twelve seeded random plays (average open, open share, share of moves with three
   or fewer open). Generator profiles can range it with `knot_open_average` and
   `knot_tight_share`, and the developer structural report prints it. No gameplay change.
+- 16 shaped knots in Master (`master_knots.json`), between the generated Master levels and
+  the Reference Knot: long-line knots of 100 to 124 arrows in eight shapes (rectangle,
+  circle, hexagon, cross, diamond, heart, star, arrowhead), with 1.5 to 4.3 open arrows per
+  move against about 11 on the other generated Master boards and 4.5 on the Reference Knot. Master now holds 66 levels and the catalog 204.
+- A knot method for the level generator (scheme gen3, `placement.method: "knot"`): long lines
+  first, each placed where it blocks the most free arrows, inside a chosen shape. Developer
+  tooling only; existing generated boards are unchanged.
 
 ### Changed
 

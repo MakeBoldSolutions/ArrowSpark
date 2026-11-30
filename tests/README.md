@@ -102,7 +102,13 @@ This runs twelve independent headless checks, in execution order:
    sizes. Knot ranges (`knot_open_average`, `knot_tight_share`) are measured
    only when profiled, report the analyzer's value, keep a candidate at least
    as tight as the first one, report a miss when unreached, leave the scheme
-   unchanged and reject out-of-range values. Profiles are small so the check
+   unchanged and reject out-of-range values. The knot method (gen3) builds a
+   valid, solvable board for every shape with every arrow inside the shape and
+   within its length range, filling most of it; it is deterministic, stops at
+   the arrow maximum, is tighter than spread placement on the same board, is
+   recorded as gen3, and rejects an unknown method or shape, options of the
+   other method, one-cell arrows, a greedy sample of 0, a negative jitter and a
+   shape too small for the minimum arrows. Profiles are small so the check
    stays fast. Success requires exit code zero and `PUZZLE_GENERATOR_FAILURES=0`.
 5. Pure catalog/session regressions (`tests/puzzle_catalog_check.gd`) against
    the same bare temporary project as (1), extended with

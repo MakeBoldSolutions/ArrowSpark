@@ -388,10 +388,15 @@ dense mid-size boards, then 47 generated levels of 29 to 73 arrows in
 `advanced_generated.json`, built from `levels/recipes/advanced_generated.json`), `expert` ("Expert": the large-canvas validation board
 and `almost_a_knot`, then 48 generated levels of 67 to 121 arrows in
 `expert_generated.json`) and `master` ("Master": 49 generated levels of 122 to 189 arrows in
-`master_generated.json`, then the Reference Knot last). Advanced, Expert and Master hold 50
-levels each. Their generated boards are filled until no further arrow fits (density 0.84 to
+`master_generated.json`, then 16 shaped knots in `master_knots.json`, then the Reference Knot
+last). Advanced and Expert hold 50 levels each and Master 66. The generated boards in
+`*_generated.json` are filled until no further arrow fits (density 0.84 to
 0.92); board size ramps from 11x10 to 28x22 across the three tiers, which is what makes the
-arrow count climb. The Reference Knot stays the hardest board by structure (dependency depth
+arrow count climb. The shaped knots (gen3 knot method, two each of rectangle, circle,
+hexagon, cross, diamond, heart, star and arrowhead) are long-line knots of 100 to 124 arrows
+inside a shape, on boards of 37x31 up to 68x59, with 1.5 to 4.3 open arrows per move (knot
+measure) against 4.5 for the Reference Knot; their ids start `knt_`, and their titles come
+from their recipe, not `tests/level_names.py`. The Reference Knot stays the hardest board by structure (dependency depth
 33 and six opening moves, against at most 21 and at least 15 for the generated Master boards).
 Their titles are ski-run puns from `tests/level_names.py` (developer tooling), unique across
 the catalog; `dense_weave`, `almost_a_knot` and `reference_knot` keep their names. Tiers are
@@ -541,10 +546,26 @@ target ranges over analyzer metrics (`arrows`, `density`, `initial_playable`,
 `depth`, `components`, `bends`, `max_length`, `average_length`, and the knot
 measure's `knot_open_average` and `knot_tight_share`, measured with
 `PuzzleAnalyzer.measure_knot` only when a profile ranges one of them), placement
-options (`layering`, `initial_playable_cap`, `arrow_length`, `depth_bias`) and `attempts`.
+options (`method`, then for spread placement `layering`, `initial_playable_cap`,
+`arrow_length`, `depth_bias`, or for knots `shape`, `arrow_length`, `greedy`, `jitter`) and
+`attempts`. A spread option on a knot, or a knot option on spread placement, is rejected.
 `depth_bias` (0 to 1, gen2) is the chance that an arrow is placed with its head on the
 forward ray of the current chain tip, the arrow with the longest run of arrows waiting on it,
 so dependency chains grow deeper; without it a profile is proposed exactly as gen1 did.
+
+`method: "knot"` (gen3) builds long-line knots inside a shape (`rectangle`, `heart`,
+`diamond`, `star`, `circle`, `hexagon`, `cross`, `arrowhead`; `shape_mask(shape, size)`
+gives the cells inside it, the shape stretched to fill the board). Arrows use only those
+cells, and the rest of the board stays empty, so no rule or pack format change is needed.
+Placement is still in reverse solve order with a clear forward ray. Arrows start at the
+`arrow_length` maximum (default `[2, 14]`, minimum at least 2) and the length steps down one
+cell only when no arrow of that length fits anywhere, so long lines go in first and short
+ones fill the gaps. Each arrow is chosen from `greedy` (default 30) free head cells,
+innermost first with seeded `jitter` (default 10), as the one whose best of ten tail walks
+blocks the most currently free arrows, then hugs placed cells and the shape edge most. A knot
+fills until no arrow fits or the `arrows` maximum is reached; the `arrows` range is then
+scored like any other. The shipped knots measure 1.5 to 4.3 open arrows per move against
+about 11 for the spread-built Master boards.
 A profile is rejected before any search only for a detectable contradiction:
 an inverted range, a value outside its allowed range, an unknown key, or no
 permitted board size able to hold the minimum arrow count at the minimum arrow
@@ -558,9 +579,9 @@ best within the budget, is returned with every metric and miss. Work is
 bounded: each head cell is tried at most once per candidate, each arrow gets at
 most `MAX_HEAD_TRIES` heads, and a tail stops at its length or a dead end. The
 same profile and seed always give the same board on Godot 4.4.x;
-`GENERATOR_SCHEME` (`gen2`) names the algorithm; provenance records `scheme_for(profile)`,
-which is `gen1` for a profile without `depth_bias`, so existing pinned boards stay
-reproducible, and the scheme must change whenever same-profile-same-seed would stop
+`GENERATOR_SCHEME` (`gen3`) names the algorithm; provenance records `scheme_for(profile)`,
+which is `gen3` for a knot, `gen2` for spread placement with `depth_bias` and `gen1`
+otherwise, so existing pinned boards stay reproducible, and the scheme must change whenever same-profile-same-seed would stop
 giving the same board. Knot ranges only change which candidate is kept, never how
 candidates are proposed, so they leave the scheme as it is.
 

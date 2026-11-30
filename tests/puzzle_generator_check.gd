@@ -147,7 +147,7 @@ func _check_depth_bias() -> void:
 	check(PuzzleContentVersion.of(again["definition"]) == PuzzleContentVersion.of(first["definition"]),
 		"the same depth-biased profile and seed give the same board")
 	check(PuzzleGenerator.scheme_for(base) == "gen1", "a profile without depth_bias stays on the gen1 scheme")
-	check(PuzzleGenerator.scheme_for(biased) == PuzzleGenerator.GENERATOR_SCHEME and PuzzleGenerator.GENERATOR_SCHEME == "gen2",
+	check(PuzzleGenerator.scheme_for(biased) == PuzzleGenerator.SCHEME_V2 and PuzzleGenerator.SCHEME_V2 == "gen2",
 		"a profile with depth_bias is recorded as gen2")
 	_expect_rejected({"width": 6, "height": 6, "placement": {"depth_bias": 1.5}}, "depth_bias", "a depth_bias above 1")
 	_expect_rejected({"width": 6, "height": 6, "placement": {"depth_bias": "high"}}, "depth_bias", "a non-numeric depth_bias")
@@ -184,7 +184,75 @@ func _check_knot_ranges() -> void:
 	_expect_rejected({"width": 6, "height": 6, "knot_tight_share": [0.5, 1.5]}, "knot_tight_share", "a tight share above 1")
 	_expect_rejected({"width": 6, "height": 6, "knot_open_average": [-1.0, 3.0]}, "knot_open_average", "a negative open average")
 
+## The knot method (gen3): every shape builds a valid, solvable board whose
+## arrows stay inside the shape and within the length range, the same seed
+## gives the same board, it is tighter than spread placement on the same
+## board, it is recorded as gen3, and its options are validated.
+func _check_knot_method() -> void:
+	var size := Vector2i(16, 14)
+	for shape in PuzzleGenerator.SHAPES:
+		var mask := PuzzleGenerator.shape_mask(shape, size)
+		if shape == "rectangle":
+			check(mask.size() == size.x * size.y, "the rectangle shape covers the whole board")
+		else:
+			check(mask.size() > size.x * size.y / 5 and mask.size() < size.x * size.y,
+				"the %s shape covers part of the board (%d of %d cells)" % [shape, mask.size(), size.x * size.y])
+		var profile := {"width": size.x, "height": size.y, "attempts": 1,
+			"placement": {"method": "knot", "shape": shape, "arrow_length": [2, 6]}}
+		var definition: PuzzleDefinition = PuzzleGenerator.generate(profile, 21)["definition"]
+		check(definition != null, "%s: a knot board is built" % shape)
+		if definition == null:
+			continue
+		var analysis := PuzzleAnalyzer.analyze(definition)
+		check(analysis["valid"] and analysis["solvable"], "%s: the knot board is valid and solvable" % shape)
+		var inside := true
+		var lengths_ok := true
+		var cells := 0
+		for head in definition.arrows.keys():
+			var body: Array = [head]
+			body.append_array(definition.tails[head])
+			cells += body.size()
+			lengths_ok = lengths_ok and body.size() >= 2 and body.size() <= 6
+			for cell in body:
+				inside = inside and mask.has(cell)
+		check(inside, "%s: every arrow stays inside the shape" % shape)
+		check(lengths_ok, "%s: every arrow is 2 to 6 cells long" % shape)
+		check(float(cells) / mask.size() >= 0.7, "%s: the knot fills most of its shape (%d of %d cells)" % [shape, cells, mask.size()])
+	var heart := {"width": 16, "height": 14, "attempts": 1, "placement": {"method": "knot", "shape": "heart"}}
+	check(_version(PuzzleGenerator.generate(heart, 5)) == _version(PuzzleGenerator.generate(heart, 5)),
+		"the same knot profile and seed give the same board")
+	check(_version(PuzzleGenerator.generate(heart, 5)) != _version(PuzzleGenerator.generate(heart, 6)),
+		"a different seed gives a different knot")
+	var capped := heart.duplicate(true)
+	capped["arrows"] = [1, 5]
+	check(PuzzleGenerator.generate(capped, 5)["definition"].arrows.size() <= 5, "a knot stops at the arrow maximum")
+
+	# On the same board, knots leave fewer arrows open per move than spread placement.
+	var spread := {"width": 18, "height": 15, "arrows": [100, 135], "attempts": 1,
+		"placement": {"layering": "center_out", "arrow_length": [2, 8], "depth_bias": 1.0}}
+	var knot := {"width": 18, "height": 15, "attempts": 1,
+		"placement": {"method": "knot", "shape": "rectangle", "arrow_length": [2, 8]}}
+	var spread_open := 0.0
+	var knot_open := 0.0
+	for level_seed in [1, 2, 3]:
+		spread_open += PuzzleAnalyzer.measure_knot(PuzzleGenerator.generate(spread, level_seed)["definition"])["open_average"]
+		knot_open += PuzzleAnalyzer.measure_knot(PuzzleGenerator.generate(knot, level_seed)["definition"])["open_average"]
+	check(knot_open < spread_open, "knots are tighter than spread placement (%.1f against %.1f open per move over three seeds)" % [knot_open / 3.0, spread_open / 3.0])
+
+	check(PuzzleGenerator.scheme_for(knot) == "gen3" and PuzzleGenerator.GENERATOR_SCHEME == "gen3",
+		"a knot profile is recorded as gen3")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "weave"}}, "method", "an unknown method")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "knot", "shape": "moon"}}, "shape", "an unknown shape")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "knot", "depth_bias": 0.5}}, "depth_bias", "a spread option on a knot")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"shape": "heart"}}, "shape", "a knot option on spread placement")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "knot", "arrow_length": [1, 4]}}, "arrow_length", "one-cell knot arrows")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "knot", "greedy": 0}}, "greedy", "a greedy sample of 0")
+	_expect_rejected({"width": 6, "height": 6, "placement": {"method": "knot", "jitter": -1}}, "jitter", "a negative jitter")
+	_expect_rejected({"width": 6, "height": 6, "arrows": [20, 30], "placement": {"method": "knot", "shape": "star"}}, "no board size",
+		"a shape too small for the minimum arrows")
+
 func _initialize() -> void:
+	_check_knot_method()
 	_check_knot_ranges()
 	_check_determinism()
 	_check_depth_bias()

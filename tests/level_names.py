@@ -44,6 +44,10 @@ BANNED = ("difficulty", "level", "easy medium hard")
 # Levels the story and the site already name. They keep their titles.
 KEEP = {"dense_weave", "almost_a_knot", "reference_knot"}
 
+# Packs whose levels are named for their shape in their recipe (the shaped
+# knots). They keep those titles, and no other level may take one.
+OWN_NAME_PACKS = {"master_knots"}
+
 # Archery words. Each is paired with terrain at most once per tier.
 ARCHERY = (
     "Arrowhead", "Archer's", "Bowstring", "Broadhead", "Bullseye", "Crossbow",
@@ -159,10 +163,11 @@ def catalog_levels() -> list[dict]:
 def tier_ids(levels: list[dict], recipes: dict[str, dict]) -> dict[str, list[str]]:
     """The ids to name in each tier: the catalog's own levels plus any recipe
     level not built into a pack yet, in catalog then recipe order."""
-    ids = {tier: [level["id"] for level in levels if level["group"] == tier] for tier in TIERS}
+    ids = {tier: [level["id"] for level in levels if level["group"] == tier and level["pack"] not in OWN_NAME_PACKS]
+           for tier in TIERS}
     for recipe in recipes.values():
         tier = recipe["group"]
-        if tier in ids:
+        if tier in ids and recipe["pack"] not in OWN_NAME_PACKS:
             for level in recipe["levels"]:
                 if level["id"] not in ids[tier]:
                     ids[tier].append(level["id"])
@@ -174,7 +179,11 @@ def plan() -> dict[str, str]:
     levels = catalog_levels()
     recipes = {path.stem: _load(path) for path in sorted(RECIPES.glob("*.json"))}
     ids = tier_ids(levels, recipes)
-    taken = {level["title"].lower() for level in levels if level["group"] not in TIERS or level["id"] in KEEP}
+    taken = {level["title"].lower() for level in levels
+             if level["group"] not in TIERS or level["id"] in KEEP or level["pack"] in OWN_NAME_PACKS}
+    for recipe in recipes.values():
+        if recipe["pack"] in OWN_NAME_PACKS:
+            taken.update(level["title"].lower() for level in recipe["levels"])
     names: dict[str, str] = {}
     for tier in TIERS:
         to_name = [level_id for level_id in ids[tier] if level_id not in KEEP]
