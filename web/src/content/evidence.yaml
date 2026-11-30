@@ -42,7 +42,7 @@ notClaimed:
   - No claim of support for iPhone Safari. One informal test on one iPhone, held upright, found the game playable. It was not a structured test.
   - No claim that the generated levels are good. All 158 are shown to be valid and solvable. The designer approved a sample of an earlier Advanced set, but those boards have since been rebuilt, and none of the current generated levels has been separately play-checked.
   - No claim that your progress follows you. The profile lives in one browser on one device, and clearing that browser's storage removes it.
-  - No claim that the game loads quickly. The engine and game data now download as gzip copies of about 10.4 MB instead of about 45 MB, but the first load has not been timed on a phone.
+  - No claim that the game loads quickly. The engine and game data now download as gzip copies of about 10.5 MB instead of about 45 MB, but the first load has not been timed on a phone.
   - No claim of tested gamepad play in the browser.
   - No speed-up multiple. Elapsed time is not effort, and there is no stated baseline to compare against.
   - No claim that DevSpark is finished or right in every case.

@@ -2,7 +2,7 @@
 title: "A Reason to Come Back"
 part: 13
 slug: a-reason-to-come-back
-description: "Three weeks that turned a set of levels into a game you can return to: a profile that stays on your device, five difficulty tiers, 100 generated levels, a first numbered release, and a written vision and roadmap for what comes next."
+description: "Three weeks that turned a set of levels into a game you can return to: a profile that stays on your device, five difficulty tiers, 154 new levels with fifty on each hard tier, a first numbered release, a lighter first load, and a written vision and roadmap for what comes next."
 spoiler: false
 status: published
 sources:
@@ -18,12 +18,16 @@ sources:
     url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/21
   - label: "45 Expert and 10 Intermediate levels pull request"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/22
+  - label: "Fifty levels on each hard tier, with ski-run names, pull request"
+    url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/28
   - label: "Release 0.1.0 pull request"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/24
   - label: "Release 0.1.0 changelog"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/blob/0437f45eb511ef837fad75fb4ec7399481e73038/CHANGELOG.md
   - label: "Release, build id and build time in the site footer"
     url: https://github.com/MakeBoldSolutions/ArrowSpark/commit/6caeaed66e17441374bb1e7cbae2d86fb26a3269
+  - label: "Compressed first load pull request"
+    url: https://github.com/MakeBoldSolutions/ArrowSpark/pull/25
 updated: 2026-11-29
 ---
 
@@ -67,7 +71,21 @@ That brings the catalog to 134. I have to be exact about the evidence. The Advan
 
 The gates felt the size too. The catalog check had been printing one PASS line per assertion, and at 134 levels that output alone took minutes. It now prints a total, and the densest generated boards are sampled rather than exhaustively replayed. The puzzle gate takes about three and a half minutes, up from under half a minute.
 
-Master still holds one level, the Reference Knot. The generator can't yet build a board that is 92 percent full and still leaves only a handful of moves open at the start.
+At that point Master held one level, the Reference Knot.
+
+## Fifty on every hard slope
+
+On November 29th the three hardest tiers were filled to 50 levels each, which brings the catalog to 188. The generator didn't need a new setting for this, only bigger boards and a different rule for when to stop. It now keeps placing arrows until no more fit, so every generated board in those tiers is 84 to 92 percent full. The boards grow tier by tier, from 11 by 10 up to 28 by 22:
+
+- **Advanced**: the 47 generated levels were rebuilt, now 29 to 73 arrows.
+- **Expert**: the 48 generated levels were rebuilt, now 67 to 121 arrows.
+- **Master**: 49 new levels, 122 to 189 arrows, and the Reference Knot stays the last of them.
+
+Rebuilding has a cost. The Advanced sample I approved was of the old boards, and those boards are gone. A saved best on a rebuilt level no longer counts, because the board it was set on has changed. None of the new boards had a recorded sample play before they were merged.
+
+They also got names. The three tiers are runs on one giant ski mountain. Advanced levels are the black runs, Expert levels the double-black steeps, and Master levels the summits. Each name is an archery pun on the terrain, so the mountain has Quiver Me Timbers, Couloir Me Crazy and Kilimanjarrow. A small script picks the names the same way every time, keeps every one unique, and checks the recipes and packs still carry them. Dense Weave, Almost a Knot and the Reference Knot keep the names the story already uses.
+
+Full is not the same as hard, though. A generated Master board packed to the edge has more arrows than the Reference Knot and still leaves 15 to 25 moves open at the start, so a player has plenty of choices. The Reference Knot is 92 percent full and leaves only a handful. The generator can make a board bigger, but not yet that tight. The puzzle gate grew again too, to about four and a half minutes, and the catalog check got its own longer time limit.
 
 ## A first numbered release
 
@@ -75,15 +93,18 @@ On November 29th the project got its first version number, 0.1.0, with a changel
 
 The same day I wrote down where this is meant to go. That is a short product vision, and a roadmap I checked against the code rather than against my memory of it. The [Journey](/journey/) carries both in plain words.
 
-## Still in progress
+## A lighter first load
 
-The first load is the next thing a new player meets, and it is slow. The game engine is a 43.7 MB file, and the host sends it uncompressed. Compressed, the engine and level data come to about 10.4 MB, and a change that loads them that way is in review. It is not live yet. Until it has been measured on the deployed site and on a phone, the honest figure is still the old one.
+The first load is the next thing a new player meets, and it was slow. The game engine is a 43.7 MB file, and the host sends it as it is, without compressing it. So the build now writes compressed copies next to it, and the game's loader fetches those and unpacks them as they arrive. A browser that can't unpack them, or a copy that fails to load, falls back to the plain file.
+
+That change went live on November 29th. The deployed site now sends a 9.5 MB engine and 1.0 MB of game data, about 10.5 MB in all, where it used to send about 45 MB. I checked that the live site serves the compressed files. I have not timed a first load on a phone, so how much faster it feels there is still unmeasured.
 
 ## What this part does not claim
 
-- **It does not claim anyone else has played the new levels.** The Advanced sample is my opinion, recorded once.
-- **It does not claim the generated levels are good.** They are valid and solvable, and one set of them was approved by their designer.
+- **It does not claim anyone else has played the new levels.** The one Advanced sample I approved was of boards that have since been rebuilt.
+- **It does not claim the generated levels are good.** All 158 are valid and solvable, and none of the current boards has a recorded sample play.
 - **It does not claim the profile follows you.** It lives in one browser on one device, and clearing that browser's storage removes it.
+- **It does not claim the game loads quickly.** The download is about a quarter of its old size, and the first load has not been timed on a phone.
 - **It does not claim iPhone support.** An informal test on one iPhone, held upright, found the game playable. It was not a structured test.
 
 ## What it taught us
