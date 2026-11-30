@@ -103,7 +103,10 @@ def run_rule_regressions(godot: str, repo: Path) -> None:
         ):
             command = [godot, "--headless", "--path", str(root), *flags]
             print("Running:", " ".join(command), flush=True)
-            result = subprocess.run(command, env=env, check=False, timeout=45,
+            # The catalog check walks every level (about 72 s locally with
+            # 188 levels); the other checks finish in seconds.
+            timeout = 180 if "puzzle_catalog_check.gd" in flags else 45
+            result = subprocess.run(command, env=env, check=False, timeout=timeout,
                                     capture_output=True, text=True)
             print(result.stdout, flush=True)
             print(result.stderr, flush=True)
