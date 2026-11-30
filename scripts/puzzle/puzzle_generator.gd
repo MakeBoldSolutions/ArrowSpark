@@ -26,7 +26,12 @@ extends RefCounted
 ## gen2 adds the optional placement.depth_bias (chain building). A profile
 ## without it is proposed exactly as gen1 proposed it, so scheme_for() keeps
 ## reporting "gen1" for those and existing pinned boards stay reproducible.
-const GENERATOR_SCHEME := "gen2"
+##
+## gen3 adds placement.method "knot": long-line knots inside a shape (see
+## _build_knot). Profiles without it are proposed exactly as before, so they
+## keep reporting gen1 or gen2.
+const GENERATOR_SCHEME := "gen3"
+const SCHEME_V2 := "gen2"
 const SCHEME_V1 := "gen1"
 const CHAIN_HEAD_TRIES := 8
 const MAX_HEAD_TRIES := 64
@@ -54,13 +59,33 @@ const METRICS := {
 }
 const KNOT_METRICS := ["knot_open_average", "knot_tight_share"]
 const PROFILE_KEYS := ["width", "height", "placement", "attempts"]
-const PLACEMENT_KEYS := ["layering", "initial_playable_cap", "arrow_length", "depth_bias"]
+const PLACEMENT_KEYS := ["method", "layering", "initial_playable_cap", "arrow_length", "depth_bias",
+	"shape", "greedy", "jitter"]
+
+## Placement methods. "spread" is the gen1/gen2 placement; "knot" (gen3)
+## builds long-line knots inside a shape.
+const METHODS := ["spread", "knot"]
+const SPREAD_ONLY_KEYS := ["layering", "initial_playable_cap", "depth_bias"]
+const KNOT_ONLY_KEYS := ["shape", "greedy", "jitter"]
+## Shapes for the knot method. Arrows use only cells inside the shape; the
+## rest of the board stays empty, so no rule or pack format change is needed.
+const SHAPES := ["rectangle", "heart", "diamond", "star", "circle", "hexagon", "cross", "arrowhead"]
+## Knot arrow lengths: the first arrows take the maximum, the last gaps fill
+## down to the minimum. One-cell arrows are not allowed in a knot.
+const KNOT_DEFAULT_LENGTH := Vector2i(2, 14)
+const KNOT_MIN_LENGTH := 2
+const KNOT_DEFAULT_GREEDY := 30
+const KNOT_DEFAULT_JITTER := 10.0
+const KNOT_TAIL_TRIES := 10
+const STEPS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
 
 ## The scheme that proposes boards for this profile (recorded in provenance).
 static func scheme_for(profile: Dictionary) -> String:
 	var placement = profile.get("placement", {})
-	if placement is Dictionary and placement.has("depth_bias"):
+	if placement is Dictionary and placement.get("method") == "knot":
 		return GENERATOR_SCHEME
+	if placement is Dictionary and placement.has("depth_bias"):
+		return SCHEME_V2
 	return SCHEME_V1
 
 ## Generates one board for a profile and seed. Returns:
@@ -82,8 +107,13 @@ static func generate(profile: Dictionary, level_seed: int) -> Dictionary:
 	for attempt in range(spec["attempts"]):
 		attempts_used = attempt + 1
 		var size: Vector2i = sizes[rng.randi_range(0, sizes.size() - 1)]
-		var target := mini(rng.randi_range(arrows_range.x, arrows_range.y), size.x * size.y)
-		var definition := _build_candidate(size, target, spec, rng)
+		var definition: PuzzleDefinition = null
+		if spec["method"] == "knot":
+			# A knot fills its shape until no arrow fits, or until the arrow maximum.
+			definition = _build_knot(size, arrows_range.y, spec, rng)
+		else:
+			var target := mini(rng.randi_range(arrows_range.x, arrows_range.y), size.x * size.y)
+			definition = _build_candidate(size, target, spec, rng)
 		if definition == null:
 			continue
 		var scored := _score(definition, spec)
@@ -146,10 +176,35 @@ static func _resolve_profile(profile: Dictionary) -> Dictionary:
 	for key in placement.keys():
 		if not PLACEMENT_KEYS.has(key):
 			errors.append("unknown placement key '%s'" % key)
+	var method = placement.get("method", "spread")
+	if not METHODS.has(method):
+		errors.append("'placement.method' must be one of %s" % [METHODS])
+		method = "spread"
+	for key in (KNOT_ONLY_KEYS if method == "spread" else SPREAD_ONLY_KEYS):
+		if placement.has(key):
+			errors.append("'placement.%s' does not apply to the %s method" % [key, method])
+	var shape = placement.get("shape", "rectangle")
+	if not SHAPES.has(shape):
+		errors.append("'placement.shape' must be one of %s" % [SHAPES])
+		shape = "rectangle"
+	var greedy := KNOT_DEFAULT_GREEDY
+	if placement.has("greedy"):
+		var value = _whole(placement["greedy"])
+		if value == null or value < 1:
+			errors.append("'placement.greedy' must be a whole number of at least 1")
+		else:
+			greedy = value
+	var jitter := KNOT_DEFAULT_JITTER
+	if placement.has("jitter"):
+		var value = placement["jitter"]
+		if not _is_number(value) or value < 0.0:
+			errors.append("'placement.jitter' must be a number of at least 0")
+		else:
+			jitter = float(value)
 	var layering = placement.get("layering", "center_out")
 	if not LAYERINGS.has(layering):
 		errors.append("'placement.layering' must be one of %s" % [LAYERINGS])
-	var arrow_length := DEFAULT_ARROW_LENGTH
+	var arrow_length := DEFAULT_ARROW_LENGTH if method == "spread" else KNOT_DEFAULT_LENGTH
 	if placement.has("arrow_length"):
 		arrow_length = _int_range(placement["arrow_length"], "placement.arrow_length", 1, errors, false)
 	var cap := -1
@@ -180,21 +235,30 @@ static func _resolve_profile(profile: Dictionary) -> Dictionary:
 		if arrows_range.x < 1:
 			errors.append("'arrows' minimum must be at least 1")
 
+	if method == "knot" and errors.is_empty() and arrow_length.x < KNOT_MIN_LENGTH:
+		errors.append("'placement.arrow_length' must be at least %d for the knot method" % KNOT_MIN_LENGTH)
+
 	var sizes: Array[Vector2i] = []
 	if errors.is_empty():
-		var needed := arrows_range.x * arrow_length.x
+		var shortest: int = arrow_length.x
+		var needed := arrows_range.x * shortest
 		for h in range(height.x, height.y + 1):
 			for w in range(width.x, width.y + 1):
-				if w * h >= needed:
+				var room := w * h if method == "spread" else shape_mask(shape, Vector2i(w, h)).size()
+				if room >= needed:
 					sizes.append(Vector2i(w, h))
 		if sizes.is_empty():
-			errors.append("no board size allowed by 'width' and 'height' can hold %d arrows of at least %d cells" % [arrows_range.x, arrow_length.x])
+			errors.append("no board size allowed by 'width' and 'height' can hold %d arrows of at least %d cells" % [arrows_range.x, shortest])
 
 	return {
 		"errors": errors,
 		"sizes": sizes,
 		"ranges": ranges,
 		"arrows": arrows_range,
+		"method": method,
+		"shape": shape,
+		"greedy": greedy,
+		"jitter": jitter,
 		"layering": layering,
 		"arrow_length": arrow_length,
 		"cap": cap,
@@ -436,6 +500,197 @@ static func _ray(head: Vector2i, direction: int, size: Vector2i) -> Array[Vector
 
 static func _free(cell: Vector2i, size: Vector2i, occupied: Dictionary) -> bool:
 	return cell.x >= 0 and cell.x < size.x and cell.y >= 0 and cell.y < size.y and not occupied.has(cell)
+
+## Cells of a board of `size` that lie inside `shape`, as a set, in row order.
+## The shape is centred on the board and stretched to fill it.
+static func shape_mask(shape: String, size: Vector2i) -> Dictionary:
+	var polygon := _shape_polygon(shape)
+	var cells := {}
+	for y in range(size.y):
+		for x in range(size.x):
+			# Cell centre in [-1, 1] on both axes, y pointing up.
+			var p := Vector2((x + 0.5) / size.x * 2.0 - 1.0, 1.0 - (y + 0.5) / size.y * 2.0)
+			var inside := false
+			match shape:
+				"rectangle":
+					inside = true
+				"diamond":
+					inside = absf(p.x) + absf(p.y) <= 1.0
+				"circle":
+					inside = p.length_squared() <= 1.0
+				"heart":
+					var hx := p.x * 1.25
+					var hy := p.y * 1.3 + 0.25
+					inside = pow(hx * hx + hy * hy - 1.0, 3.0) - hx * hx * hy * hy * hy <= 0.0
+				"cross":
+					inside = absf(p.x) <= 0.36 or absf(p.y) <= 0.36
+				_:
+					inside = Geometry2D.is_point_in_polygon(p, polygon)
+			if inside:
+				cells[Vector2i(x, y)] = true
+	return cells
+
+## Outline of the polygon shapes, in the same [-1, 1] space; empty otherwise.
+static func _shape_polygon(shape: String) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	match shape:
+		"star":
+			for i in range(10):
+				var radius := 1.0 if i % 2 == 0 else 0.45
+				var angle := PI / 2.0 + i * PI / 5.0
+				points.append(Vector2(cos(angle), sin(angle)) * radius + Vector2(0.0, -0.08))
+		"hexagon":
+			for i in range(6):
+				var angle := i * PI / 3.0
+				points.append(Vector2(cos(angle), sin(angle) / 0.866))
+		"arrowhead":
+			points = PackedVector2Array([Vector2(0.0, 1.0), Vector2(0.9, -0.75), Vector2(0.0, -0.25), Vector2(-0.9, -0.75)])
+	return points
+
+## Knot placement (gen3). Arrows are still placed in reverse solve order with
+## a clear forward ray, so the board is solvable by construction, but:
+## - arrows use only cells inside the shape;
+## - long arrows come first: the length starts at arrow_length's maximum and
+##   steps down one cell only when no arrow of that length fits anywhere,
+##   down to its minimum, so the gaps fill with short arrows last;
+## - each arrow is chosen from `greedy` free heads, innermost first (with
+##   seeded jitter), as the one whose best tail blocks the most free arrows,
+##   then hugs placed cells and the shape edge most.
+## Growing from the centre out keeps the outer cells' lines to the edge clear.
+## Null if no arrow could be placed.
+static func _build_knot(size: Vector2i, limit: int, spec: Dictionary, rng: RandomNumberGenerator) -> PuzzleDefinition:
+	var mask := shape_mask(spec["shape"], size)
+	var center := Vector2((size.x - 1) / 2.0, (size.y - 1) / 2.0)
+	var jitter: float = spec["jitter"]
+	var greedy: int = spec["greedy"]
+	var lengths: Vector2i = spec["arrow_length"]
+	var occupied := {}
+	var arrows := {}
+	var tails := {}
+	# head -> the length it failed at; it keeps failing at that length or more,
+	# since occupancy only grows.
+	var dead := {}
+	var length: int = lengths.y
+	while length >= lengths.x and arrows.size() < limit:
+		var keyed: Array = []
+		for cell in mask.keys():
+			if not occupied.has(cell) and int(dead.get(cell, length + 1)) > length:
+				keyed.append([Vector2(cell).distance_to(center) + rng.randf() * jitter, cell])
+		keyed.sort_custom(func(a, b): return a[0] < b[0] or (a[0] == b[0] and PuzzleDefinition.head_less_than(a[1], b[1])))
+		var free_rays := _free_rays(arrows, occupied, size)
+		var best: Dictionary = {}
+		var tried := 0
+		for item in keyed:
+			var head: Vector2i = item[1]
+			var proposal := _propose_knot(head, length, size, mask, occupied, free_rays, rng)
+			if proposal.is_empty():
+				dead[head] = length
+				continue
+			tried += 1
+			if best.is_empty() or proposal["key"] > best["key"]:
+				best = proposal
+			if tried >= greedy:
+				break
+		if best.is_empty():
+			length -= 1
+			continue
+		var head: Vector2i = best["head"]
+		arrows[head] = best["direction"]
+		tails[head] = best["tail"]
+		occupied[head] = true
+		for cell in best["tail"]:
+			occupied[cell] = true
+	if arrows.is_empty():
+		return null
+	return PuzzleDefinition.new(size.x, size.y, arrows, tails)
+
+## The best arrow of exactly `length` cells with its head here:
+## {key, head, direction, tail}, or {} when none fits.
+static func _propose_knot(head: Vector2i, length: int, size: Vector2i, mask: Dictionary, occupied: Dictionary,
+		free_rays: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	var best: Dictionary = {}
+	for direction in [PuzzleDefinition.Direction.UP, PuzzleDefinition.Direction.DOWN,
+			PuzzleDefinition.Direction.LEFT, PuzzleDefinition.Direction.RIGHT]:
+		var ray := _ray(head, direction, size)
+		if ray.any(func(cell): return occupied.has(cell)):
+			continue
+		var own_ray := {}
+		for cell in ray:
+			own_ray[cell] = true
+		for attempt in range(KNOT_TAIL_TRIES):
+			var tail := _walk_knot_tail(head, direction, length, mask, occupied, own_ray, free_rays, rng)
+			if tail.size() + 1 < length:
+				continue
+			var blocked := {}
+			var cells: Array[Vector2i] = [head]
+			cells.append_array(tail)
+			for cell in cells:
+				for owner in free_rays.get(cell, []):
+					blocked[owner] = true
+			var hug := 0
+			for cell in tail:
+				for step in STEPS:
+					var neighbour: Vector2i = cell + step
+					if not mask.has(neighbour) or occupied.has(neighbour):
+						hug += 1
+			var key := blocked.size() * 100000.0 + hug * 10.0 + rng.randf()
+			if best.is_empty() or key > best["key"]:
+				best = {"key": key, "head": head, "direction": direction, "tail": tail}
+	return best
+
+## A weighted random walk behind the head inside the shape, never onto the
+## arrow's own ray or itself. Steps onto a free arrow's ray (blocking it) and
+## steps next to placed cells or the shape edge are preferred.
+static func _walk_knot_tail(head: Vector2i, direction: int, length: int, mask: Dictionary, occupied: Dictionary,
+		own_ray: Dictionary, free_rays: Dictionary, rng: RandomNumberGenerator) -> Array[Vector2i]:
+	var tail: Array[Vector2i] = []
+	var current: Vector2i = head - PuzzleDefinition.direction_vector(direction)
+	if not mask.has(current) or occupied.has(current):
+		return tail
+	var body := {head: true, current: true}
+	tail.append(current)
+	while tail.size() + 1 < length:
+		var options: Array[Vector2i] = []
+		var weights: Array[float] = []
+		var total := 0.0
+		for step in STEPS:
+			var next: Vector2i = current + step
+			if not mask.has(next) or occupied.has(next) or body.has(next) or own_ray.has(next):
+				continue
+			var weight := 1.0
+			if free_rays.has(next):
+				weight += 4.0
+			for around in STEPS:
+				var neighbour: Vector2i = next + around
+				if not mask.has(neighbour) or occupied.has(neighbour):
+					weight += 1.0
+			options.append(next)
+			weights.append(weight)
+			total += weight
+		if options.is_empty():
+			break
+		var pick := rng.randf() * total
+		var index := 0
+		while index < options.size() - 1 and pick > weights[index]:
+			pick -= weights[index]
+			index += 1
+		current = options[index]
+		tail.append(current)
+		body[current] = true
+	return tail
+
+## cell -> heads of the arrows that are free now and whose ray crosses it.
+static func _free_rays(arrows: Dictionary, occupied: Dictionary, size: Vector2i) -> Dictionary:
+	var rays := {}
+	for head in arrows.keys():
+		var ray := _ray(head, arrows[head], size)
+		if ray.any(func(cell): return occupied.has(cell)):
+			continue
+		for cell in ray:
+			if not rays.has(cell):
+				rays[cell] = []
+			rays[cell].append(head)
+	return rays
 
 ## Measures a candidate with the analyzer. Empty when the board is invalid or
 ## unsolvable (never expected, since construction guarantees both). Each

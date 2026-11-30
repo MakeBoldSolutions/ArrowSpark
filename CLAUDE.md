@@ -39,6 +39,11 @@ prefer explicit types where they aid clarity; keep changes small and justify new
 
 ## Recent Changes
 
+- Knot generator scheme gen3: `placement.method: "knot"` with `shape` (rectangle, heart, diamond, star,
+  circle, hexagon, cross, arrowhead; `PuzzleGenerator.shape_mask`), `arrow_length` (long first, down to the
+  minimum), `greedy` and `jitter`. Spread profiles keep gen1/gen2. `master_knots.json` adds 16 shaped knots
+  (`knt_` ids, two per shape, titles from the recipe, not `level_names.py`) between `master_generated` and the
+  Reference Knot: Master 66, catalog 204. The star profile allows 4.5 open per move, the others 4.0.
 - Knot measure: `PuzzleAnalyzer.measure_knot(definition)` (separate from `analyze()`, about 1 s on the
   largest boards) replays a board with 12 seeded random players and reports `open_average`, `open_share`
   and `tight_share` (moves with 3 or fewer open). Generator profiles can range `knot_open_average` and

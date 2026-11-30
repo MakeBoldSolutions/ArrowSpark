@@ -29,7 +29,7 @@ func check(condition: bool, description: String) -> void:
 ## fails loudly rather than skipping the malformed one.
 func _check_full_catalog_solvable() -> void:
 	var count := PuzzleCatalog.count()
-	var generated_total := GENERATED_INTERMEDIATE_COUNT + GENERATED_ADVANCED_COUNT + GENERATED_EXPERT_COUNT + GENERATED_MASTER_COUNT
+	var generated_total := GENERATED_INTERMEDIATE_COUNT + GENERATED_ADVANCED_COUNT + GENERATED_EXPERT_COUNT + GENERATED_MASTER_COUNT + GENERATED_KNOT_COUNT
 	check(count == CATALOG_PINS.size() + generated_total,
 		"the catalog contains the %d pinned levels and %d generated levels" % [CATALOG_PINS.size(), generated_total])
 
@@ -113,8 +113,8 @@ func _check_knot_entries() -> void:
 	check(PuzzleCatalog.group_of("knot_boundary") == PuzzleCatalog.GROUP_ADVANCED,
 		"the boundary experiment is in Advanced")
 	var master_ids := PuzzleCatalog.ids_in_group(PuzzleCatalog.GROUP_MASTER)
-	check(master_ids.size() == 1 + GENERATED_MASTER_COUNT and master_ids.back() == "reference_knot",
-		"Master holds the generated Master levels and ends with the Reference Knot")
+	check(master_ids.size() == 1 + GENERATED_MASTER_COUNT + GENERATED_KNOT_COUNT and master_ids.back() == "reference_knot",
+		"Master holds the generated Master levels and the shaped knots, and ends with the Reference Knot")
 
 ## Every entry belongs to exactly one tier, the tiers keep their sizes and
 ## order, and the tier queries never wrap, cross tiers or fail on unknown ids.
@@ -134,10 +134,11 @@ func _check_groups() -> void:
 		"Advanced has its 3 original entries and %d generated ones" % GENERATED_ADVANCED_COUNT)
 	check(PuzzleCatalog.ids_in_group("expert").size() == 2 + GENERATED_EXPERT_COUNT,
 		"Expert has its 2 original entries and %d generated ones" % GENERATED_EXPERT_COUNT)
-	check(PuzzleCatalog.ids_in_group("master").size() == 1 + GENERATED_MASTER_COUNT,
-		"Master has %d generated entries and the Reference Knot" % GENERATED_MASTER_COUNT)
-	for tier in ["advanced", "expert", "master"]:
+	check(PuzzleCatalog.ids_in_group("master").size() == 1 + GENERATED_MASTER_COUNT + GENERATED_KNOT_COUNT,
+		"Master has %d generated entries, %d shaped knots and the Reference Knot" % [GENERATED_MASTER_COUNT, GENERATED_KNOT_COUNT])
+	for tier in ["advanced", "expert"]:
 		check(PuzzleCatalog.ids_in_group(tier).size() == 50, "%s has 50 entries" % tier)
+	check(PuzzleCatalog.group_position("knt_01") == 1 + GENERATED_MASTER_COUNT, "the shaped knots follow the generated Master levels")
 	check(PuzzleCatalog.group_title("getting_started") == "Getting Started", "the first tier is titled Getting Started")
 	# The tiers are contiguous and in order in the catalog.
 	var last_tier := -1
@@ -157,7 +158,7 @@ func _check_groups() -> void:
 	check(PuzzleCatalog.group_position("bent_network") == 13, "bent_network is last in Getting Started")
 	check(PuzzleCatalog.group_position("first_knot") == 1, "first_knot is first in Intermediate")
 	check(PuzzleCatalog.group_position("mst_01") == 1, "the generated Master levels number from 1")
-	check(PuzzleCatalog.group_position("reference_knot") == 1 + GENERATED_MASTER_COUNT, "reference_knot is the last Master entry")
+	check(PuzzleCatalog.group_position("reference_knot") == 1 + GENERATED_MASTER_COUNT + GENERATED_KNOT_COUNT, "reference_knot is the last Master entry")
 	check(PuzzleCatalog.next_in_group("intro") == "first_bend", "next_in_group advances within a tier")
 	check(PuzzleCatalog.next_in_group("bent_network") == "", "next_in_group ends at the last Getting Started entry")
 	check(PuzzleCatalog.next_in_group("composed_shaped") == "mid_01", "next_in_group continues into the generated Intermediate levels")
@@ -445,7 +446,7 @@ const SAMPLED_BRANCH_STRIDE := 6
 ## audit; the largest are too slow to branch-check in full inside the launcher's
 ## time limit, so their branches are sampled by id prefix. Everything else keeps
 ## the full check.
-const GENERATED_BRANCH_STRIDES := {"adv_": 3, "exp_": 12, "mst_": 24}
+const GENERATED_BRANCH_STRIDES := {"adv_": 3, "exp_": 12, "mst_": 24, "knt_": 12}
 
 static func _branch_stride_for(id: String) -> int:
 	if id == SAMPLED_BRANCH_ENTRY:
@@ -647,6 +648,8 @@ const GENERATED_INTERMEDIATE_COUNT := 10
 const GENERATED_ADVANCED_COUNT := 47
 const GENERATED_EXPERT_COUNT := 48
 const GENERATED_MASTER_COUNT := 49
+## The shaped knots (gen3, levels/recipes/master_knots.json), also in Master.
+const GENERATED_KNOT_COUNT := 16
 
 func _check_catalog_pins() -> void:
 	var previous := -1
@@ -663,8 +666,8 @@ func _check_catalog_pins() -> void:
 		var version := PuzzleContentVersion.of(PuzzleCatalog.get_definition(id))
 		check(version == pin["version"],
 			"entry `%s` keeps its geometry %s (got %s)" % [id, pin["version"], version])
-	var generated := {"mid_": 0, "adv_": 0, "exp_": 0, "mst_": 0}
-	var tiers := {"mid_": "intermediate", "adv_": "advanced", "exp_": "expert", "mst_": "master"}
+	var generated := {"mid_": 0, "adv_": 0, "exp_": 0, "mst_": 0, "knt_": 0}
+	var tiers := {"mid_": "intermediate", "adv_": "advanced", "exp_": "expert", "mst_": "master", "knt_": "master"}
 	for index in range(PuzzleCatalog.count()):
 		var id := PuzzleCatalog.id_at(index)
 		for prefix in generated.keys():
@@ -675,6 +678,7 @@ func _check_catalog_pins() -> void:
 	check(generated["adv_"] == GENERATED_ADVANCED_COUNT, "the catalog has %d generated Advanced levels" % GENERATED_ADVANCED_COUNT)
 	check(generated["exp_"] == GENERATED_EXPERT_COUNT, "the catalog has %d generated Expert levels" % GENERATED_EXPERT_COUNT)
 	check(generated["mst_"] == GENERATED_MASTER_COUNT, "the catalog has %d generated Master levels" % GENERATED_MASTER_COUNT)
+	check(generated["knt_"] == GENERATED_KNOT_COUNT, "the catalog has %d shaped knots" % GENERATED_KNOT_COUNT)
 	# Every level has its own name (tests/level_names.py promises it for the named tiers).
 	var titles := {}
 	for index in range(PuzzleCatalog.count()):

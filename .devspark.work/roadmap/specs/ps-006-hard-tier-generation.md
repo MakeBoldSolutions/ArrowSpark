@@ -7,6 +7,7 @@ depends_on: [ps-005]
 delivery:
   - "PR #28 (3d3a795): 49 generated Master levels (master_generated), 122 to 189 arrows, density 0.85 to 0.91"
   - "PR #31 (630fad8): knot measure (PuzzleAnalyzer.measure_knot) and generator knot ranges"
+  - "Branch 031-work-knot-scheme: generator knot method (gen3, eight shapes) and 16 shaped knots in Master (master_knots)"
 ---
 
 # ps-006: Hard-tier level generation
@@ -24,18 +25,21 @@ the knot: 15 to 25 arrows are playable at the start, and about 11 per move throu
 knot measure), against the Reference Knot's 6 at the start and 4.5 per move. The owner has not played
 a sample of them.
 
-The knot measure (PR #31) now gives this item a measurable target: generator profiles can range
-`knot_open_average` and `knot_tight_share`. The current placement cannot reach a tight knot, so a range
-alone only picks the least loose candidate. Scratchpad prototypes (not in the repo) show two placement
-methods that can:
+The knot measure (PR #31) gives this item a measurable target: generator profiles can range
+`knot_open_average` and `knot_tight_share`. Spread placement cannot reach a tight knot, so the
+generator now has a knot method (scheme gen3, branch `031-work-knot-scheme`, owner request
+2026-11-30): long arrows first, each placed where it blocks the most free arrows, chosen from the
+innermost free cells, inside one of eight shapes (rectangle, circle, hexagon, cross, diamond, heart,
+star, arrowhead). `master_knots.json` adds 16 of them to Master (two per shape, joining rather than
+replacing, owner decision 2026-11-30), between the summit boards and the Reference Knot: 100 to 124
+arrows, arrow length up to 10, boards 37x31 to 68x59, and 1.5 to 4.3 open arrows per move (Square
+Knot 1.45, mostly forced). Profiles ask for at most 4.0 open per move, the star 4.5. Master now holds
+66 levels and the catalog 204; the puzzle gate takes about 6 minutes (catalog check about 87 s of its
+180 s limit). The owner has not played them yet.
 
-- Long-line knots in heart, diamond and star shapes: long arrows first, each placed where it blocks the
-  most free arrows, chosen from the innermost free cells. Every seed gave 102 to 114 arrows, average
-  length about 13.5, 87 to 93% of the shape full, about 3 to 4.5 open per move. Boards are larger than
-  the Reference Knot (58x50 to 75x65 against 46x32).
-- Fully forced boards (one legal move every turn): each new arrow crosses the line of the only free
-  arrow, with backtracking. 53 to 77 arrows, about two-thirds full; whether one move at a time plays
-  as untangling or as a hunt is untested.
+A scratchpad prototype (not in the repo) also built fully forced boards (one legal move every turn):
+each new arrow crosses the line of the only free arrow, with backtracking. 53 to 77 arrows, about
+two-thirds full; whether one move at a time plays as untangling or as a hunt is untested.
 
 Shapes need no rule or pack-format change: arrows only use cells inside the shape, and the rest of the
 board stays empty.
@@ -63,10 +67,11 @@ arrows at near 100% density. That answers the open question below on how close t
 Knot the tier should reach (essentially as dense as it), so what remains open is how readable such
 boards stay on a phone. The tier structure and its other tiers come from ps-005.
 
-Depends on ps-005 for tuned recipes and a catalog and gates proven at scale. Open questions: the target
-knot band (somewhere between the Reference Knot's 4.5 open per move and fully forced), whether the
-knotted method replaces or joins the current Master boards (replacing changes their boards, so saved
-bests stop counting), whether shaped boards ship, and how readable the larger boards stay on a phone.
+Depends on ps-005 for tuned recipes and a catalog and gates proven at scale. Answered 2026-11-30:
+knotted boards join Master as their own pack, and shaped boards ship. Open questions: the target knot
+band (the pack sits between 1.5 and 4.3 open per move; fully forced is untested in play), whether the
+summit boards stay once knots exist, and how readable the larger shaped boards (up to 68x59, much of
+it empty) stay on a phone.
 
 ## Completion Expectations
 

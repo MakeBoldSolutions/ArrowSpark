@@ -1,0 +1,273 @@
+{
+ "format": "arrowspark-recipe/1",
+ "pack": "master_knots",
+ "group": "master",
+ "profiles": {
+  "knot_rectangle": {
+   "width": 37,
+   "height": 31,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "rectangle",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_circle": {
+   "width": 41,
+   "height": 36,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "circle",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_hexagon": {
+   "width": 41,
+   "height": 36,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "hexagon",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_cross": {
+   "width": 46,
+   "height": 40,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "cross",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_diamond": {
+   "width": 51,
+   "height": 44,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "diamond",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_heart": {
+   "width": 52,
+   "height": 44,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "heart",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 8
+  },
+  "knot_star": {
+   "width": 61,
+   "height": 53,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.5
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "star",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 16
+  },
+  "knot_arrowhead": {
+   "width": 68,
+   "height": 59,
+   "arrows": [
+    100,
+    220
+   ],
+   "knot_open_average": [
+    0.0,
+    4.0
+   ],
+   "placement": {
+    "method": "knot",
+    "shape": "arrowhead",
+    "arrow_length": [
+     2,
+     10
+    ]
+   },
+   "attempts": 16
+  }
+ },
+ "levels": [
+  {
+   "id": "knt_01",
+   "title": "Square Knot",
+   "profile": "knot_rectangle",
+   "seed": 9101
+  },
+  {
+   "id": "knt_02",
+   "title": "Round Turn",
+   "profile": "knot_circle",
+   "seed": 9102
+  },
+  {
+   "id": "knt_03",
+   "title": "Hex Hitch",
+   "profile": "knot_hexagon",
+   "seed": 9103
+  },
+  {
+   "id": "knt_04",
+   "title": "Crossroads Knot",
+   "profile": "knot_cross",
+   "seed": 9104
+  },
+  {
+   "id": "knt_05",
+   "title": "Diamond Hitch",
+   "profile": "knot_diamond",
+   "seed": 9105
+  },
+  {
+   "id": "knt_06",
+   "title": "Heartstring Knot",
+   "profile": "knot_heart",
+   "seed": 9106
+  },
+  {
+   "id": "knt_07",
+   "title": "Shooting Star Knot",
+   "profile": "knot_star",
+   "seed": 9107
+  },
+  {
+   "id": "knt_08",
+   "title": "Arrowhead Knot",
+   "profile": "knot_arrowhead",
+   "seed": 9108
+  },
+  {
+   "id": "knt_09",
+   "title": "Box Hitch",
+   "profile": "knot_rectangle",
+   "seed": 9109
+  },
+  {
+   "id": "knt_10",
+   "title": "Ring Bend",
+   "profile": "knot_circle",
+   "seed": 9110
+  },
+  {
+   "id": "knt_11",
+   "title": "Honeycomb Tangle",
+   "profile": "knot_hexagon",
+   "seed": 9111
+  },
+  {
+   "id": "knt_12",
+   "title": "Cross Purposes",
+   "profile": "knot_cross",
+   "seed": 9112
+  },
+  {
+   "id": "knt_13",
+   "title": "Diamond Draw Knot",
+   "profile": "knot_diamond",
+   "seed": 9113
+  },
+  {
+   "id": "knt_14",
+   "title": "Lover's Knot",
+   "profile": "knot_heart",
+   "seed": 9114
+  },
+  {
+   "id": "knt_15",
+   "title": "Star Crossed",
+   "profile": "knot_star",
+   "seed": 9115
+  },
+  {
+   "id": "knt_16",
+   "title": "Point of No Return",
+   "profile": "knot_arrowhead",
+   "seed": 9116
+  }
+ ]
+}
