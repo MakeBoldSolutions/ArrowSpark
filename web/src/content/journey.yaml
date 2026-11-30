@@ -106,3 +106,8 @@
   changed: Version 0.1.0, with a changelog of what is in the game and what is not yet known, and a site footer naming the release and build.
   learned: A version number lets a bug report say exactly which game it came from.
   chapter: a-reason-to-come-back
+- n: 22
+  title: Fifty runs on every hard slope
+  changed: Advanced, Expert and Master now hold 50 levels each, bringing the game to 188. The generated boards are filled until no arrow fits, grow larger tier by tier, and are named like runs on a giant ski mountain. The Reference Knot is still the last Master level.
+  learned: Filling a board to the edge makes it bigger, not deeper. The generator tops out well short of the hand-built knot, so length alone is not difficulty.
+  chapter: a-reason-to-come-back
