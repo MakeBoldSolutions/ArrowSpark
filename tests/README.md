@@ -71,7 +71,11 @@ This runs twelve independent headless checks, in execution order:
    non-mutation (including interleaved live gameplay), the null-definition
    precondition, and the occupancy-grid visualization helper; it also analyzes the
    `canvas_validation` catalog fixture (solvable, fifty-two-arrow witness, bent
-   arrows counted). Success requires
+   arrows counted). It also checks the knot measure (`measure_knot`): exact
+   values on a forced chain and on free arrows, zero and incomplete for an
+   invalid or unsolvable board, determinism, independence from the order
+   arrows were added, and the Reference Knot measuring tighter than the
+   loosest Master board. Success requires
    exit code zero and `PUZZLE_ANALYZER_FAILURES=0`.
 3. Pack-format negative checks (`tests/puzzle_pack_format_check.gd`) against
    the same bare temporary project as (1), which also holds a copy of
@@ -95,8 +99,11 @@ This runs twelve independent headless checks, in execution order:
    profile whose arrows rarely fit stops within its budget; every rejection
    rule (inverted range, out-of-range value, unknown key, no feasible board
    size) rejects before searching; and ranged board sizes draw only feasible
-   sizes. Profiles are small so the check stays fast. Success requires exit
-   code zero and `PUZZLE_GENERATOR_FAILURES=0`.
+   sizes. Knot ranges (`knot_open_average`, `knot_tight_share`) are measured
+   only when profiled, report the analyzer's value, keep a candidate at least
+   as tight as the first one, report a miss when unreached, leave the scheme
+   unchanged and reject out-of-range values. Profiles are small so the check
+   stays fast. Success requires exit code zero and `PUZZLE_GENERATOR_FAILURES=0`.
 5. Pure catalog/session regressions (`tests/puzzle_catalog_check.gd`) against
    the same bare temporary project as (1), extended with
    `scripts/puzzle/puzzle_catalog.gd`, `scripts/puzzle/puzzle_analyzer.gd` and

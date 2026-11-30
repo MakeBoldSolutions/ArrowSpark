@@ -12,7 +12,9 @@ extends RefCounted
 ## Its tail may cross earlier arrows' rays; that is what creates dependencies.
 ##
 ## A profile (see generate()) sets board size, target ranges over analyzer
-## metrics and placement options. Candidates are scored by how far their
+## metrics (including the knot measure, PuzzleAnalyzer.measure_knot) and
+## placement options. Knot ranges change only which candidate is chosen,
+## never how candidates are proposed, so they do not change the scheme. Candidates are scored by how far their
 ## metrics fall outside the ranges; the first perfect candidate, or the best
 ## within the attempt budget, is returned.
 
@@ -44,7 +46,13 @@ const METRICS := {
 	"bends": ["geometry", "total_bends", true],
 	"max_length": ["geometry", "max_length", true],
 	"average_length": ["geometry", "average_length", false],
+	# Knot measure (PuzzleAnalyzer.measure_knot): open arrows per move across
+	# seeded random plays, and the share of moves with three or fewer open.
+	# Measured only when a profile ranges one of them, since it replays the board.
+	"knot_open_average": ["knot", "open_average", false],
+	"knot_tight_share": ["knot", "tight_share", false],
 }
+const KNOT_METRICS := ["knot_open_average", "knot_tight_share"]
 const PROFILE_KEYS := ["width", "height", "placement", "attempts"]
 const PLACEMENT_KEYS := ["layering", "initial_playable_cap", "arrow_length", "depth_bias"]
 
@@ -125,6 +133,8 @@ static func _resolve_profile(profile: Dictionary) -> Dictionary:
 			continue
 		if key == "density" and (bounds[0] <= 0.0 or bounds[1] > 1.0):
 			errors.append("'density' must lie within (0, 1]")
+		elif key == "knot_tight_share" and (bounds[0] < 0.0 or bounds[1] > 1.0):
+			errors.append("'knot_tight_share' must lie within [0, 1]")
 		elif bounds[0] < 0:
 			errors.append("'%s' cannot be negative" % key)
 		ranges[key] = bounds
@@ -439,6 +449,8 @@ static func _score(definition: PuzzleDefinition, spec: Dictionary) -> Dictionary
 	var misses: Array = []
 	var score := 0.0
 	var ranges: Dictionary = spec["ranges"]
+	if KNOT_METRICS.any(func(key): return ranges.has(key)):
+		analysis["knot"] = PuzzleAnalyzer.measure_knot(definition)
 	for key in METRICS.keys():
 		if not ranges.has(key) and not (key == "initial_playable" and spec["cap"] >= 0):
 			continue

@@ -152,7 +152,40 @@ func _check_depth_bias() -> void:
 	_expect_rejected({"width": 6, "height": 6, "placement": {"depth_bias": 1.5}}, "depth_bias", "a depth_bias above 1")
 	_expect_rejected({"width": 6, "height": 6, "placement": {"depth_bias": "high"}}, "depth_bias", "a non-numeric depth_bias")
 
+## Knot ranges: measured only when profiled, reported from the analyzer,
+## steering which candidate is kept, and validated up front.
+func _check_knot_ranges() -> void:
+	check(not PuzzleGenerator.generate(SMALL, 11)["metrics"].has("knot_open_average"),
+		"a profile without knot ranges does not measure the knot")
+	var base := {"width": 10, "height": 9, "arrows": [18, 22], "attempts": 1,
+		"placement": {"layering": "center_out", "arrow_length": [2, 5], "depth_bias": 0.9}}
+	var wide := base.duplicate(true)
+	wide["knot_open_average"] = [0.0, 1000.0]
+	var measured := PuzzleGenerator.generate(wide, 4)
+	var knot := PuzzleAnalyzer.measure_knot(measured["definition"])
+	check(measured["ok"] and is_equal_approx(measured["metrics"]["knot_open_average"], knot["open_average"]),
+		"a knot range is measured with PuzzleAnalyzer.measure_knot")
+	# With every other range always met, the kept candidate can only score
+	# better than the first one (the same board the unranged profile returns)
+	# by being tighter.
+	var open_arrows := base.duplicate(true)
+	open_arrows["arrows"] = [1, 90]
+	var first_try := PuzzleAnalyzer.measure_knot(PuzzleGenerator.generate(open_arrows, 4)["definition"])
+	var tight := open_arrows.duplicate(true)
+	tight["attempts"] = 12
+	tight["knot_tight_share"] = [0.95, 1.0]
+	var steered := PuzzleGenerator.generate(tight, 4)
+	var kept := PuzzleAnalyzer.measure_knot(steered["definition"])
+	check(kept["tight_share"] >= first_try["tight_share"],
+		"a knot range keeps the tightest candidate it finds (%.2f against %.2f on the first try)" % [kept["tight_share"], first_try["tight_share"]])
+	check(steered["ok"] or steered["misses"].any(func(m): return m["metric"] == "knot_tight_share"),
+		"a knot range that is not reached is reported as a miss")
+	check(PuzzleGenerator.scheme_for(tight) == PuzzleGenerator.scheme_for(base), "knot ranges do not change the scheme")
+	_expect_rejected({"width": 6, "height": 6, "knot_tight_share": [0.5, 1.5]}, "knot_tight_share", "a tight share above 1")
+	_expect_rejected({"width": 6, "height": 6, "knot_open_average": [-1.0, 3.0]}, "knot_open_average", "a negative open average")
+
 func _initialize() -> void:
+	_check_knot_ranges()
 	_check_determinism()
 	_check_depth_bias()
 	_check_reachable_profile()

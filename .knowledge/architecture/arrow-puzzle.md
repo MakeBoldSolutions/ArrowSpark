@@ -538,7 +538,9 @@ dependencies. Head cells are visited centre-outward with seeded jitter
 
 A profile sets the board size (a whole number or `[min, max]`), inclusive
 target ranges over analyzer metrics (`arrows`, `density`, `initial_playable`,
-`depth`, `components`, `bends`, `max_length`, `average_length`), placement
+`depth`, `components`, `bends`, `max_length`, `average_length`, and the knot
+measure's `knot_open_average` and `knot_tight_share`, measured with
+`PuzzleAnalyzer.measure_knot` only when a profile ranges one of them), placement
 options (`layering`, `initial_playable_cap`, `arrow_length`, `depth_bias`) and `attempts`.
 `depth_bias` (0 to 1, gen2) is the chance that an arrow is placed with its head on the
 forward ray of the current chain tip, the arrow with the longest run of arrows waiting on it,
@@ -559,7 +561,8 @@ same profile and seed always give the same board on Godot 4.4.x;
 `GENERATOR_SCHEME` (`gen2`) names the algorithm; provenance records `scheme_for(profile)`,
 which is `gen1` for a profile without `depth_bias`, so existing pinned boards stay
 reproducible, and the scheme must change whenever same-profile-same-seed would stop
-giving the same board.
+giving the same board. Knot ranges only change which candidate is kept, never how
+candidates are proposed, so they leave the scheme as it is.
 
 `python tests/run_level_pack_build.py --godot <exe> --recipe
 levels/recipes/<pack>.json` builds one pack from a recipe (pack name, group,
@@ -766,6 +769,28 @@ fan-out (`max_unlock_fan_out`) is measured empirically by diffing the legal
 set immediately before/after each witness removal step, never derived from
 static out-degree.
 
+**Knot measure**: `measure_knot(definition, players = KNOT_PLAYERS)` measures
+how tangled a board stays through a whole play, not just at the start. Twelve
+seeded random players each clear the board by picking any open arrow,
+uniformly, at every move; at each move the open arrows are counted. It returns
+`open_average` (open arrows per move), `open_share` (open arrows as a share of
+those still on the board), `tight_share` (the share of moves with
+`KNOT_TIGHT_CHOICES`, three, or fewer open), `moves`, `players` and `complete`
+(every player cleared the board; false for an invalid or unsolvable board,
+where an invalid board measures zero). Open arrows are listed in head order
+before each pick, so the result depends only on the board, never on the order
+arrows were added. Legality comes from `PuzzleState.is_blocked`/`select_arrow`.
+It is a separate call, not part of `analyze()`, because it replays the board
+once per player (about a second on the largest Master boards). The opening
+count (`initial_legal_count`) only describes the first move; a board can open
+narrowly and then fall apart, or stay a knot to the end. At the time it was
+added, the catalog medians ran the wrong way for difficulty: about 1.9 open
+arrows per move in Getting Started, 5.9 in Advanced, 8.6 in Expert and 10.9 in
+Master, with the Reference Knot at 4.5 open and 45 percent tight moves against
+the loosest Master board's 13.2 and 4 percent. The random players are a model,
+not people: the measure ranks boards; whether a tight knot feels like
+untangling or like hunting for one free arrow is a question for play.
+
 **Objective metrics vs. labeled perceptual hypotheses**: every metric above
 (board scale, arrow geometry, legal-move structure, dependency-graph
 properties, cascade/unlock fan-out, blocker distance) is objectively computed
@@ -812,8 +837,9 @@ pattern) enumerates the full catalog through `PuzzleAnalyzer` and prints a
 deterministic per-puzzle block: validity and solvability, board size, occupied
 cells and density, arrow counts, mean/maximum length and bends, legal-choice
 sequence, dependency/unlock measures, blocker distance and the complete
-ordered `(x,y)` solver witness. A fixed nine-question Catalog Comparison
-section remains (deepest chain, fewest initial legal arrows, widest branching,
+ordered `(x,y)` solver witness, plus each level's knot measure. A fixed
+ten-question Catalog Comparison section remains (deepest chain, fewest initial
+legal arrows, tightest knot by `open_average`, widest branching,
 largest cascade, longest forced run, highest density, most bends, longest
 blocker distance, largest board). The report's process exit only means it ran;
 structural validity and solver witness replay are enforced by the catalog

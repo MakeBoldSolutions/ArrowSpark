@@ -488,7 +488,52 @@ func _check_progression_levels_analyze() -> void:
 			"%s: the deepest dependency chain is reported consistently with its depth" % id)
 		check(result.legal_move_structure.initial_legal_count >= 1, "%s: at least one arrow is playable at the start" % id)
 
+## The knot measure: open arrows per move over seeded random plays. Values on
+## the small fixtures hold for every play order, so they are exact.
+func _check_knot_measure() -> void:
+	var d := PuzzleDefinition.Direction
+	var column := {}
+	for y in range(4):
+		column[Vector2i(0, y)] = d.UP
+	var chain := PuzzleAnalyzer.measure_knot(PuzzleDefinition.new(1, 4, column))
+	check(chain.complete and chain.players == PuzzleAnalyzer.KNOT_PLAYERS and chain.moves == 4 * PuzzleAnalyzer.KNOT_PLAYERS,
+		"knot: every player clears a forced chain, one measured move per arrow")
+	check_float(chain.open_average, 1.0, "knot: a forced chain has one open arrow per move")
+	check_float(chain.open_share, (1.0 / 4.0 + 1.0 / 3.0 + 1.0 / 2.0 + 1.0) / 4.0, "knot: forced chain open share")
+	check_float(chain.tight_share, 1.0, "knot: every move of a forced chain is tight")
+
+	var open := PuzzleAnalyzer.measure_knot(PuzzleDefinition.new(3, 1,
+		{Vector2i(0, 0): d.LEFT, Vector2i(1, 0): d.UP, Vector2i(2, 0): d.RIGHT}))
+	check_float(open.open_average, 2.0, "knot: three free arrows give 3, 2, 1 open, average 2")
+	check_float(open.open_share, 1.0, "knot: nothing is ever blocked, open share 1")
+
+	var invalid := PuzzleDefinition.new(2, 2, {Vector2i(0, 0): d.RIGHT, Vector2i(0, 1): d.DOWN},
+		{Vector2i(0, 1): [Vector2i(0, 0)]})
+	var none := PuzzleAnalyzer.measure_knot(invalid)
+	check(not none.complete and none.moves == 0 and none.open_average == 0.0, "knot: an invalid board measures zero, incomplete")
+	var stuck := PuzzleAnalyzer.measure_knot(PuzzleDefinition.new(2, 1, {Vector2i(0, 0): d.RIGHT, Vector2i(1, 0): d.LEFT}))
+	check(not stuck.complete and stuck.moves == 0, "knot: an unsolvable board is reported incomplete")
+
+	var knot := PuzzleCatalog.get_definition("reference_knot")
+	var first := PuzzleAnalyzer.measure_knot(knot)
+	check(first == PuzzleAnalyzer.measure_knot(knot), "knot: the measure is deterministic")
+	var heads: Array = knot.arrows.keys()
+	heads.reverse()
+	var reordered_arrows := {}
+	var reordered_tails := {}
+	for head in heads:
+		reordered_arrows[head] = knot.arrows[head]
+		reordered_tails[head] = knot.tails.get(head, [])
+	check(first == PuzzleAnalyzer.measure_knot(PuzzleDefinition.new(knot.width, knot.height, reordered_arrows, reordered_tails)),
+		"knot: the measure does not depend on the order arrows were added")
+	var loose := PuzzleAnalyzer.measure_knot(PuzzleCatalog.get_definition("mst_49"))
+	check(first.complete and loose.complete, "knot: catalog boards are cleared by every player")
+	check(first.open_average < loose.open_average and first.tight_share > loose.tight_share,
+		"knot: the Reference Knot measures tighter than the loosest Master board (open %.1f vs %.1f, tight %.2f vs %.2f)" % [
+			first.open_average, loose.open_average, first.tight_share, loose.tight_share])
+
 func _initialize() -> void:
+	_check_knot_measure()
 	_check_independent_pair()
 	_check_simple_three_arrow_chain()
 	_check_deep_chain()

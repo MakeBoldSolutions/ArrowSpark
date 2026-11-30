@@ -2,7 +2,8 @@ class_name PuzzleReportFormat
 extends RefCounted
 ## Shared printer for one level's structural-report entry, used by the
 ## developer structural report and the pack-build tool so both print the
-## same facts the same way. Prints facts from PuzzleAnalyzer.analyze() only.
+## same facts the same way. Prints facts from PuzzleAnalyzer.analyze() only,
+## plus PuzzleAnalyzer.measure_knot() when the caller adds it as "knot".
 
 static func fmt2(value: float) -> String:
 	return "%.2f" % value
@@ -24,6 +25,10 @@ static func print_entry(id: String, title: String, r: Dictionary) -> void:
 	print("  legal: initial=", legal.initial_legal_count, "/", board.arrow_count,
 		" (", fmt2(legal.initial_legal_ratio), ") forced=", legal.forced_state_count,
 		" branching=", legal.branching_state_count, " longest_forced_run=", legal.longest_forced_run)
+	if r.has("knot"):
+		var knot: Dictionary = r.knot
+		print("  knot: open_average=", fmt2(knot.open_average), " open_share=", fmt2(knot.open_share),
+			" tight_share=", fmt2(knot.tight_share), " (", knot.players, " random plays, complete=", knot.complete, ")")
 	print("  legal_choice_sequence: ", ",".join((legal.legal_choice_sequence as Array).map(func(x): return str(x))))
 	print("  dependency: edges=", g.edge_count, " depth=", g.depth, " max_in_degree=", g.max_in_degree,
 		" components=", g.component_count)
