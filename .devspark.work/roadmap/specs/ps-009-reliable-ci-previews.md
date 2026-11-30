@@ -1,23 +1,27 @@
 ---
 id: ps-009
 title: Reliable CI and PR previews
-status: proposed
+status: active
 order: 15
 depends_on: []
-delivery: []
+delivery:
+  - "PR #27 (f9a7c4e): pull requests build and check but no longer deploy previews (one free-plan slot)"
 ---
 
 # ps-009: Reliable CI and PR previews
 
 ## Outcome
 
-A failed CI run means something is wrong, and every pull request gets a working preview of the site.
+A failed CI run means something is wrong. (The original second half, a working site preview for every
+pull request, was dropped on 2026-11-29: the free Azure plan has one slot, used by production.)
 
 ## Current Reality
 
-The Godot `--import` step has crashed with signal 11 on at least three occasions and passed on re-run
-with no code change. PR preview uploads fail because the Azure Static Web App has reached its limit of
-staging environments, which has forced merging over a red check on the last two pull requests.
+As of `630fad8` (2026-11-30): the Godot `--import` step still crashes with signal 11 now and then
+(most recently on PR #31) and passes on re-run with no code change. The preview half is settled by
+decision instead of a fix: the free Azure Static Web Apps plan has one slot, used by production, so
+since PR #27 pull requests build and run every check but never deploy, and no red check comes from
+preview uploads any more. What remains of this item is the import crash.
 
 ## Scope and Independence
 
@@ -40,5 +44,5 @@ why previews from closed pull requests are not being removed before adding anyth
 
 ## Completion Expectations
 
-A real import failure still fails the run and the known crash no longer does. New pull requests get a
-working preview, and closing one removes it.
+A real import failure still fails the run and the known crash no longer does. (Previews: dropped on
+the free plan, 2026-11-29; they come back only with a paid plan or another host.)

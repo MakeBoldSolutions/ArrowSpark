@@ -5,7 +5,8 @@ status: active
 order: 25
 depends_on: []
 delivery:
-  - "Work record .devspark.work/specs/023-work-ps-011-faster-first/work.md (in progress; no code changed yet)"
+  - "PR #25 (41d0ab0): gzip copies of the engine and game data, unpacked in the browser by web/game-shell/packed-fetch.js"
+  - "Work record .devspark.work/specs/023-work-ps-011-faster-first/work.md"
 ---
 
 # ps-011: Faster first load of the game
@@ -17,11 +18,15 @@ progress while it loads. Repeat visits stay fast.
 
 ## Current Reality
 
-The Web export is about 45 MB: `index.wasm` is 43.7 MB (the stock Godot engine) and `index.pck` is
-1.4 MB. On 2026-11-10 the deployed site served `index.wasm` with no `Content-Encoding`, although gzip
-shrinks it to about 9.5 MB locally. The loading card on the Play page shows an indeterminate bar and
-the engine download starts only after the admission check. Files under `/game/<build>/` are already
-cached immutably for a year.
+As of `630fad8` (2026-11-30): the host still sends `.wasm` and `.pck` as is (it compresses only some
+types), so the export writes `index.wasm.gz` and `index.pck.gz` and `web/game-shell/packed-fetch.js`
+fetches and unpacks them with `DecompressionStream`, falling back to the plain files (PR #25). On
+2026-11-29 the live site (build `3d3a795`) served the `.gz` copies: 9.5 MB engine plus 1.0 MB game
+data, about 10.5 MB in place of about 45 MB. That was checked by requesting the files, not by timing a
+load in a browser on the deployed site. Still open: the first load timed on the owner's Pixel, starting
+the download earlier, and byte progress in the site's loading card (the game's own loading bar
+already shows real bytes inside the frame). Files under `/game/<build>/` stay cached immutably for a
+year.
 
 ## Scope and Independence
 
@@ -41,8 +46,9 @@ version (a custom engine build) must be reproducible in CI and not block ordinar
 
 ## Dependencies and Decisions
 
-No prerequisites. Open question: whether Azure Static Web Apps serves pre-compressed files; if not,
-the loader decompresses in the browser or a CDN sits in front.
+No prerequisites. Answered 2026-11-29: Azure Static Web Apps does not compress `.wasm` or `.pck`, so
+the loader decompresses in the browser; no CDN is needed for now. Open: whether the early download
+and the site card's byte progress are worth doing once the Pixel load is measured.
 
 ## Completion Expectations
 

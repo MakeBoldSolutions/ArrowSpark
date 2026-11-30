@@ -8,6 +8,7 @@ delivery:
   - "Regroup into five difficulty tiers (80800b7, 4c18abc, e03a7a6)"
   - "PR #21 (757e3f8): generator depth_bias and 45 Advanced levels"
   - "PR #22 (89c8655): 45 Expert and 10 Intermediate levels; the catalog is 134 levels"
+  - "PR #28 (3d3a795): Advanced, Expert and Master at 50 levels each, full boards, ski-run names; the catalog is 188 levels"
 ---
 
 # ps-005: First large level pack
@@ -19,12 +20,16 @@ them stays easy at that size.
 
 ## Current Reality
 
-As of `main` at `89c8655` (2026-11-10): 134 levels in five difficulty tiers (Getting Started 13,
-Intermediate 25, Advanced 48, Expert 47, Master 1), stored as JSON packs built reproducibly from
-recipes. The 100 new levels (10 Intermediate, 45 Advanced, 45 Expert) are delivered and passed the
-gates. Still open: Level Select is an accordion built for tens of entries and has not been examined at
-this size on desktop and phone, and load times are not measured. The puzzle gate now takes about 3.5
-minutes, with sampling used for generated levels.
+As of `main` at `630fad8` (2026-11-30): 188 levels in five difficulty tiers (Getting Started 13,
+Intermediate 25, Advanced 50, Expert 50, Master 50), stored as JSON packs built reproducibly from
+recipes. PR #28 rebuilt every generated Advanced and Expert board as full as it goes (density 0.84 to
+0.92; Advanced 29 to 73 arrows, Expert 67 to 121) and added the Master boards that ps-006 covers. The
+owner's earlier play of an Advanced sample was of boards that no longer exist, so no current
+generated board has a recorded sample play. Still open: Level Select is an accordion built for tens of
+entries and has not been examined at 188 on desktop and phone, and its open time is not measured. The
+puzzle gate takes about 4.5 minutes, with sampling for generated levels (Master included). The knot
+measure (PR #31) shows Advanced and Expert boards are looser than their size suggests (median 5.9 and
+8.6 open arrows per move); whether that matters for this pack or only for ps-006 is for the owner.
 
 ## Scope and Independence
 

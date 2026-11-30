@@ -1,10 +1,12 @@
 ---
 id: ps-006
 title: Hard-tier level generation
-status: proposed
+status: active
 order: 50
 depends_on: [ps-005]
-delivery: []
+delivery:
+  - "PR #28 (3d3a795): 49 generated Master levels (master_generated), 122 to 189 arrows, density 0.85 to 0.91"
+  - "PR #31 (630fad8): knot measure (PuzzleAnalyzer.measure_knot) and generator knot ranges"
 ---
 
 # ps-006: Hard-tier level generation
@@ -16,9 +18,27 @@ them ships.
 
 ## Current Reality
 
-The generator does not reach Reference-Knot-class boards (115 arrows at 0.92 density with six playable
-at the start). The densest progression boards needed per-level construction and caps on playable
-arrows (`.knowledge/reference/progression-design-learning.md`).
+As of `630fad8` (2026-11-30): the Master tier holds 49 generated levels before the Reference Knot. They
+meet the size and density part of the owner's target (122 to 189 arrows, density 0.85 to 0.91) but not
+the knot: 15 to 25 arrows are playable at the start, and about 11 per move through a play (median,
+knot measure), against the Reference Knot's 6 at the start and 4.5 per move. The owner has not played
+a sample of them.
+
+The knot measure (PR #31) now gives this item a measurable target: generator profiles can range
+`knot_open_average` and `knot_tight_share`. The current placement cannot reach a tight knot, so a range
+alone only picks the least loose candidate. Scratchpad prototypes (not in the repo) show two placement
+methods that can:
+
+- Long-line knots in heart, diamond and star shapes: long arrows first, each placed where it blocks the
+  most free arrows, chosen from the innermost free cells. Every seed gave 102 to 114 arrows, average
+  length about 13.5, 87 to 93% of the shape full, about 3 to 4.5 open per move. Boards are larger than
+  the Reference Knot (58x50 to 75x65 against 46x32).
+- Fully forced boards (one legal move every turn): each new arrow crosses the line of the only free
+  arrow, with backtracking. 53 to 77 arrows, about two-thirds full; whether one move at a time plays
+  as untangling or as a hunt is untested.
+
+Shapes need no rule or pack-format change: arrows only use cells inside the shape, and the rest of the
+board stays empty.
 
 ## Scope and Independence
 
@@ -43,9 +63,10 @@ arrows at near 100% density. That answers the open question below on how close t
 Knot the tier should reach (essentially as dense as it), so what remains open is how readable such
 boards stay on a phone. The tier structure and its other tiers come from ps-005.
 
-Depends on ps-005 for tuned recipes and a catalog and gates proven at scale. Open question: how close
-to the Reference Knot the tier should reach, and how readable boards remain on a phone at that
-density.
+Depends on ps-005 for tuned recipes and a catalog and gates proven at scale. Open questions: the target
+knot band (somewhere between the Reference Knot's 4.5 open per move and fully forced), whether the
+knotted method replaces or joins the current Master boards (replacing changes their boards, so saved
+bests stop counting), whether shaped boards ship, and how readable the larger boards stay on a phone.
 
 ## Completion Expectations
 
