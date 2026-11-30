@@ -39,6 +39,11 @@ prefer explicit types where they aid clarity; keep changes small and justify new
 
 ## Recent Changes
 
+- Knot measure: `PuzzleAnalyzer.measure_knot(definition)` (separate from `analyze()`, about 1 s on the
+  largest boards) replays a board with 12 seeded random players and reports `open_average`, `open_share`
+  and `tight_share` (moves with 3 or fewer open). Generator profiles can range `knot_open_average` and
+  `knot_tight_share` (measured only when ranged; scheme unchanged); the structural report prints it.
+  Catalog medians loosen as tiers rise (Master about 11 open per move; Reference Knot 4.5).
 - Advanced, Expert and Master hold 50 levels each (catalog 188). Generated boards are filled until no arrow fits
   (density 0.84 to 0.92), board size 11x10 up to 28x22; `master_generated.json` adds 49 Master levels (122 to
   189 arrows) before the Reference Knot. `tests/level_names.py [--write|--check]` gives the three tiers unique

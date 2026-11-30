@@ -1,9 +1,9 @@
 extends SceneTree
 ## Deterministic, non-gating developer structural report. Not a regression
 ## gate: no check()/failure counter, no PUZZLE_*_FAILURES=0 marker. Enumerates
-## PuzzleCatalog and PuzzleAnalyzer.analyze() output only -- prints facts,
-## never a composite score, difficulty label, or ranking beyond the nine
-## explicit superlative comparisons below. Run via
+## PuzzleCatalog, PuzzleAnalyzer.analyze() and PuzzleAnalyzer.measure_knot()
+## output only -- prints facts, never a composite score, difficulty label, or
+## ranking beyond the ten explicit superlative comparisons below. Run via
 ## tests/run_puzzle_structural_report.py.
 
 func _fmt2(value: float) -> String:
@@ -33,6 +33,7 @@ func _initialize() -> void:
 		var title: String = PuzzleCatalog.title_at(i)
 		var definition: PuzzleDefinition = PuzzleCatalog.get_definition(id)
 		var result: Dictionary = PuzzleAnalyzer.analyze(definition)
+		result["knot"] = PuzzleAnalyzer.measure_knot(definition)
 		entries.append({"id": id, "title": title, "result": result})
 		PuzzleReportFormat.print_entry(id, title, result)
 
@@ -49,6 +50,9 @@ func _initialize() -> void:
 			fewest_legal_entry = entry
 	print("fewest initial legal arrows: ", fewest_legal.id, " (", fewest_legal.value, "/",
 		fewest_legal_entry.result.board.arrow_count, ")")
+
+	var tightest_knot: Dictionary = _winner(entries, func(e): return e.result.knot.open_average, false)
+	print("tightest knot: ", tightest_knot.id, " (open_average=", _fmt2(tightest_knot.value), ")")
 
 	var widest_branching: Dictionary = _winner(entries, func(e): return e.result.legal_move_structure.max_legal)
 	print("widest branching: ", widest_branching.id, " (", widest_branching.value, ")")

@@ -66,6 +66,65 @@ static func analyze(definition: PuzzleDefinition) -> Dictionary:
 		"blocker_distance": blocker_distance,
 	}
 
+## Knot measure: how tangled a board stays through a whole play, not just at
+## the start. KNOT_PLAYERS seeded random players each clear the board by
+## picking any open arrow, uniformly, at every move; at each move the open
+## (unblocked) arrows are counted. Open arrows are listed in head order before
+## a pick, so the result depends only on the board, never on dictionary order.
+## Legality comes from PuzzleState.is_blocked/select_arrow, as in the witness
+## walk. Separate from analyze() because it costs a full replay per player.
+const KNOT_PLAYERS := 12
+const KNOT_SEED := 7919
+## A move with this many open arrows or fewer counts as tight.
+const KNOT_TIGHT_CHOICES := 3
+
+## Returns:
+## players (int), moves (int, measured moves summed over all players),
+## open_average (float, mean open arrows per move),
+## open_share (float, mean of open arrows / arrows still on the board),
+## tight_share (float, share of moves with KNOT_TIGHT_CHOICES or fewer open),
+## complete (bool, every player cleared the board; false when the board is
+## invalid or a player got stuck, i.e. it is unsolvable).
+## Every figure is zero for an invalid board.
+static func measure_knot(definition: PuzzleDefinition, players: int = KNOT_PLAYERS) -> Dictionary:
+	assert(definition != null, "PuzzleAnalyzer.measure_knot() requires a non-null PuzzleDefinition")
+	var result := {"players": players, "moves": 0, "open_average": 0.0, "open_share": 0.0,
+		"tight_share": 0.0, "complete": false}
+	if not definition.is_valid() or players < 1:
+		return result
+	var start: Array = definition.arrows.keys()
+	start.sort_custom(PuzzleDefinition.head_less_than)
+	var moves := 0
+	var open_sum := 0
+	var share_sum := 0.0
+	var tight := 0
+	var complete := true
+	for player in range(players):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = KNOT_SEED + player
+		var state := PuzzleState.new(definition)
+		var active: Array = start.duplicate()
+		while not active.is_empty():
+			var open: Array = active.filter(func(head): return not state.is_blocked(head))
+			if open.is_empty():
+				complete = false
+				break
+			moves += 1
+			open_sum += open.size()
+			share_sum += float(open.size()) / float(active.size())
+			if open.size() <= KNOT_TIGHT_CHOICES:
+				tight += 1
+			var pick: Vector2i = open[rng.randi_range(0, open.size() - 1)]
+			state.select_arrow(pick)
+			active.erase(pick)
+	if moves > 0:
+		result["open_average"] = float(open_sum) / float(moves)
+		result["open_share"] = share_sum / float(moves)
+		result["tight_share"] = float(tight) / float(moves)
+	result["moves"] = moves
+	result["complete"] = complete
+	return result
+
 ## Developer-only occupancy/grid visualization: one string per board
 ## row, '#' for an occupied cell and '.' for empty. Never a second
 ## puzzle-authoring format -- purely a read-only view for shape inspection.

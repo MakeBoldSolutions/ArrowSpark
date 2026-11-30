@@ -12,6 +12,10 @@ All notable changes to ArrowSpark are recorded here. The format follows
   Reference Knot. Advanced, Expert and Master now hold 50 levels each; the catalog has 188.
 - Ski-run level names: every Advanced, Expert and Master level except Dense Weave, Almost a
   Knot and the Reference Knot has a punny name from `tests/level_names.py`.
+- A knot measure for developers: `PuzzleAnalyzer.measure_knot` counts the open arrows at every
+  move across twelve seeded random plays (average open, open share, share of moves with three
+  or fewer open). Generator profiles can range it with `knot_open_average` and
+  `knot_tight_share`, and the developer structural report prints it. No gameplay change.
 
 ### Changed
 
