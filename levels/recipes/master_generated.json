@@ -1,0 +1,433 @@
+{
+ "format": "arrowspark-recipe/1",
+ "pack": "master_generated",
+ "group": "master",
+ "profiles": {
+  "summit_a": {
+   "width": 23,
+   "height": 19,
+   "arrows": [
+    113,
+    218
+   ],
+   "density": [
+    0.84,
+    1.0
+   ],
+   "depth": [
+    12,
+    200
+   ],
+   "placement": {
+    "layering": "center_out",
+    "initial_playable_cap": 20,
+    "arrow_length": [
+     2,
+     5
+    ],
+    "depth_bias": 1.0
+   },
+   "attempts": 80
+  },
+  "summit_b": {
+   "width": 24,
+   "height": 20,
+   "arrows": [
+    124,
+    240
+   ],
+   "density": [
+    0.84,
+    1.0
+   ],
+   "depth": [
+    12,
+    200
+   ],
+   "placement": {
+    "layering": "center_out",
+    "initial_playable_cap": 21,
+    "arrow_length": [
+     2,
+     5
+    ],
+    "depth_bias": 1.0
+   },
+   "attempts": 80
+  },
+  "summit_c": {
+   "width": 26,
+   "height": 20,
+   "arrows": [
+    135,
+    260
+   ],
+   "density": [
+    0.84,
+    1.0
+   ],
+   "depth": [
+    12,
+    200
+   ],
+   "placement": {
+    "layering": "center_out",
+    "initial_playable_cap": 22,
+    "arrow_length": [
+     2,
+     5
+    ],
+    "depth_bias": 1.0
+   },
+   "attempts": 80
+  },
+  "summit_d": {
+   "width": 27,
+   "height": 21,
+   "arrows": [
+    147,
+    283
+   ],
+   "density": [
+    0.84,
+    1.0
+   ],
+   "depth": [
+    12,
+    200
+   ],
+   "placement": {
+    "layering": "center_out",
+    "initial_playable_cap": 23,
+    "arrow_length": [
+     2,
+     5
+    ],
+    "depth_bias": 1.0
+   },
+   "attempts": 80
+  },
+  "summit_e": {
+   "width": 28,
+   "height": 22,
+   "arrows": [
+    160,
+    308
+   ],
+   "density": [
+    0.84,
+    1.0
+   ],
+   "depth": [
+    12,
+    200
+   ],
+   "placement": {
+    "layering": "center_out",
+    "initial_playable_cap": 25,
+    "arrow_length": [
+     2,
+     5
+    ],
+    "depth_bias": 1.0
+   },
+   "attempts": 80
+  }
+ },
+ "levels": [
+  {
+   "id": "mst_01",
+   "title": "Cupid's Crevasse",
+   "profile": "summit_a",
+   "seed": 9001
+  },
+  {
+   "id": "mst_02",
+   "title": "Peak Performance",
+   "profile": "summit_a",
+   "seed": 9002
+  },
+  {
+   "id": "mst_03",
+   "title": "Robin Hood's Peak",
+   "profile": "summit_a",
+   "seed": 9003
+  },
+  {
+   "id": "mst_04",
+   "title": "Aim Abyss",
+   "profile": "summit_a",
+   "seed": 9004
+  },
+  {
+   "id": "mst_05",
+   "title": "Mount Fletchmore",
+   "profile": "summit_a",
+   "seed": 9005
+  },
+  {
+   "id": "mst_06",
+   "title": "Kilimanjarrow",
+   "profile": "summit_a",
+   "seed": 9006
+  },
+  {
+   "id": "mst_07",
+   "title": "Draw Weight Glacier",
+   "profile": "summit_a",
+   "seed": 9007
+  },
+  {
+   "id": "mst_08",
+   "title": "Bullseye Avalanche",
+   "profile": "summit_a",
+   "seed": 9008
+  },
+  {
+   "id": "mst_09",
+   "title": "Arrowroot Abyss",
+   "profile": "summit_a",
+   "seed": 9009
+  },
+  {
+   "id": "mst_10",
+   "title": "Crossbow Col",
+   "profile": "summit_a",
+   "seed": 9010
+  },
+  {
+   "id": "mst_11",
+   "title": "Nock Arete",
+   "profile": "summit_b",
+   "seed": 9011
+  },
+  {
+   "id": "mst_12",
+   "title": "Trueflight Icefall",
+   "profile": "summit_b",
+   "seed": 9012
+  },
+  {
+   "id": "mst_13",
+   "title": "Headstrong Col",
+   "profile": "summit_b",
+   "seed": 9013
+  },
+  {
+   "id": "mst_14",
+   "title": "Arrowhead Arete",
+   "profile": "summit_b",
+   "seed": 9014
+  },
+  {
+   "id": "mst_15",
+   "title": "Flight Path Summit",
+   "profile": "summit_b",
+   "seed": 9015
+  },
+  {
+   "id": "mst_16",
+   "title": "Arrowsmith Abyss",
+   "profile": "summit_b",
+   "seed": 9016
+  },
+  {
+   "id": "mst_17",
+   "title": "Mount Everarrow",
+   "profile": "summit_b",
+   "seed": 9017
+  },
+  {
+   "id": "mst_18",
+   "title": "Target Avalanche",
+   "profile": "summit_b",
+   "seed": 9018
+  },
+  {
+   "id": "mst_19",
+   "title": "Bolt Whiteout",
+   "profile": "summit_b",
+   "seed": 9019
+  },
+  {
+   "id": "mst_20",
+   "title": "Windage Whiteout",
+   "profile": "summit_b",
+   "seed": 9020
+  },
+  {
+   "id": "mst_21",
+   "title": "Twang Massif",
+   "profile": "summit_c",
+   "seed": 9021
+  },
+  {
+   "id": "mst_22",
+   "title": "Ricochet Glacier",
+   "profile": "summit_c",
+   "seed": 9022
+  },
+  {
+   "id": "mst_23",
+   "title": "Overdraw Arete",
+   "profile": "summit_c",
+   "seed": 9023
+  },
+  {
+   "id": "mst_24",
+   "title": "Snow Way Out",
+   "profile": "summit_c",
+   "seed": 9024
+  },
+  {
+   "id": "mst_25",
+   "title": "Broadhead Massif",
+   "profile": "summit_c",
+   "seed": 9025
+  },
+  {
+   "id": "mst_26",
+   "title": "Tailspin Col",
+   "profile": "summit_c",
+   "seed": 9026
+  },
+  {
+   "id": "mst_27",
+   "title": "Glacier Than Thou",
+   "profile": "summit_c",
+   "seed": 9027
+  },
+  {
+   "id": "mst_28",
+   "title": "Shaft Summit",
+   "profile": "summit_c",
+   "seed": 9028
+  },
+  {
+   "id": "mst_29",
+   "title": "Sight Line Summit",
+   "profile": "summit_c",
+   "seed": 9029
+  },
+  {
+   "id": "mst_30",
+   "title": "Yeti Set Go",
+   "profile": "summit_c",
+   "seed": 9030
+  },
+  {
+   "id": "mst_31",
+   "title": "Matterhorn of Fact",
+   "profile": "summit_d",
+   "seed": 9031
+  },
+  {
+   "id": "mst_32",
+   "title": "Feather Glacier",
+   "profile": "summit_d",
+   "seed": 9032
+  },
+  {
+   "id": "mst_33",
+   "title": "The Final Descent",
+   "profile": "summit_d",
+   "seed": 9033
+  },
+  {
+   "id": "mst_34",
+   "title": "Quiver Pinnacle",
+   "profile": "summit_d",
+   "seed": 9034
+  },
+  {
+   "id": "mst_35",
+   "title": "Straight Shot Summit",
+   "profile": "summit_d",
+   "seed": 9035
+  },
+  {
+   "id": "mst_36",
+   "title": "Arrowvalanche",
+   "profile": "summit_d",
+   "seed": 9036
+  },
+  {
+   "id": "mst_37",
+   "title": "Archer's Avalanche",
+   "profile": "summit_d",
+   "seed": 9037
+  },
+  {
+   "id": "mst_38",
+   "title": "Hawkeye Abyss",
+   "profile": "summit_d",
+   "seed": 9038
+  },
+  {
+   "id": "mst_39",
+   "title": "Notch Massif",
+   "profile": "summit_d",
+   "seed": 9039
+  },
+  {
+   "id": "mst_40",
+   "title": "Yew Peak",
+   "profile": "summit_d",
+   "seed": 9040
+  },
+  {
+   "id": "mst_41",
+   "title": "Abominable Archer",
+   "profile": "summit_e",
+   "seed": 9041
+  },
+  {
+   "id": "mst_42",
+   "title": "Fletcher's Massif",
+   "profile": "summit_e",
+   "seed": 9042
+  },
+  {
+   "id": "mst_43",
+   "title": "Summit to Remember",
+   "profile": "summit_e",
+   "seed": 9043
+  },
+  {
+   "id": "mst_44",
+   "title": "Deadeye Icefall",
+   "profile": "summit_e",
+   "seed": 9044
+  },
+  {
+   "id": "mst_45",
+   "title": "Sharpshooter Summit",
+   "profile": "summit_e",
+   "seed": 9045
+  },
+  {
+   "id": "mst_46",
+   "title": "Volley Pinnacle",
+   "profile": "summit_e",
+   "seed": 9046
+  },
+  {
+   "id": "mst_47",
+   "title": "Point Blank Peak",
+   "profile": "summit_e",
+   "seed": 9047
+  },
+  {
+   "id": "mst_48",
+   "title": "Stray Arrow Summit",
+   "profile": "summit_e",
+   "seed": 9048
+  },
+  {
+   "id": "mst_49",
+   "title": "Tell's Col",
+   "profile": "summit_e",
+   "seed": 9049
+  }
+ ]
+}

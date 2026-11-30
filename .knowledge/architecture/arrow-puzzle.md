@@ -384,10 +384,17 @@ generated level and the four smallest rule experiments), `intermediate`
 ("Intermediate": fifteen levels from nine to twenty-five arrows, including the
 generated levels and the large sparse boards, then 10 generated levels of 10 to 24 arrows in
 `intermediate_generated.json`), `advanced` ("Advanced": three
-dense mid-size boards, then 45 generated levels of 30 to 69 arrows in
+dense mid-size boards, then 47 generated levels of 29 to 73 arrows in
 `advanced_generated.json`, built from `levels/recipes/advanced_generated.json`), `expert` ("Expert": the large-canvas validation board
-and `almost_a_knot`, then 45 generated levels of 72 to 111 arrows at density 0.80 to 0.88 in
-`expert_generated.json`) and `master` ("Master": the Reference Knot). Tiers are
+and `almost_a_knot`, then 48 generated levels of 67 to 121 arrows in
+`expert_generated.json`) and `master` ("Master": 49 generated levels of 122 to 189 arrows in
+`master_generated.json`, then the Reference Knot last). Advanced, Expert and Master hold 50
+levels each. Their generated boards are filled until no further arrow fits (density 0.84 to
+0.92); board size ramps from 11x10 to 28x22 across the three tiers, which is what makes the
+arrow count climb. The Reference Knot stays the hardest board by structure (dependency depth
+33 and six opening moves, against at most 21 and at least 15 for the generated Master boards).
+Their titles are ski-run puns from `tests/level_names.py` (developer tooling), unique across
+the catalog; `dense_weave`, `almost_a_knot` and `reference_knot` keep their names. Tiers are
 assigned from `PuzzleAnalyzer` measurements (arrows, density, dependency
 depth, arrows playable at the start), not from where a level came from, and
 have no effect on rules, solver, analyzer, scoring, Open Move or the viewport.

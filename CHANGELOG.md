@@ -4,6 +4,21 @@ All notable changes to ArrowSpark are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- 49 generated Master levels (`master_generated.json`), 122 to 189 arrows, ahead of the
+  Reference Knot. Advanced, Expert and Master now hold 50 levels each; the catalog has 188.
+- Ski-run level names: every Advanced, Expert and Master level except Dense Weave, Almost a
+  Knot and the Reference Knot has a punny name from `tests/level_names.py`.
+
+### Changed
+
+- The generated Advanced and Expert levels are rebuilt as full as their boards allow
+  (density 0.84 to 0.92), with two more Advanced and three more Expert levels. Their boards
+  changed, so best results saved on them before this release are kept but no longer count.
+
 ## [0.1.0] - 2026-11-29
 
 First tracked release.

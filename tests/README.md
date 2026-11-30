@@ -12,7 +12,7 @@ Run `python tests/run_regressions.py` (Python 3 and Godot on PATH), or use
 The runner copies the relevant production scripts into a temporary project and
 isolates player data. Expected engine errors exercise failure handling; success
 requires exit code zero and `REGRESSION_FAILURES=0`. Each Godot process has a
-45-second timeout. The catalog check prints PASS lines only when `PUZZLE_CHECK_VERBOSE` is set (thousands of lines through captured stdout cost minutes) and prints `PUZZLE_CATALOG_CHECKS_PASSED=<n>`; it samples order-independence branches of the generated Advanced and Expert levels, and the layout check plays only the first, middle and last of each generated set through the real scene. This suite also asserts that opening the arrow puzzle from
+45-second timeout. The catalog check prints PASS lines only when `PUZZLE_CHECK_VERBOSE` is set (thousands of lines through captured stdout cost minutes) and prints `PUZZLE_CATALOG_CHECKS_PASSED=<n>`; it samples order-independence branches of the generated Advanced, Expert and Master levels, and the layout check plays only the first, middle and last of each generated set through the real scene. This suite also asserts that opening the arrow puzzle from
 Play/New Game, or selecting a puzzle from Level Select, does not call
 `GlobalState.reset()` or `GameState.start_game()` (the no-reset guarantee for
 existing saved progress), and that New Game always sets `PuzzleSession` to
@@ -254,6 +254,25 @@ marker, and always exits 0 on successful completion. It exists for
 developers comparing puzzles during authoring/review, never as an in-game
 screen, and its output contains no difficulty label, tier, or composite
 score.
+
+## Level Names (developer tooling, non-gating)
+
+```
+python tests/level_names.py            # print the name each level gets
+python tests/level_names.py --write    # write names into the recipes and hand-built packs
+python tests/level_names.py --check    # exit 1 unless they already carry them
+```
+
+Names the Advanced, Expert and Master levels as runs on one giant ski mountain:
+black-diamond runs, double-black steeps, then summits. Each tier uses its own
+hand-written puns first, then pairs an archery word with that tier's terrain,
+alliterating pairs first. Order comes from a SHA-256 ranking of the text, so
+the result is the same on every machine. Names are unique across the catalog,
+fit the Level Select button, never contain difficulty wording, and an archery
+word is paired at most once per tier. `dense_weave`, `almost_a_knot` and
+`reference_knot` keep their titles. Titles do not change a board's content
+version, so renaming never affects saved results. After `--write`, rebuild the
+generated packs so they pick up the recipe titles.
 
 ## Level Pack Build Tool (developer tooling, non-gating)
 

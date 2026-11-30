@@ -383,15 +383,15 @@ func _check_fresh_instance_starts_clean_and_rapid_tail_clicks() -> void:
 	PuzzleSession.set_current_id(PuzzleCatalog.id_at(0))
 
 ## Every hand-authored level plays through the real scene. The generated
-## levels (ids ending in a two-digit number after mid_, adv_ or exp_) are about
-## a hundred more boards, up to a hundred arrows each, and the pure solver gate
+## levels (ids ending in a two-digit number after mid_, adv_, exp_ or mst_) are
+## more than 150 boards, up to about two hundred arrows each, and the pure solver gate
 ## already replays each one's witness, so the scene is exercised on the first,
 ## middle and last of each set (the board sizes grow along the set).
 static func _plays_through_real_scene(id: String) -> bool:
-	for prefix in ["mid_", "adv_", "exp_"]:
+	for prefix in ["mid_", "adv_", "exp_", "mst_"]:
 		if id.begins_with(prefix):
 			var number := int(id.trim_prefix(prefix))
-			var last: int = {"mid_": 10, "adv_": 45, "exp_": 45}[prefix]
+			var last: int = {"mid_": 10, "adv_": 47, "exp_": 48, "mst_": 49}[prefix]
 			return number == 1 or number == (last + 1) / 2 or number == last
 	return true
 

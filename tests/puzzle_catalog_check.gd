@@ -29,9 +29,9 @@ func check(condition: bool, description: String) -> void:
 ## fails loudly rather than skipping the malformed one.
 func _check_full_catalog_solvable() -> void:
 	var count := PuzzleCatalog.count()
-	check(count == CATALOG_PINS.size() + GENERATED_INTERMEDIATE_COUNT + GENERATED_ADVANCED_COUNT + GENERATED_EXPERT_COUNT,
-		"the catalog contains the %d pinned levels and %d generated levels" % [CATALOG_PINS.size(),
-			GENERATED_INTERMEDIATE_COUNT + GENERATED_ADVANCED_COUNT + GENERATED_EXPERT_COUNT])
+	var generated_total := GENERATED_INTERMEDIATE_COUNT + GENERATED_ADVANCED_COUNT + GENERATED_EXPERT_COUNT + GENERATED_MASTER_COUNT
+	check(count == CATALOG_PINS.size() + generated_total,
+		"the catalog contains the %d pinned levels and %d generated levels" % [CATALOG_PINS.size(), generated_total])
 
 	var seen_ids: Dictionary = {}
 	for i in range(count):
@@ -113,8 +113,8 @@ func _check_knot_entries() -> void:
 	check(PuzzleCatalog.group_of("knot_boundary") == PuzzleCatalog.GROUP_ADVANCED,
 		"the boundary experiment is in Advanced")
 	var master_ids := PuzzleCatalog.ids_in_group(PuzzleCatalog.GROUP_MASTER)
-	check(master_ids == (["reference_knot"] as Array[String]),
-		"the Reference Knot is the only Master level")
+	check(master_ids.size() == 1 + GENERATED_MASTER_COUNT and master_ids.back() == "reference_knot",
+		"Master holds the generated Master levels and ends with the Reference Knot")
 
 ## Every entry belongs to exactly one tier, the tiers keep their sizes and
 ## order, and the tier queries never wrap, cross tiers or fail on unknown ids.
@@ -134,7 +134,10 @@ func _check_groups() -> void:
 		"Advanced has its 3 original entries and %d generated ones" % GENERATED_ADVANCED_COUNT)
 	check(PuzzleCatalog.ids_in_group("expert").size() == 2 + GENERATED_EXPERT_COUNT,
 		"Expert has its 2 original entries and %d generated ones" % GENERATED_EXPERT_COUNT)
-	check(PuzzleCatalog.ids_in_group("master").size() == 1, "Master has 1 entry")
+	check(PuzzleCatalog.ids_in_group("master").size() == 1 + GENERATED_MASTER_COUNT,
+		"Master has %d generated entries and the Reference Knot" % GENERATED_MASTER_COUNT)
+	for tier in ["advanced", "expert", "master"]:
+		check(PuzzleCatalog.ids_in_group(tier).size() == 50, "%s has 50 entries" % tier)
 	check(PuzzleCatalog.group_title("getting_started") == "Getting Started", "the first tier is titled Getting Started")
 	# The tiers are contiguous and in order in the catalog.
 	var last_tier := -1
@@ -153,7 +156,8 @@ func _check_groups() -> void:
 	check(PuzzleCatalog.group_position("intro") == 1, "intro is first in Getting Started")
 	check(PuzzleCatalog.group_position("bent_network") == 13, "bent_network is last in Getting Started")
 	check(PuzzleCatalog.group_position("first_knot") == 1, "first_knot is first in Intermediate")
-	check(PuzzleCatalog.group_position("reference_knot") == 1, "reference_knot numbers from 1 in Master")
+	check(PuzzleCatalog.group_position("mst_01") == 1, "the generated Master levels number from 1")
+	check(PuzzleCatalog.group_position("reference_knot") == 1 + GENERATED_MASTER_COUNT, "reference_knot is the last Master entry")
 	check(PuzzleCatalog.next_in_group("intro") == "first_bend", "next_in_group advances within a tier")
 	check(PuzzleCatalog.next_in_group("bent_network") == "", "next_in_group ends at the last Getting Started entry")
 	check(PuzzleCatalog.next_in_group("composed_shaped") == "mid_01", "next_in_group continues into the generated Intermediate levels")
@@ -203,7 +207,7 @@ const CANVAS_VALIDATION_SHA := "ccce768282c82848b925f672268842c8523a23a6d16cf612
 func _check_canvas_validation_fixture() -> void:
 	var id := "canvas_validation"
 	check(PuzzleCatalog.index_of(id) != -1, "canvas_validation remains in the catalog")
-	check(PuzzleCatalog.get_title(id) == "Large Canvas Validation", "canvas_validation carries its plain title")
+	check(PuzzleCatalog.get_title(id) == "Tailspin Plunge", "canvas_validation carries its ski-run title")
 	var definition: PuzzleDefinition = PuzzleCatalog.get_definition(id)
 	check(definition.width == 40 and definition.height == 30, "canvas_validation is a 40x30 board")
 	check(definition.arrows.size() == 52, "canvas_validation has exactly fifty-two arrows")
@@ -441,7 +445,7 @@ const SAMPLED_BRANCH_STRIDE := 6
 ## audit; the largest are too slow to branch-check in full inside the launcher's
 ## time limit, so their branches are sampled by id prefix. Everything else keeps
 ## the full check.
-const GENERATED_BRANCH_STRIDES := {"adv_": 3, "exp_": 12}
+const GENERATED_BRANCH_STRIDES := {"adv_": 3, "exp_": 12, "mst_": 24}
 
 static func _branch_stride_for(id: String) -> int:
 	if id == SAMPLED_BRANCH_ENTRY:
@@ -516,7 +520,7 @@ const PROGRESSION_LEVELS: Array[Dictionary] = [
 	{"id": "the_bridge", "title": "The Bridge", "size": Vector2i(17, 9), "arrows": 14, "version": "g1-1fa47c6f7736"},
 	{"id": "false_simplicity", "title": "False Simplicity", "size": Vector2i(14, 11), "arrows": 17, "version": "g1-d324da959318"},
 	{"id": "the_rescan", "title": "The Rescan", "size": Vector2i(20, 12), "arrows": 23, "version": "g1-6f5cf54bbf35"},
-	{"id": "major_release", "title": "Major Release", "size": Vector2i(22, 14), "arrows": 30, "version": "g1-f916a6ea8496"},
+	{"id": "major_release", "title": "Tree Well Aimed", "size": Vector2i(22, 14), "arrows": 30, "version": "g1-f916a6ea8496"},
 	{"id": "dense_weave", "title": "Dense Weave", "size": Vector2i(26, 16), "arrows": 68, "version": "g1-030c1402781a"},
 	{"id": "almost_a_knot", "title": "Almost a Knot", "size": Vector2i(36, 24), "arrows": 93, "version": "g1-76fa1582e5a2"},
 ]
@@ -626,10 +630,10 @@ const CATALOG_PINS: Array[Dictionary] = [
 	{"id": "the_rescan", "title": "The Rescan", "group": "intermediate", "version": "g1-6f5cf54bbf35"},
 	{"id": "dense_unravel", "title": "Dense Unravel", "group": "intermediate", "version": "g1-7dc6715c8718"},
 	{"id": "composed_shaped", "title": "Composed / Shaped", "group": "intermediate", "version": "g1-945e9f86a158"},
-	{"id": "knot_boundary", "title": "Boundary Knot", "group": "advanced", "version": "g1-06cd3944b28e"},
-	{"id": "major_release", "title": "Major Release", "group": "advanced", "version": "g1-f916a6ea8496"},
+	{"id": "knot_boundary", "title": "Feather Gully", "group": "advanced", "version": "g1-06cd3944b28e"},
+	{"id": "major_release", "title": "Tree Well Aimed", "group": "advanced", "version": "g1-f916a6ea8496"},
 	{"id": "dense_weave", "title": "Dense Weave", "group": "advanced", "version": "g1-030c1402781a"},
-	{"id": "canvas_validation", "title": "Large Canvas Validation", "group": "expert", "version": "g1-62013a335679"},
+	{"id": "canvas_validation", "title": "Tailspin Plunge", "group": "expert", "version": "g1-62013a335679"},
 	{"id": "almost_a_knot", "title": "Almost a Knot", "group": "expert", "version": "g1-76fa1582e5a2"},
 	{"id": "reference_knot", "title": "Reference Knot", "group": "master", "version": "g1-7ce0942d4a5e"},
 ]
@@ -640,8 +644,9 @@ const CATALOG_PINS: Array[Dictionary] = [
 ## added later are pinned by their pack's recipe (`--check` rebuilds the pack
 ## byte for byte) and by the pack audit, not here.
 const GENERATED_INTERMEDIATE_COUNT := 10
-const GENERATED_ADVANCED_COUNT := 45
-const GENERATED_EXPERT_COUNT := 45
+const GENERATED_ADVANCED_COUNT := 47
+const GENERATED_EXPERT_COUNT := 48
+const GENERATED_MASTER_COUNT := 49
 
 func _check_catalog_pins() -> void:
 	var previous := -1
@@ -658,8 +663,8 @@ func _check_catalog_pins() -> void:
 		var version := PuzzleContentVersion.of(PuzzleCatalog.get_definition(id))
 		check(version == pin["version"],
 			"entry `%s` keeps its geometry %s (got %s)" % [id, pin["version"], version])
-	var generated := {"mid_": 0, "adv_": 0, "exp_": 0}
-	var tiers := {"mid_": "intermediate", "adv_": "advanced", "exp_": "expert"}
+	var generated := {"mid_": 0, "adv_": 0, "exp_": 0, "mst_": 0}
+	var tiers := {"mid_": "intermediate", "adv_": "advanced", "exp_": "expert", "mst_": "master"}
 	for index in range(PuzzleCatalog.count()):
 		var id := PuzzleCatalog.id_at(index)
 		for prefix in generated.keys():
@@ -669,6 +674,13 @@ func _check_catalog_pins() -> void:
 	check(generated["mid_"] == GENERATED_INTERMEDIATE_COUNT, "the catalog has %d generated Intermediate levels" % GENERATED_INTERMEDIATE_COUNT)
 	check(generated["adv_"] == GENERATED_ADVANCED_COUNT, "the catalog has %d generated Advanced levels" % GENERATED_ADVANCED_COUNT)
 	check(generated["exp_"] == GENERATED_EXPERT_COUNT, "the catalog has %d generated Expert levels" % GENERATED_EXPERT_COUNT)
+	check(generated["mst_"] == GENERATED_MASTER_COUNT, "the catalog has %d generated Master levels" % GENERATED_MASTER_COUNT)
+	# Every level has its own name (tests/level_names.py promises it for the named tiers).
+	var titles := {}
+	for index in range(PuzzleCatalog.count()):
+		var title := PuzzleCatalog.title_at(index).to_lower()
+		check(not titles.has(title), "title `%s` is used by only one level" % PuzzleCatalog.title_at(index))
+		titles[title] = true
 
 func _initialize() -> void:
 	_check_pack_gate()
