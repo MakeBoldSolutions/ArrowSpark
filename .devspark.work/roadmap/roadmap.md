@@ -22,29 +22,34 @@ being wrong is score. Every level remains proven solvable by `PuzzleSolver`.
 
 ## Current Baseline
 
-As of `main` at `630fad8` (2026-11-30). Release 0.1.0 (tag `v0.1.0`) is the last release; everything
-below the 0.1.0 line in `CHANGELOG.md` is unreleased. Since the last review (`6beb7dc`, 2026-11-29):
+As of `main` at `45dc94a` (2026-12-01). Release 0.1.0 (tag `v0.1.0`) is the last release; everything
+below the 0.1.0 line in `CHANGELOG.md` is unreleased. Since the review of `6beb7dc` (2026-11-29):
 compressed first load (PR #25), no PR previews (PR #27), site content through 0.1.0 (PR #26), Advanced,
 Expert and Master filled to 50 levels with ski-run names (PR #28), site and story updates for 188 levels
-and the compressed load (PRs #29, #30), and a knot measure in the analyzer and generator (PR #31).
+and the compressed load (PRs #29, #30), a knot measure in the analyzer and generator (PR #31), a
+roadmap sync (PR #32), and a knot generator scheme with 16 shaped knots in Master (PR #33).
 
 - **Game:** Godot 4.4 and GDScript. Multi-cell bent arrows, Open Move assist, zoom and pan on mouse,
   keyboard, gamepad and touch. The rule core is RefCounted and independent of scenes
   (`scripts/puzzle/`). No gameplay or rule change since 0.1.0.
-- **Levels:** 188 in five difficulty tiers (Getting Started 13, Intermediate 25, Advanced 50, Expert
-  50, Master 50), stored as JSON packs (`levels/catalog.json`, `levels/packs/`); 158 are generated.
-  Advanced, Expert and Master levels have unique ski-run names from `tests/level_names.py`.
-- **Generator:** `PuzzleGenerator` is developer tooling. Generated boards are filled until no arrow
-  fits (density 0.84 to 0.92) and grow by tier, from 11x10 to 28x22; Master's 49 generated boards
-  have 122 to 189 arrows. The Advanced and Expert boards were rebuilt in PR #28, so the owner's earlier
-  Advanced sample approval no longer covers any current board.
+- **Levels:** 204 in five difficulty tiers (Getting Started 13, Intermediate 25, Advanced 50, Expert
+  50, Master 66), stored as JSON packs (`levels/catalog.json`, `levels/packs/`); 174 are generated.
+  Advanced, Expert and the 49 summit Master levels have unique ski-run names from
+  `tests/level_names.py`; the 16 shaped knots (`master_knots.json`, ids `knt_`) are named in their
+  recipe.
+- **Generator:** `PuzzleGenerator` is developer tooling with two placement methods. Spread placement
+  (gen1/gen2) fills boards until no arrow fits (density 0.84 to 0.92), growing by tier from 11x10 to
+  28x22; Master's 49 summit boards have 122 to 189 arrows. The knot method (gen3, PR #33) lays long
+  lines first, each where it blocks the most free arrows, inside one of eight shapes. The Advanced and
+  Expert boards were rebuilt in PR #28, so the owner's earlier Advanced sample approval no longer
+  covers any current board.
 - **Knot measure:** `PuzzleAnalyzer.measure_knot` counts open arrows per move over 12 seeded random
-  plays; generator profiles can range it (`knot_open_average`, `knot_tight_share`). It shows the
+  plays; generator profiles can range it (`knot_open_average`, `knot_tight_share`). The spread-built
   tiers loosen as they rise: median open arrows per move are about 1.9 (Getting Started), 5.9
-  (Advanced), 8.6 (Expert) and 10.9 (Master), against 4.5 for the Reference Knot. So the generated
-  Master boards are big and dense but not knotted. Scratchpad prototypes (not in the repo) built 100+
-  arrow long-line knots in heart, diamond and star shapes (about 3 to 4.5 open per move) and fully
-  forced boards with one legal move every turn (53 to 77 arrows, about two-thirds full).
+  (Advanced), 8.6 (Expert) and 10.9 (summit Master boards), against 4.5 for the Reference Knot. The
+  16 shaped knots measure 1.45 to 4.25 (100 to 124 arrows, boards 37x31 to 68x59). Nobody has played
+  them yet. A scratchpad prototype (not in the repo) also built fully forced boards with one legal
+  move every turn (53 to 77 arrows, about two-thirds full).
 - **Scores and profile:** a local player profile (name, finished levels, best results, simple counts)
   persists on the device in `user://` (browser storage on web) and is never sent anywhere. Session
   scoring is unchanged (`scripts/player_profile.gd`, `scripts/puzzle_scoreboard.gd`).
@@ -64,9 +69,10 @@ and the compressed load (PRs #29, #30), and a knot measure in the analyzer and g
 - **Public promises today:** the Play page says "No account, no tracking and no visitor ID"
   (`web/src/pages/play.astro`) and describes the local profile.
 - **Testing:** the owner has done nearly all the playing. No first-time player has been observed
-  finding their way. Regression gates pass in CI (the puzzle gate takes about 4.5 minutes; the catalog
-  check has a 180 s limit), with a recurring Godot import crash that passes on re-run (seen again on
-  PR #31, 2026-11-30). Pull requests build and run checks but are not deployed: the free Azure plan has
+  finding their way. Regression gates pass in CI (51,537 passing checks at `45dc94a`; the puzzle gate
+  takes about 6 minutes locally, and the catalog check about 87 s of its 180 s limit), with a recurring
+  Godot import crash that passes on re-run (seen again on PR #31 and on PR #33, where it aborted with
+  SIGABRT instead of signal 11). Pull requests build and run checks but are not deployed: the free Azure plan has
   one slot, which production uses (PR #27).
 
 ## Themes
@@ -107,6 +113,14 @@ In priority order.
 - **2026-11-08: More iPhone testing comes later.** A rough test found the game playable, and the owner
   will schedule fuller testing later.
 
+- **2026-12-01: Tracker reviewed against code (`45dc94a`).** Statuses unchanged. ps-006 now has a
+  shipped knot pack (PR #33) but stays active until the owner plays a sample on desktop and phone and
+  the target knot band is agreed. ps-005 stays active (Level Select now at 204 levels, unexamined).
+  The site's evidence, journey and chapter 13 are brought up to 204 levels and the knots.
+- **2026-11-30: Knotted boards join Master as their own pack, in eight shapes.** Owner choice: a new
+  pack (`master_knots`, 16 levels) between the summit boards and the Reference Knot rather than
+  replacing summit boards, so saved bests stay valid; shapes rectangle, circle, hexagon, cross,
+  diamond, heart, star and arrowhead. Master grows past 50 to 66.
 - **2026-11-30: Tracker reviewed against code (`630fad8`).** ps-006 moves to active: Master holds 49
   generated levels (PR #28) and the knot measure exists (PR #31), but the Master boards are not yet
   knotted and the owner has not played a sample. ps-011 stays active until the first load is measured

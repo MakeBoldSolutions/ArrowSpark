@@ -17,8 +17,9 @@ pull request, was dropped on 2026-11-29: the free Azure plan has one slot, used 
 
 ## Current Reality
 
-As of `630fad8` (2026-11-30): the Godot `--import` step still crashes with signal 11 now and then
-(most recently on PR #31) and passes on re-run with no code change. The preview half is settled by
+As of `45dc94a` (2026-12-01): the Godot `--import` step still crashes now and then and passes on
+re-run with no code change: signal 11 on PR #31, and SIGABRT (signal 6) on PR #33, both after every
+gate had passed. A retry guard must cover both signals. The preview half is settled by
 decision instead of a fix: the free Azure Static Web Apps plan has one slot, used by production, so
 since PR #27 pull requests build and run every check but never deploy, and no red check comes from
 preview uploads any more. What remains of this item is the import crash.

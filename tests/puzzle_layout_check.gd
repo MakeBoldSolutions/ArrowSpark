@@ -386,7 +386,8 @@ func _check_fresh_instance_starts_clean_and_rapid_tail_clicks() -> void:
 ## levels (ids ending in a two-digit number after mid_, adv_, exp_ or mst_) are
 ## more than 150 boards, up to about two hundred arrows each, and the pure solver gate
 ## already replays each one's witness, so the scene is exercised on the first,
-## middle and last of each set (the board sizes grow along the set).
+## middle and last of each set (the board sizes grow along the set). The 16
+## shaped knots (knt_) differ by shape rather than size, so all of them play.
 static func _plays_through_real_scene(id: String) -> bool:
 	for prefix in ["mid_", "adv_", "exp_", "mst_"]:
 		if id.begins_with(prefix):

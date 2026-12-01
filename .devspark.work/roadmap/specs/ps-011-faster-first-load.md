@@ -18,7 +18,7 @@ progress while it loads. Repeat visits stay fast.
 
 ## Current Reality
 
-As of `630fad8` (2026-11-30): the host still sends `.wasm` and `.pck` as is (it compresses only some
+As of `45dc94a` (2026-12-01, unchanged since 2026-11-30): the host still sends `.wasm` and `.pck` as is (it compresses only some
 types), so the export writes `index.wasm.gz` and `index.pck.gz` and `web/game-shell/packed-fetch.js`
 fetches and unpacks them with `DecompressionStream`, falling back to the plain files (PR #25). On
 2026-11-29 the live site (build `3d3a795`) served the `.gz` copies: 9.5 MB engine plus 1.0 MB game
