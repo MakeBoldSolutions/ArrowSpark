@@ -7,7 +7,7 @@ depends_on: [ps-005]
 delivery:
   - "PR #28 (3d3a795): 49 generated Master levels (master_generated), 122 to 189 arrows, density 0.85 to 0.91"
   - "PR #31 (630fad8): knot measure (PuzzleAnalyzer.measure_knot) and generator knot ranges"
-  - "Branch 031-work-knot-scheme: generator knot method (gen3, eight shapes) and 16 shaped knots in Master (master_knots)"
+  - "PR #33 (45dc94a): generator knot method (gen3, eight shapes) and 16 shaped knots in Master (master_knots)"
 ---
 
 # ps-006: Hard-tier level generation
@@ -19,7 +19,8 @@ them ships.
 
 ## Current Reality
 
-As of `630fad8` (2026-11-30): the Master tier holds 49 generated levels before the Reference Knot. They
+As of `45dc94a` (2026-12-01): the Master tier holds 49 summit levels, then 16 shaped knots, then the
+Reference Knot. The summit levels
 meet the size and density part of the owner's target (122 to 189 arrows, density 0.85 to 0.91) but not
 the knot: 15 to 25 arrows are playable at the start, and about 11 per move through a play (median,
 knot measure), against the Reference Knot's 6 at the start and 4.5 per move. The owner has not played
@@ -27,15 +28,15 @@ a sample of them.
 
 The knot measure (PR #31) gives this item a measurable target: generator profiles can range
 `knot_open_average` and `knot_tight_share`. Spread placement cannot reach a tight knot, so the
-generator now has a knot method (scheme gen3, branch `031-work-knot-scheme`, owner request
-2026-11-30): long arrows first, each placed where it blocks the most free arrows, chosen from the
+generator now has a knot method (scheme gen3, PR #33, owner request 2026-11-30): long arrows first, each placed where it blocks the most free arrows, chosen from the
 innermost free cells, inside one of eight shapes (rectangle, circle, hexagon, cross, diamond, heart,
 star, arrowhead). `master_knots.json` adds 16 of them to Master (two per shape, joining rather than
 replacing, owner decision 2026-11-30), between the summit boards and the Reference Knot: 100 to 124
 arrows, arrow length up to 10, boards 37x31 to 68x59, and 1.5 to 4.3 open arrows per move (Square
 Knot 1.45, mostly forced). Profiles ask for at most 4.0 open per move, the star 4.5. Master now holds
 66 levels and the catalog 204; the puzzle gate takes about 6 minutes (catalog check about 87 s of its
-180 s limit). The owner has not played them yet.
+180 s limit). The real-scene layout check plays all 16 through the game scene. The owner has not
+played them yet; the site's evidence page records that as not performed.
 
 A scratchpad prototype (not in the repo) also built fully forced boards (one legal move every turn):
 each new arrow crosses the line of the only free arrow, with backtracking. 53 to 77 arrows, about
