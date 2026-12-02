@@ -6,6 +6,7 @@ order: 15
 depends_on: []
 delivery:
   - "PR #27 (f9a7c4e): pull requests build and check but no longer deploy previews (one free-plan slot)"
+  - "Import crash retry in tests/run_puzzle_regressions.py (branch 033-work-ps-009-import-retry)"
 ---
 
 # ps-009: Reliable CI and PR previews
@@ -17,12 +18,19 @@ pull request, was dropped on 2026-11-29: the free Azure plan has one slot, used 
 
 ## Current Reality
 
-As of `45dc94a` (2026-12-01): the Godot `--import` step still crashes now and then and passes on
-re-run with no code change: signal 11 on PR #31, and SIGABRT (signal 6) on PR #33, both after every
-gate had passed. A retry guard must cover both signals. The preview half is settled by
+As of 2026-12-01: the crash is one known Godot 4.4 bug, not two. On PR #31 (Azure workflow) and PR #33
+(regression workflow) the log is the same: `editor/progress_dialog.cpp` errors ("Do not use progress
+dialog (task) while flushing the message queue"), then "handle_crash: Program crashed with signal 11",
+and Godot's crash handler aborts, so Python sees SIGABRT. It happens in the real-project `--import`
+step of `tests/run_puzzle_regressions.py`, after the pure checks pass and before any scene check. The
+launcher now retries that exact crash (both log markers, import step only) up to twice, each retry
+shown as a GitHub Actions warning; any other import failure or crash still fails at once. Verified by
+a simulation with the real CI log text and by the full local gate; a retry on a real CI crash has
+not been seen yet. The Azure workflow's own fresh-copy editor validation already tolerates its first
+launch. The preview half is settled by
 decision instead of a fix: the free Azure Static Web Apps plan has one slot, used by production, so
 since PR #27 pull requests build and run every check but never deploy, and no red check comes from
-preview uploads any more. What remains of this item is the import crash.
+preview uploads any more. What remains of this item is seeing the retry absorb a real CI crash.
 
 ## Scope and Independence
 

@@ -29,6 +29,9 @@ All notable changes to ArrowSpark are recorded here. The format follows
 - The generated Advanced and Expert levels are rebuilt as full as their boards allow
   (density 0.84 to 0.92), with two more Advanced and three more Expert levels. Their boards
   changed, so best results saved on them before this release are kept but no longer count.
+- The puzzle regression launcher retries one known Godot 4.4 crash in its headless import step
+  (progress dialog errors, then signal 11) up to twice, with a CI warning each time. Any other
+  failure still fails the run. Developer tooling only.
 
 ## [0.1.0] - 2026-11-29
 

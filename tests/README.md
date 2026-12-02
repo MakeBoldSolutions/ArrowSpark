@@ -252,6 +252,14 @@ pure-rule copy list remains independent of scenes and fonts. Each real-project
 process has a 300-second timeout (the layout check takes about 140 seconds and the canvas check about 35 on an idle workstation, and longer under load); missing markers, script errors and nonzero
 exit codes fail the run. No test reads or writes personal player data.
 
+One exception, for the import step only: Godot 4.4's headless `--import`
+sometimes crashes on CI runners with no fault in the project (progress dialog
+errors from `editor/progress_dialog.cpp`, then "handle_crash: Program crashed
+with signal 11", ending as SIGABRT or signal 11). That exact crash is retried up
+to twice, each retry printed as a GitHub Actions `::warning::`. Any other import
+failure, including a crash without the progress dialog errors, still fails at
+once, and no scene check is ever retried.
+
 ## Developer Structural Report (non-gating)
 
 `python tests/run_puzzle_structural_report.py --godot C:/path/to/godot.exe`

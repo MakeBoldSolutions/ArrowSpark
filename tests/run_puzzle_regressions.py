@@ -171,6 +171,27 @@ def run_viewport_transform_regressions(godot: str, repo: Path) -> None:
                 raise RuntimeError("Godot did not report a completed passing viewport transform regression run")
 
 
+# Godot 4.4 headless `--import` sometimes crashes on CI runners (Linux) with no
+# fault in the project: the editor's progress dialog is used during a deferred
+# call, it logs progress_dialog.cpp errors, segfaults (signal 11), and Godot's
+# crash handler then aborts, so the process ends with SIGABRT (signal 6) or
+# signal 11. A re-run of the same commit passes. Only this exact crash is
+# retried; any other import failure, including another crash, fails at once.
+IMPORT_CRASH_RETRIES = 2
+_CRASH_MARKER = "handle_crash: Program crashed with signal 11"
+_PROGRESS_DIALOG_MARKER = "editor/progress_dialog.cpp"
+
+
+def is_known_import_crash(flags: tuple, returncode: int, output: str) -> bool:
+    """True only for the known Godot 4.4 progress-dialog crash during --import."""
+    return (
+        flags == ("--import",)
+        and returncode != 0
+        and _CRASH_MARKER in output
+        and _PROGRESS_DIALOG_MARKER in output
+    )
+
+
 def run_layout_check(godot: str, repo: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="arrowgame-puzzle-layout-") as directory:
         root = Path(directory)
@@ -185,11 +206,21 @@ def run_layout_check(godot: str, repo: Path) -> None:
         )
         for flags, marker in checks:
             command = [godot, "--headless", "--path", str(repo), *flags]
-            print("Running:", " ".join(command), flush=True)
-            result = subprocess.run(command, env=env, check=False, timeout=300,
-                                    capture_output=True, text=True)
-            print(result.stdout, flush=True)
-            print(result.stderr, flush=True)
+            attempt = 0
+            while True:
+                attempt += 1
+                print("Running:", " ".join(command), flush=True)
+                result = subprocess.run(command, env=env, check=False, timeout=300,
+                                        capture_output=True, text=True)
+                print(result.stdout, flush=True)
+                print(result.stderr, flush=True)
+                if attempt <= IMPORT_CRASH_RETRIES and is_known_import_crash(
+                        flags, result.returncode, result.stdout + result.stderr):
+                    # Shown as a warning annotation on GitHub Actions, so a retry is never silent.
+                    print(f"::warning::Known Godot 4.4 import crash (progress dialog, exit "
+                          f"{result.returncode}); retry {attempt} of {IMPORT_CRASH_RETRIES}.", flush=True)
+                    continue
+                break
             result.check_returncode()
             if "SCRIPT ERROR:" in result.stderr or "Parse Error:" in result.stderr:
                 raise RuntimeError("Godot reported a script/import error")
