@@ -70,9 +70,9 @@ roadmap sync (PR #32), and a knot generator scheme with 16 shaped knots in Maste
   (`web/src/pages/play.astro`) and describes the local profile.
 - **Testing:** the owner has done nearly all the playing. No first-time player has been observed
   finding their way. Regression gates pass in CI (51,537 passing checks at `45dc94a`; the puzzle gate
-  takes about 6 minutes locally, and the catalog check about 87 s of its 180 s limit), with a recurring
-  Godot import crash that passes on re-run (seen again on PR #31 and on PR #33, where it aborted with
-  SIGABRT instead of signal 11). Pull requests build and run checks but are not deployed: the free Azure plan has
+  takes about 6 minutes locally, and the catalog check about 87 s of its 180 s limit). A recurring
+  Godot 4.4 import crash (progress dialog, signal 11 ending in SIGABRT; PRs #31 and #33) is now
+  retried by the puzzle launcher, that crash only (ps-009). Pull requests build and run checks but are not deployed: the free Azure plan has
   one slot, which production uses (PR #27).
 
 ## Themes
