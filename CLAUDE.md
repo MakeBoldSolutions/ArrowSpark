@@ -39,6 +39,9 @@ prefer explicit types where they aid clarity; keep changes small and justify new
 
 ## Recent Changes
 
+- `tests/run_puzzle_regressions.py` retries one known Godot 4.4 crash in its headless `--import` step
+  (progress dialog errors, then signal 11 or SIGABRT) up to twice, each shown as a GitHub Actions
+  `::warning::`; any other import failure still fails at once (`tests/README.md`).
 - Knot generator scheme gen3: `placement.method: "knot"` with `shape` (rectangle, heart, diamond, star,
   circle, hexagon, cross, arrowhead; `PuzzleGenerator.shape_mask`), `arrow_length` (long first, down to the
   minimum), `greedy` and `jitter`. Spread profiles keep gen1/gen2. `master_knots.json` adds 16 shaped knots

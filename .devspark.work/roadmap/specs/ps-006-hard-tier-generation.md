@@ -19,7 +19,7 @@ them ships.
 
 ## Current Reality
 
-As of `45dc94a` (2026-12-01): the Master tier holds 49 summit levels, then 16 shaped knots, then the
+As of `16cd762` (2026-12-10, levels unchanged since `45dc94a`): the Master tier holds 49 summit levels, then 16 shaped knots, then the
 Reference Knot. The summit levels
 meet the size and density part of the owner's target (122 to 189 arrows, density 0.85 to 0.91) but not
 the knot: 15 to 25 arrows are playable at the start, and about 11 per move through a play (median,
