@@ -20,7 +20,7 @@ them stays easy at that size.
 
 ## Current Reality
 
-As of `main` at `45dc94a` (2026-12-01): 204 levels in five difficulty tiers (Getting Started 13,
+As of `main` at `16cd762` (2026-12-10, levels unchanged since `45dc94a`): 204 levels in five difficulty tiers (Getting Started 13,
 Intermediate 25, Advanced 50, Expert 50, Master 66 including the 16 shaped knots from ps-006), stored
 as JSON packs built reproducibly from recipes. PR #28 rebuilt every generated Advanced and Expert board as full as it goes (density 0.84 to
 0.92; Advanced 29 to 73 arrows, Expert 67 to 121) and added the Master boards that ps-006 covers. The

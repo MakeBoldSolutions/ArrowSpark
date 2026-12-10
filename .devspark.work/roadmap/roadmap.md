@@ -22,8 +22,10 @@ being wrong is score. Every level remains proven solvable by `PuzzleSolver`.
 
 ## Current Baseline
 
-As of `main` at `45dc94a` (2026-12-01). Release 0.1.0 (tag `v0.1.0`) is the last release; everything
-below the 0.1.0 line in `CHANGELOG.md` is unreleased. Since the review of `6beb7dc` (2026-11-29):
+As of `main` at `16cd762` (reviewed 2026-12-10). Release 0.1.0 (tag `v0.1.0`) is the last release;
+everything below the 0.1.0 line in `CHANGELOG.md` is unreleased. Since the review of `45dc94a`
+(2026-12-01): site evidence, journey and chapter 13 brought up to 204 levels (PR #34), and the puzzle
+launcher retries the known Godot 4.4 import crash (PR #35, ps-009). Before that, since `6beb7dc` (2026-11-29):
 compressed first load (PR #25), no PR previews (PR #27), site content through 0.1.0 (PR #26), Advanced,
 Expert and Master filled to 50 levels with ski-run names (PR #28), site and story updates for 188 levels
 and the compressed load (PRs #29, #30), a knot measure in the analyzer and generator (PR #31), a
@@ -72,7 +74,8 @@ roadmap sync (PR #32), and a knot generator scheme with 16 shaped knots in Maste
   finding their way. Regression gates pass in CI (51,537 passing checks at `45dc94a`; the puzzle gate
   takes about 6 minutes locally, and the catalog check about 87 s of its 180 s limit). A recurring
   Godot 4.4 import crash (progress dialog, signal 11 ending in SIGABRT; PRs #31 and #33) is now
-  retried by the puzzle launcher, that crash only (ps-009). Pull requests build and run checks but are not deployed: the free Azure plan has
+  retried by the puzzle launcher, that crash only (ps-009, PR #35). The two regression runs since
+  (PR #35 and its merge to `main`) passed without hitting it, so no retry has been seen on CI yet. Pull requests build and run checks but are not deployed: the free Azure plan has
   one slot, which production uses (PR #27).
 
 ## Themes
@@ -81,6 +84,8 @@ In priority order.
 
 - **Local player profile (delivered):**
   [ps-001 Local player profile with saved progress](specs/complete/ps-001-local-player-profile.md)
+- **A reason to come back:**
+  [ps-012 Player achievements and badges](specs/ps-012-player-achievements.md)
 - **Much more levels, then knottier ones:**
   [ps-005 First large level pack](specs/ps-005-first-large-level-pack.md),
   [ps-006 Hard-tier level generation](specs/ps-006-hard-tier-generation.md)
@@ -97,6 +102,14 @@ In priority order.
 
 ## Decisions
 
+- **2026-12-10: Tracker reviewed against code (`16cd762`).** No item is complete, so nothing moves to
+  `specs/complete/`. ps-009 stays active: the retry shipped (PR #35) but has not yet met a real CI
+  crash. ps-005, ps-006 and ps-011 stay active, each waiting on owner play or a phone measurement, not
+  on code. ps-012 joins the themes as proposed. No unplanned work since the last review.
+- **2026-12-03: Achievements and badges on the device (ps-012).** Owner choice: badges live in the local
+  profile, an earned badge is kept with its date (not re-derived, so board rebuilds never remove one),
+  and there are no streaks or badges lost by taking a break. Basis: the Vision's returning-player
+  outcome and its calm attribute.
 - **2026-11-08: Local player profiles first, online accounts later.** No login in the first profile
   work. Basis: the owner wants to make more progress and delay the authentication provider issues.
   This replaces the profile API part of the "come next" decision below. Storage follows best practice
@@ -113,10 +126,6 @@ In priority order.
 - **2026-11-08: More iPhone testing comes later.** A rough test found the game playable, and the owner
   will schedule fuller testing later.
 
-- **2026-12-01: Tracker reviewed against code (`45dc94a`).** Statuses unchanged. ps-006 now has a
-  shipped knot pack (PR #33) but stays active until the owner plays a sample on desktop and phone and
-  the target knot band is agreed. ps-005 stays active (Level Select now at 204 levels, unexamined).
-  The site's evidence, journey and chapter 13 are brought up to 204 levels and the knots.
 - **2026-11-30: Knotted boards join Master as their own pack, in eight shapes.** Owner choice: a new
   pack (`master_knots`, 16 levels) between the summit boards and the Reference Knot rather than
   replacing summit boards, so saved bests stay valid; shapes rectangle, circle, hexagon, cross,
