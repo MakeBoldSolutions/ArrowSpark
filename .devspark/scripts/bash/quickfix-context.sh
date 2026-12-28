@@ -59,6 +59,10 @@ REPO_ROOT=$(get_repo_root)
 CONSTITUTION_PATH="$REPO_ROOT/.knowledge/governance/constitution.md"
 QUICKFIX_DIR="$REPO_ROOT/.devspark.work/quickfixes"
 CURRENT_BRANCH=$(get_current_branch)
+if [[ "$CURRENT_BRANCH" == release/* || "$CURRENT_BRANCH" =~ ^[0-9]+-hotfix- ]]; then
+    printf '%s\n' '[quickfix] Use /devspark-release-hotfix for a deployed release, not quickfix.' >&2
+    exit 1
+fi
 
 # Check constitution exists
 CONSTITUTION_EXISTS="false"
@@ -135,7 +139,9 @@ QUICKFIXES_JSON="[]"
 if [[ -d "$QUICKFIX_DIR" ]]; then
     QUICKFIXES_JSON=$(ls "$QUICKFIX_DIR"/*.md 2>/dev/null | while read -r f; do
         basename "$f" .md
-    done | jq -R -s 'split("\n") | map(select(. != ""))' 2>/dev/null || echo '[]')
+    done | jq -R -s 'split("\n") | map(select(. != ""))' 2>/dev/null) || true
+    # ls fails when nothing matches, after jq has already printed [].
+    [[ -n "$QUICKFIXES_JSON" ]] || QUICKFIXES_JSON="[]"
 fi
 
 # Output JSON if requested

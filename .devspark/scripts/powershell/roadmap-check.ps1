@@ -5,6 +5,10 @@ param(
     [Parameter(Position = 0, ValueFromRemainingArguments)]
     [string[]]$Arguments,
     [string]$Root,
+    [string[]]$WorkRoot,
+    [string]$AsOf,
+    [string]$Since,
+    [string]$Ref,
     [switch]$Apply,
     [switch]$Json
 )
@@ -18,6 +22,10 @@ if (-not $python) {
 }
 $engineArgs = @()
 if ($Root) { $engineArgs += @('--root', $Root) }
+foreach ($work in $WorkRoot) { $engineArgs += @('--work-root', $work) }
+if ($PSBoundParameters.ContainsKey('AsOf')) { $engineArgs += "--as-of=$AsOf" }
+if ($PSBoundParameters.ContainsKey('Since')) { $engineArgs += "--since=$Since" }
+if ($PSBoundParameters.ContainsKey('Ref')) { $engineArgs += "--ref=$Ref" }
 if ($Apply) { $engineArgs += '--apply' }
 if ($Json) { $engineArgs += '--json' }
 $engineArgs += $Arguments
